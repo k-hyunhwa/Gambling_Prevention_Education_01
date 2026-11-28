@@ -1,0 +1,2478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>클린몬스터 골드 - 관산중학교 레고 마을 도박예방 대모험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+:root{
+  --page:#191b2b; --page-ink:#c9c6e0;
+  --shell:#38b673; --shell-dark:#1f7a49; --shell-hi:#6ee0a1;
+  --bezel:#2c2b3d;
+  --btn:#d6336c; --btn-dark:#8a1942; --pad:#2a2a36;
+  --box:#f8f8f0; --ink:#26263a; --line:#3a3a58;
+  --good:#2e9a4a; --bad:#cf3a3a; --gold:#d79a18;
+  --f-title:"Black Han Sans","Nanum Gothic Coding","Malgun Gothic","Microsoft YaHei",sans-serif;
+  --f-ui:"Nanum Gothic Coding","Malgun Gothic","Microsoft YaHei","Apple SD Gothic Neo",sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{background:var(--page);color:var(--page-ink);margin:0;height:100%;overflow:hidden}
+body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,8px) env(safe-area-inset-right,8px) env(safe-area-inset-bottom,8px) env(safe-area-inset-left,8px);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{width:100%;max-width:820px;max-height:100dvh;display:flex;flex-direction:column;gap:8px}
+#console{background:linear-gradient(180deg,var(--shell-hi),var(--shell) 16%,var(--shell) 82%,var(--shell-dark));border-radius:18px 18px 42px 18px;padding:12px 14px 16px;box-shadow:0 6px 0 #145231,0 14px 30px #0008;display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 36px)}
+#bezel{background:var(--bezel);border-radius:12px 12px 26px 12px;padding:10px 12px 8px;box-shadow:inset 0 2px 0 #fff2;flex-shrink:1;min-height:0;display:flex;flex-direction:column}
+#bezel .brand{display:flex;justify-content:space-between;align-items:center;color:#9a98b8;font:700 11px/1 var(--f-ui);letter-spacing:.1em;margin-top:6px}
+#bezel .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f6;box-shadow:0 0 6px #3f6;margin-right:6px;vertical-align:middle}
+#screen{position:relative;width:100%;max-height:56dvh;aspect-ratio:3/2;margin:0 auto;background:#101420;container-type:inline-size;overflow:hidden;border-radius:4px}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#ui{position:absolute;inset:0;font-size:3cqw;color:var(--ink);line-height:1.45}
+#ui button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.box{background:var(--box);border:.55cqw solid var(--line);border-radius:1.2cqw;box-shadow:inset 0 0 0 .45cqw var(--box),inset 0 0 0 .8cqw #8d8db0}
+#tb{position:absolute;left:1.5%;right:1.5%;bottom:2%;height:29%;padding:2cqw 3cqw;white-space:pre-wrap;font-weight:700;z-index:6;font-size:2.7cqw;line-height:1.4}
+#tb.half{right:47%}
+#tbn{position:absolute;right:2.6cqw;bottom:1.6cqw;animation:blink .7s steps(2) infinite;color:var(--btn)}
+@keyframes blink{50%{opacity:0}}
+.menu{position:absolute;display:grid;gap:.6cqw 1.6cqw;padding:1.8cqw 2.2cqw;font-weight:700;z-index:7;font-size:2.6cqw}
+.menu .mi{display:flex;align-items:center;padding-left:2.4cqw;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu .mi.on::before{content:"▶";position:absolute;left:0;font-size:.8em;top:50%;transform:translateY(-50%);color:var(--btn)}
+.menu.battle{right:1.5%;bottom:2%;width:44%;height:29%;grid-template-columns:1fr;grid-template-rows:1fr 1fr;align-content:center}
+.menu.moves{left:1.5%;right:1.5%;bottom:2%;height:29%;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;align-content:center}
+.panel{position:absolute;inset:2% 2%;display:flex;flex-direction:column;z-index:8;padding:2cqw 2.6cqw}
+.panel h3{margin:0 0 1.2cqw;font:400 3.8cqw/1.1 var(--f-title);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:1.5cqw}
+.panel h3 small{font:700 2.3cqw var(--f-ui);color:#6a6a86}
+.panel .foot{margin-top:1cqw;font-size:2.2cqw;color:#6a6a86;display:flex;justify-content:space-between}
+.hpb{display:flex;align-items:center;gap:1cqw;font:700 2.2cqw var(--f-ui);color:#d79a18}
+.hpb .bar{flex:1;height:1.5cqw;background:#555;border:.35cqw solid #333;border-radius:1cqw;overflow:hidden}
+.hpb .bar i{display:block;height:100%;background:#3fbf5a;transition:width .4s}
+.hpb .bar i.mid{background:#e3b52c}.hpb .bar i.low{background:#e04a3a}
+.stat{position:absolute;padding:1.1cqw 2cqw;font-weight:700;z-index:4}
+#ehp{left:2.5%;top:7%;width:47%}
+#php{right:2.5%;top:43%;width:48%}
+.stat .nm{display:flex;justify-content:space-between;font-size:2.6cqw;margin-bottom:.4cqw}
+.stat .num{text-align:right;font-size:2.4cqw;font-variant-numeric:tabular-nums;margin-top:.2cqw}
+/* 퀴즈 팝업 */
+.quiz{position:absolute;inset:2% 2%;z-index:9;display:flex;flex-direction:column;gap:1cqw;padding:2cqw 2.4cqw;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.quiz .qh{display:flex;justify-content:space-between;align-items:center;gap:1.5cqw}
+.quiz .qu{background:var(--ink);color:#fff;border-radius:5cqw;padding:.35cqw 1.6cqw;font-size:2.1cqw;font-weight:700;white-space:nowrap}
+.quiz .qt{font:400 2.7cqw var(--f-title);color:var(--btn-dark);text-align:right}
+.quiz .tbar{position:relative;height:2cqw;background:#e7e2cf;border-radius:2cqw;overflow:hidden}
+.quiz .tbar i{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#f0a020,#f6d34a)}
+.quiz .tbar span{position:absolute;inset:0;font-size:1.6cqw;font-weight:700;display:flex;align-items:center;justify-content:center;color:#5a4410}
+.quiz .qq{font-size:2.65cqw;font-weight:700;line-height:1.4;flex:0 0 auto;word-break:keep-all}
+.quiz .qo{display:grid;grid-template-columns:1fr 1fr;gap:.9cqw;flex:1;align-content:start}
+.quiz .opt{display:flex;gap:1cqw;align-items:center;border:.38cqw solid #c9c4ac;border-radius:1.2cqw;padding:.8cqw 1.2cqw;background:#fffef6;font-weight:700;font-size:2.3cqw;line-height:1.3;min-height:6.8cqw;word-break:keep-all}
+.quiz .opt b{color:var(--btn);font-size:1.1em;flex-shrink:0}
+.quiz .opt.on{border-color:var(--ink);background:#fff4c8;box-shadow:0 .4cqw 0 #c9b25a}
+.quiz .opt.ok{border-color:var(--good);background:#dff5e3}
+.quiz .opt.ng{border-color:var(--bad);background:#fbe0de}
+.quiz.done .opt:not(.ok):not(.ng){opacity:.5}
+.quiz .qf{border-top:.35cqw dashed #c9c4ac;padding-top:.8cqw;font-size:2.25cqw;line-height:1.4;word-break:keep-all}
+.quiz .qf .good{color:var(--good);font:400 3cqw var(--f-title)}
+.quiz .qf .bad{color:var(--bad);font:400 3cqw var(--f-title)}
+.quiz .qf .ex{color:#46465e;margin-top:.2cqw}
+.quiz .qf .go{float:right;color:var(--btn);animation:blink .7s steps(2) infinite}
+/* 1. 첫 화면: 다국어 선택 + 학번/이름 입력 */
+#loginScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;color:#fff;background:radial-gradient(circle at 50% 35%,#2a6e4c,#142b22 82%);padding:2.5cqw}
+.lang-bar{display:flex;gap:1.2cqw;margin-bottom:1.5cqw;flex-wrap:wrap;justify-content:center}
+.lang-btn{background:rgba(255,255,255,.15)!important;color:#fff!important;border:.3cqw solid rgba(255,255,255,.4)!important;border-radius:5cqw!important;padding:.6cqw 2cqw!important;font:700 2.3cqw var(--f-ui)!important;transition:all .15s}
+.lang-btn.active{background:#ffd84a!important;color:#1e1e2a!important;border-color:#fff!important;box-shadow:0 .3cqw 0 #8a6400;transform:scale(1.05)}
+#loginScreen .badge{background:#244c39;color:#9cf2c2;font:700 2.2cqw var(--f-ui);padding:.35cqw 1.6cqw;border-radius:5cqw;margin-bottom:.8cqw}
+#loginScreen .logo{font:400 7.6cqw/1.05 var(--f-title);color:#ffd84a;-webkit-text-stroke:.35cqw #1a3a2a;paint-order:stroke fill;text-shadow:.5cqw .5cqw 0 #0e2418;text-align:center;margin-bottom:1.8cqw}
+.login-box{background:var(--box);color:var(--ink);border:.5cqw solid var(--line);border-radius:1.6cqw;padding:2cqw 2.8cqw;width:74%;display:flex;flex-direction:column;gap:1.3cqw;box-shadow:0 .8cqw 0 #0005}
+.login-row{display:flex;align-items:center;gap:1.4cqw;font-weight:700;font-size:2.7cqw}
+.login-row label{width:30%;text-align:right;white-space:nowrap}
+.login-row input{flex:1;font:700 2.7cqw var(--f-ui);padding:.7cqw 1.3cqw;border:.35cqw solid #8d8db0;border-radius:.9cqw;background:#fff;color:var(--ink);outline:none;-webkit-user-select:text;user-select:text;min-width:0}
+.login-row input:focus{border-color:var(--btn);background:#fffef4}
+.login-btn{margin-top:.5cqw;background:var(--btn)!important;color:#fff!important;font:400 3.2cqw var(--f-title)!important;padding:1cqw 2cqw!important;border-radius:1.2cqw!important;text-align:center!important;box-shadow:0 .4cqw 0 var(--btn-dark)}
+.login-btn:active{transform:translateY(.2cqw)}
+/* 2. 레고 아바타 직접 제작소 */
+.custom-wrap{display:flex;gap:2.2cqw;flex:1;min-height:0;align-items:stretch}
+.custom-preview{width:34%;background:#e8f2ec;border:.4cqw solid #8d8db0;border-radius:1.4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2cqw;gap:1cqw}
+.custom-preview canvas{width:20cqw;height:24cqw;image-rendering:pixelated;background:#fff;border-radius:1cqw;border:.3cqw solid #c9c4ac;padding:.6cqw}
+.custom-preview .pname{font:700 2.4cqw var(--f-ui);color:var(--ink);text-align:center}
+.custom-controls{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.7cqw}
+.part-row{display:flex;align-items:center;justify-content:space-between;background:#fffef6;border:.35cqw solid #c9c4ac;border-radius:1cqw;padding:.75cqw 1.4cqw;font-weight:700;font-size:2.4cqw}
+.part-row.on{border-color:var(--ink);background:#fff2b8;box-shadow:0 .35cqw 0 #c9b25a}
+.part-row .plabel{color:#55556e;width:34%}
+.part-row .pval{display:flex;align-items:center;gap:1.2cqw;color:var(--ink)}
+.part-row .arr{background:var(--ink)!important;color:#fff!important;width:3.6cqw;height:3.6cqw;border-radius:.7cqw!important;text-align:center!important;line-height:3.6cqw;font-size:2cqw!important}
+.custom-done{background:var(--good)!important;color:#fff!important;font:400 3cqw var(--f-title)!important;padding:.9cqw!important;border-radius:1cqw!important;text-align:center!important;box-shadow:0 .35cqw 0 #1c6b32}
+/* 클린몬 선택 카드 */
+.starter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;flex:1;align-items:stretch}
+.scard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#fffef6;border:.45cqw solid #c9c4ac;border-radius:1.4cqw;padding:1.1cqw .8cqw;text-align:center}
+.scard.on{border-color:var(--ink);background:#fff4c8;box-shadow:0 .5cqw 0 #c9b25a;transform:translateY(-.5cqw)}
+.scard canvas{width:13.5cqw;height:13.5cqw;image-rendering:pixelated}
+.scard b{font:400 3.2cqw var(--f-title);color:var(--ink)}
+.scard span{font-size:2cqw;color:#55556e;word-break:keep-all;line-height:1.3}
+.scard .skills-tag{font-size:1.85cqw;color:#1f3a6e;background:#e6f0ff;padding:.3cqw .6cqw;border-radius:.6cqw;font-weight:700;width:100%}
+/* 명예의 전당 & 학생 랭킹 */
+.hof{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 50% 30%,#3b2d63,#161326 85%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.8cqw 2.6cqw;text-align:center}
+.hof .crown{font:400 4.8cqw var(--f-title);color:#ffd84a;text-shadow:.35cqw .35cqw 0 #7a4900}
+.hof-grid{display:flex;gap:1.6cqw;width:94%;flex:1;min-height:0;align-items:stretch;margin:1cqw 0}
+.hof .cert{flex:1.15;background:#fbfaf2;color:var(--ink);border:.5cqw solid #d79a18;border-radius:1.4cqw;padding:1.4cqw 1.8cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .6cqw 0 #0006}
+.hof .cert-top{display:flex;align-items:center;gap:1.2cqw}
+.hof .cert-pics{display:flex;align-items:flex-end;gap:.4cqw}
+.hof .cert-info{flex:1;text-align:left;font-size:2.05cqw;line-height:1.45}
+.hof .cert-info b{font:400 3.1cqw var(--f-title);color:#1f3a6e;display:block;margin-bottom:.2cqw}
+.hof .score-box{background:#fff3c4;border:.3cqw solid #e0a800;border-radius:.9cqw;padding:.8cqw 1.1cqw;text-align:left;font-size:1.95cqw;line-height:1.45}
+.hof .score-total{font:400 3cqw var(--f-title);color:#b32400;margin-bottom:.2cqw}
+.hof .rank-card{flex:0.95;background:#fbfaf2;color:var(--ink);border:.5cqw solid #4a8be0;border-radius:1.4cqw;padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;box-shadow:0 .6cqw 0 #0006}
+.hof .rank-card h4{margin:0 0 .8cqw;font:400 2.9cqw var(--f-title);color:#1f3a6e;border-bottom:.3cqw solid #d0d7e6;padding-bottom:.4cqw}
+.rank-list{flex:1;display:flex;flex-direction:column;gap:.55cqw;overflow-y:auto;font-size:2.05cqw}
+.rank-row{display:flex;justify-content:space-between;align-items:center;padding:.55cqw .9cqw;border-radius:.7cqw;background:#eef2f8;font-weight:700}
+.rank-row.me{background:#ffd84a;color:#1e1e2a;border:.25cqw solid #b37400}
+.hof .again{background:var(--btn)!important;color:#fff!important;font:400 2.7cqw var(--f-title)!important;padding:.8cqw 2.8cqw!important;border-radius:5cqw!important;border:.3cqw solid #fff!important}
+.toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8cqw 2.4cqw;border-radius:5cqw;font-weight:700;font-size:2.4cqw;z-index:15;pointer-events:none;animation:pop .2s;white-space:nowrap}
+
+/* 컨트롤 패드: 가운데 십자키 + 우측 '선택 또는 말걸기' 버튼 */
+#pad{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 10px;gap:8px}
+.dpad{grid-column:2;justify-self:center;position:relative;width:138px;height:138px}
+.dpad button{position:absolute;width:46px;height:46px;background:var(--pad);border:0;color:#c9c6e0;font-size:18px;box-shadow:0 4px 0 #0007;cursor:pointer;touch-action:none}
+.dpad button:active,.dpad button.press{transform:translateY(2px);box-shadow:0 2px 0 #0007;color:#ffd84a;background:#3a3a4a}
+.dpad .u{left:46px;top:0;border-radius:8px 8px 0 0}.dpad .d{left:46px;bottom:0;border-radius:0 0 8px 8px}
+.dpad .l{left:0;top:46px;border-radius:8px 0 0 8px}.dpad .r{right:0;top:46px;border-radius:0 8px 8px 0}
+.dpad .c{position:absolute;left:46px;top:46px;width:46px;height:46px;background:var(--pad)}
+.ab{grid-column:3;justify-self:center;display:flex;align-items:center;justify-content:center}
+.ab button{min-width:128px;height:78px;padding:0 16px;border-radius:24px;background:radial-gradient(circle at 35% 30%,#ff6b9d,var(--btn) 58%,var(--btn-dark));border:3px solid #fff5;color:#fff;font:400 18px/1.25 var(--f-title);text-align:center;box-shadow:0 6px 0 #5a1530,0 10px 18px #0006;cursor:pointer;touch-action:none;transition:transform .08s;word-break:keep-all}
+.ab button:active,.ab button.press{transform:translateY(4px);box-shadow:0 2px 0 #5a1530}
+
+.hint{font-size:12px;line-height:1.4;color:#9c99b8;text-align:center;margin:0}
+.hint kbd{font:700 11px var(--f-ui);background:#2c2e44;border:1px solid #44466a;border-bottom-width:2px;border-radius:4px;padding:0 5px;color:#e5e2f6}
+@media (max-width:600px){
+  .hint{display:none}
+  #console{padding:10px 10px 14px;gap:10px}
+  .dpad{width:126px;height:126px}
+  .dpad button,.dpad .c{width:42px;height:42px}
+  .dpad .u,.dpad .d,.dpad .c{left:42px}.dpad .l,.dpad .r,.dpad .c{top:42px}
+  .ab button{min-width:104px;height:70px;font-size:15px;padding:0 10px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="console">
+    <div id="bezel">
+      <div id="screen">
+        <canvas id="cv" width="720" height="480"></canvas>
+        <div id="ui">
+          <!-- 1. 첫 화면: 언어 선택 + 학번/이름 입력 -->
+          <div id="loginScreen">
+            <div class="lang-bar">
+              <button class="lang-btn active" data-lang="ko">한국어</button>
+              <button class="lang-btn" data-lang="en">English</button>
+              <button class="lang-btn" data-lang="zh">中文</button>
+              <button class="lang-btn" data-lang="ru">Русский</button>
+            </div>
+            <div class="badge" id="uiBadge">관산중학교 도박예방 캠페인</div>
+            <div class="logo" id="uiLogo">클린몬스터 골드</div>
+            <div class="login-box">
+              <div class="login-row">
+                <label for="inId" id="lblId">학번</label>
+                <input id="inId" type="text" maxlength="12" placeholder="예: 20315">
+              </div>
+              <div class="login-row">
+                <label for="inName" id="lblName">이름</label>
+                <input id="inName" type="text" maxlength="14" placeholder="예: 홍길동">
+              </div>
+              <button class="login-btn" id="loginBtn">모험 시작하기 ▶</button>
+            </div>
+          </div>
+          <div id="tb" class="box" hidden><span id="tbt"></span><span id="tbn" hidden>▼</span></div>
+        </div>
+      </div>
+      <div class="brand"><span><span class="led"></span>CLEAN POWER</span><span>LEGO CLEAN VILLAGE · 1336</span></div>
+    </div>
+    <!-- 컨트롤 패드: 가운데 상하좌우 + 우측 '선택 또는 말걸기' 버튼 -->
+    <div id="pad">
+      <div class="dpad">
+        <button class="u" data-k="up" aria-label="위">▲</button>
+        <button class="l" data-k="left" aria-label="왼쪽">◀</button>
+        <div class="c"></div>
+        <button class="r" data-k="right" aria-label="오른쪽">▶</button>
+        <button class="d" data-k="down" aria-label="아래">▼</button>
+      </div>
+      <div class="ab">
+        <button data-k="a" id="actionBtn" aria-label="선택 또는 말걸기">선택 또는<br>말걸기</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="uiHint"><kbd>방향키</kbd> 이동/선택 · <kbd>선택 또는 말걸기</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd> 대화·결정 · 퀴즈는 <kbd>1</kbd>~<kbd>4</kbd> 키나 터치로도 선택 가능</p>
+</div>
+
+<script>
+// ================== 1. 다국어 사전 (한국어 / English / 中文 / Русский) ==================
+const I18N = {
+  ko: {
+    actionBtn: '선택 또는<br>말걸기',
+    badge: '관산중학교 도박예방 캠페인',
+    logo: '클린몬스터 골드',
+    lblId: '학번', phId: '예: 20315',
+    lblName: '이름', phName: '예: 홍길동',
+    startBtn: '모험 시작하기 ▶',
+    errEmpty: '학번과 이름을 모두 입력해 주세요!',
+    customTitle: '나만의 레고 아바타 만들기',
+    customSub: '좌우 버튼으로 부위별 스타일을 선택하세요',
+    parts: ['얼굴 표정', '머리 모양', '모자 선택', '의상 상의', '의상 하의'],
+    faces: ['기본 미소', '활짝 웃음', '귀여운 윙크', '똑똑이 안경', '자신만만'],
+    hairs: ['단정한 숏컷', '단발머리', '포니테일', '양갈래 머리', '뾰족 스포츠'],
+    hats: ['모자 없음', '빨간 캡모자', '탐험가 모자', '황금 왕관', '게이밍 헤드셋'],
+    tops: ['파란 교복 셔츠', '분홍 카디건', '초록 후드티', '주황 점퍼', '보라 셔츠'],
+    bottoms: ['남색 슬랙스', '청바지', '검정 바지', '베이지 면바지', '회색 바지'],
+    customDone: '이 아바타로 결정하기 ✔',
+    welcome: (id, nm) => `환영합니다, ${id} ${nm} 학생!\n여기는 레고 브릭으로 지어진 클린 마을입니다. 두 채의 집에 먼저 들어가 보세요!`,
+    sign1: '① 안내소 (거실)', sign2: '② 연구소 (휴게실)',
+    maps: {
+      village: '레고 클린 마을', house1: '첫 번째 집 (벽난로 거실 · 안내소)', house2: '두 번째 집 (체스 휴게실 · 클린몬 연구소)',
+      forest: '1단계: 유혹의 숲', cave: '2단계: 거짓말의 동굴', ruins: '3단계: 빚더미 폐허', tower: '4단계: 헬프라인 타워'
+    },
+    guideLines: [
+      '【안내원의 모험 규칙 설명】\n이 모험은 총 4단계로 구성되어 있어요!\n① 유혹의 숲 → ② 거짓말의 동굴 → ③ 빚더미 폐허 → ④ 헬프라인 타워',
+      '각 단계의 몬스터에게 기술을 쓰면 4지선다 퀴즈가 나와요!\n8초 안에 빠르게 정답을 맞히면 [급소 공격(1.5배 피해)]과 스피드 점수를 얻어요!',
+      '또한 각 단계 클리어 시 남은 HP, 미사용 회복약, 입힌 데미지를 합산해\n명예의 전당 랭킹이 결정되니 신중하고 빠르게 도전해 보세요!'
+    ],
+    starterTitle: '함께할 파트너 클린몬을 선택하세요!',
+    starterFoot: '클린몬을 선택해야 유혹의 숲으로 갈 수 있어요',
+    cleanmons: [
+      {
+        name: '방패냥', type: '기사·방어',
+        desc: '기사 투구와 하트 방패로 도박의 유혹을 튕겨내는 방어형 파트너',
+        moves: ['하트 방패 막기', '단호한 거절', '기사 투구 돌진']
+      },
+      {
+        name: '맑음새', type: '행운·이성',
+        desc: '네잎클로버를 물고 하늘을 날며 거짓 확률을 꿰뚫는 파랑새 파트너',
+        moves: ['클로버 바람', '이성의 날갯짓', '확률 꿰뚫기']
+      },
+      {
+        name: '지킴룡', type: '황금열쇠·용기',
+        desc: '황금 열쇠로 희망의 문을 열고 1336 도움을 전하는 초록 드래곤 파트너',
+        moves: ['황금 열쇠의 빛', '1336 수호 광선', '용기의 브레스']
+      }
+    ],
+    researcherAsk: '클린몬 연구원: 어서 와! 도박의 유혹에 맞서 싸울 파트너 클린몬을 골라 보렴!',
+    researcherGot: nm => `든든한 파트너 【${nm}】을(를) 얻었다!\n마을 경비원이 길을 열어 주었으니 북쪽 [1단계: 유혹의 숲]으로 출발하자!`,
+    researcherHeal: nm => `연구원: ${nm}의 체력을 모두 회복하고 회복약도 5개로 채워 주었어! 힘내!`,
+    guardBlock: '마을 경비원: 잠깐! 클린몬 없이 숲에 들어가면 위험해!\n오른쪽 하얀 아치문 집(연구소)에 들어가서 먼저 클린몬을 선택하고 오렴!',
+    guardPass: '마을 경비원: 오! 든든한 클린몬과 함께구나!\n길을 비켜 줄 테니 북쪽 [1단계: 유혹의 숲]으로 들어가렴!',
+    exitNeedMon: '잠깐! 먼저 오른쪽 하얀 집(연구소)에서 클린몬을 선택해야 숲에 들어갈 수 있어!',
+    exitNeedClear: st => `아직 ${st}의 문제를 모두 맞히지 못했어!\n수호 몬스터에게 다가가 모든 문제를 해결하자!`,
+    alreadyClear: st => `이미 ${st}의 모든 문제를 해결했다!\n북쪽 길로 이동해 다음 단계로 나아가자!`,
+    remLabel: n => `남은문제:${n}개`,
+    scoreHud: s => `점수:${s.toLocaleString()}점`,
+    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (${unit} 5문제를 모두 맞혀야 승리한다!)`,
+    whatToDo: nm => `${nm}은(는) 무엇을 할까?`,
+    actFight: '기술 공격 (퀴즈)',
+    actHeal: n => `회복약 (${n}개)`,
+    noPotion: '회복약이 남아있지 않다!',
+    usedPotion: nm => `회복약을 사용했다! ${nm}의 HP가 40 회복되었다!`,
+    quizRem: n => `남은 문제: ${n}개`,
+    quizSkill: mv => `기술: ${mv}`,
+    quizTimer: '8초 이내 정답 시 급소 공격(1.5배) + 스피드 보너스!',
+    quizCrit: '정답! 급소 공격 (1.5배)!',
+    quizOk: '정답입니다!',
+    quizNg: '오답! 이 문제는 단계 뒷부분에 다시 출제됩니다!',
+    quizNext: '계속 ▶',
+    quizAnsLabel: '정답:',
+    atkMsg: (nm, mv, crit, pts) => `${nm}의 ${mv}! ${crit ? '급소 공격(1.5배)! ' : ''}(+${pts}점 획득!)`,
+    missMsg: '퀴즈를 틀려 공격이 빗나갔다! 틀린 문제는 이 단계의 뒷부분에 다시 출제된다!',
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm}의 「${skill}」 공격!\n${pnm}은(는) ${dmg}의 피해를 입었다!`,
+    faintMsg: nm => `${nm}의 체력이 다 떨어졌다! 잠시 휴식 후 체력을 회복했다. 다시 도전하자!`,
+    stageWin: (st, enm, lv, hpBonus) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n남은 HP 보너스 +${hpBonus}점 획득! (레벨 Lv.${lv} 상승!)`,
+    bossMove: enm => `${enm}이(가) 길 옆으로 비켜섰다! 북쪽 통로를 따라 다음 단계로 이동하자!`,
+    hofTitle: '★ 명예의 전당 ★',
+    hofSub: '관산중학교 도박예방 대모험 랭킹 보드',
+    hofPartner: (nm, lv) => `파트너: ${nm} (Lv.${lv})`,
+    hofTotalScore: s => `총점: ${s.toLocaleString()}점`,
+    hofBreakdown: (dmg, spd, hp, pot) => `• 데미지 점수: +${dmg}점 | 스피드: +${spd}점\n• 4단계 HP 합산: +${hp}점 | 미사용 회복약: +${pot}점`,
+    rankTitle: '🏆 관산중 학생 랭킹 TOP 5',
+    replay: '처음부터 다시 하기 ↻',
+    bosses: [
+      { name: '붉은 화염 드래곤', title: '1단계 유혹의 숲 보스', skills: ['붉은 화염', '돌풍의 날개짓', '꼬리 후려치기'] },
+      { name: '용암 골렘', title: '2단계 거짓말의 동굴 보스', skills: ['돌주먹 내려치기', '용암 투척', '열기 장막'] },
+      { name: '거대 지하 벌레', title: '3단계 빚더미 폐허 보스', skills: ['회전 분쇄', '땅 붕괴', '거대 이빨로 상대 삼키기'] },
+      { name: '서리요괴(얼음 골렘)', title: '4단계 헬프라인 타워 최종보스', skills: ['얼음 창 찌르기', '절대영도 서리파동', '고드름 난사'] }
+    ],
+    units: ['Ⅰ. 도박의 개념과 실태', 'Ⅱ. 심리적 함정과 뇌 변화', 'Ⅲ. 2차 범죄와 피해', 'Ⅳ. 거절의 기술과 1336 도움 요청']
+  },
+  en: {
+    actionBtn: 'Select /<br>Talk',
+    badge: 'Gwansan Middle School Gambling Prevention',
+    logo: 'CLEAN MONSTER GOLD',
+    lblId: 'Student ID', phId: 'e.g. 20315',
+    lblName: 'Name', phName: 'e.g. Alex',
+    startBtn: 'Start Adventure ▶',
+    errEmpty: 'Please enter both Student ID and Name!',
+    customTitle: 'Customize Your LEGO Avatar',
+    customSub: 'Use Left/Right buttons to change parts',
+    parts: ['Expression', 'Hairstyle', 'Hat / Headgear', 'Top Outfit', 'Bottom Outfit'],
+    faces: ['Happy Smile', 'Big Laugh', 'Cute Wink', 'Smart Glasses', 'Confident'],
+    hairs: ['Neat Short', 'Bob Cut', 'Ponytail', 'Pigtails', 'Spiky Sport'],
+    hats: ['No Hat', 'Red Cap', 'Explorer Hat', 'Gold Crown', 'Gaming Headset'],
+    tops: ['Blue Uniform', 'Pink Cardigan', 'Green Hoodie', 'Orange Jumper', 'Purple Shirt'],
+    bottoms: ['Navy Slacks', 'Blue Jeans', 'Black Pants', 'Beige Chinos', 'Gray Pants'],
+    customDone: 'Confirm Avatar ✔',
+    welcome: (id, nm) => `Welcome, ${id} ${nm}!\nThis is the LEGO Clean Village. Visit the two brick houses first!`,
+    sign1: '① Info House', sign2: '② Cleanmon Lab',
+    maps: {
+      village: 'LEGO Clean Village', house1: 'House 1 (Fireplace Living Room · Info)', house2: 'House 2 (Chess Lounge · Cleanmon Lab)',
+      forest: 'Stage 1: Forest of Temptation', cave: 'Stage 2: Cave of Lies', ruins: 'Stage 3: Ruins of Debt', tower: 'Stage 4: Helpline Tower'
+    },
+    guideLines: [
+      '【Guide\'s Adventure Rules】\nThis adventure consists of 4 stages!\n① Forest of Temptation → ② Cave of Lies → ③ Ruins of Debt → ④ Helpline Tower',
+      'When you use a skill in battle, a 4-choice quiz appears!\nAnswer within 8s for [Critical Hit (1.5x)] + Speed Bonus!',
+      'Your total score combines Damage Dealt, Speed Bonus, Remaining HP across all 4 stages, and Unused Potions!'
+    ],
+    starterTitle: 'Choose Your Partner Cleanmon!',
+    starterFoot: 'You need a Cleanmon to enter the Forest',
+    cleanmons: [
+      {
+        name: 'ShieldCat', type: 'Knight·Defense',
+        desc: 'Deflects gambling temptations with a knight helmet and heart shield',
+        moves: ['Heart Shield Block', 'Firm Refusal', 'Knight Helm Charge']
+      },
+      {
+        name: 'ClearBird', type: 'Luck·Reason',
+        desc: 'Sees through fake odds holding a four-leaf clover in the sky',
+        moves: ['Clover Wind', 'Wings of Reason', 'Pierce the Odds']
+      },
+      {
+        name: 'GuardDragon', type: 'Gold Key·Courage',
+        desc: 'Unlocks hope with a golden key and spreads 1336 support',
+        moves: ['Golden Key Light', '1336 Guardian Beam', 'Breath of Courage']
+      }
+    ],
+    researcherAsk: 'Researcher: Welcome! Choose a partner Cleanmon to fight gambling temptations!',
+    researcherGot: nm => `You got partner 【${nm}】!\nThe village guard stepped aside. Head north to [Stage 1: Forest of Temptation]!`,
+    researcherHeal: nm => `Researcher: Restored ${nm}'s HP and refilled 5 Potions! Good luck!`,
+    guardBlock: 'Guard: Stop! Entering the forest without a Cleanmon is dangerous!\nGo to the right white house (Lab) and choose your Cleanmon first!',
+    guardPass: 'Guard: Great! You have a reliable Cleanmon!\nThe north path to [Stage 1: Forest of Temptation] is open!',
+    exitNeedMon: 'Wait! Visit the right house (Lab) to pick a Cleanmon first!',
+    exitNeedClear: st => `You haven't solved all questions in ${st} yet!\nChallenge the guardian monster!`,
+    alreadyClear: st => `You already cleared ${st}!\nHead north to the next stage!`,
+    remLabel: n => `Left:${n}`,
+    scoreHud: s => `Score:${s.toLocaleString()}`,
+    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss} appeared! (Answer all 5 questions in ${unit} to win!)`,
+    whatToDo: nm => `What will ${nm} do?`,
+    actFight: 'Attack (Quiz)',
+    actHeal: n => `Potion (${n})`,
+    noPotion: 'No potions left!',
+    usedPotion: nm => `Used a Potion! ${nm} recovered 40 HP!`,
+    quizRem: n => `Remaining: ${n}`,
+    quizSkill: mv => `Skill: ${mv}`,
+    quizTimer: 'Answer within 8s for Critical Hit (1.5x) + Speed Bonus!',
+    quizCrit: 'Correct! Critical Hit (1.5x)!',
+    quizOk: 'Correct!',
+    quizNg: 'Wrong! This question will return later in this stage!',
+    quizNext: 'Next ▶',
+    quizAnsLabel: 'Answer:',
+    atkMsg: (nm, mv, crit, pts) => `${nm} used ${mv}! ${crit ? 'Critical Hit (1.5x)! ' : ''}(+${pts} pts!)`,
+    missMsg: 'Wrong answer! The attack missed, and the question moved to the back!',
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} used "${skill}"!\n${pnm} took ${dmg} damage!`,
+    faintMsg: nm => `${nm} fainted! Rested and recovered full HP. Try again!`,
+    stageWin: (st, enm, lv, hpBonus) => `Cleared 【${st}】 and defeated ${enm}!\nRemaining HP Bonus: +${hpBonus} pts! (Lv.${lv})`,
+    bossMove: enm => `${enm} stepped aside! Go north to the next stage!`,
+    hofTitle: '★ HALL OF FAME ★',
+    hofSub: 'Gwansan Middle School Ranking Board',
+    hofPartner: (nm, lv) => `Partner: ${nm} (Lv.${lv})`,
+    hofTotalScore: s => `Total: ${s.toLocaleString()} pts`,
+    hofBreakdown: (dmg, spd, hp, pot) => `• Damage: +${dmg} | Speed: +${spd}\n• 4-Stage HP: +${hp} | Potions: +${pot}`,
+    rankTitle: '🏆 TOP 5 STUDENT RANKING',
+    replay: 'Play Again ↻',
+    bosses: [
+      { name: 'Red Flame Dragon', title: 'Stage 1 Forest Boss', skills: ['Crimson Flame', 'Gust Wingbeat', 'Tail Slam'] },
+      { name: 'Lava Golem', title: 'Stage 2 Cave Boss', skills: ['Stone Fist Smash', 'Lava Toss', 'Heat Veil'] },
+      { name: 'Giant Subterranean Worm', title: 'Stage 3 Ruins Boss', skills: ['Spinning Crush', 'Ground Collapse', 'Giant Fang Swallow'] },
+      { name: 'Frost Fiend (Ice Golem)', title: 'Stage 4 Final Boss', skills: ['Ice Spear Thrust', 'Absolute Zero Wave', 'Icicle Barrage'] }
+    ],
+    units: ['I. Concept of Gambling', 'II. Psychological Traps', 'III. Secondary Crimes', 'IV. Refusal & Helpline 1336']
+  },
+  zh: {
+    actionBtn: '选择 /<br>对话',
+    badge: '冠山中学预防赌博教育活动',
+    logo: '洁净怪兽 金版',
+    lblId: '学号', phId: '例: 20315',
+    lblName: '姓名', phName: '例: 王小明',
+    startBtn: '开始冒险 ▶',
+    errEmpty: '请输入学号和姓名！',
+    customTitle: '定制专属乐高形象',
+    customSub: '使用左右按钮切换造型部位',
+    parts: ['面部表情', '发型选择', '帽子配饰', '上衣搭配', '下装搭配'],
+    faces: ['阳光微笑', '开心大笑', '可爱眨眼', '学霸眼镜', '自信满满'],
+    hairs: ['清爽短发', '齐耳短发', '高马尾', '双马尾', '帅气刺猬头'],
+    hats: ['不戴帽子', '红色棒球帽', '探险家帽', '黄金王冠', '电竞耳机'],
+    tops: ['蓝色校服衬衫', '粉色开衫', '绿色卫衣', '橙色夹克', '紫色衬衫'],
+    bottoms: ['藏青西裤', '牛仔裤', '黑色长裤', '米色休闲裤', '灰色长裤'],
+    customDone: '确认使用此形象 ✔',
+    welcome: (id, nm) => `欢迎你，${id} ${nm} 同学！\n这里是乐高积木建成的洁净村，请先进入两座房子看看吧！`,
+    sign1: '① 指南屋', sign2: '② 研究所',
+    maps: {
+      village: '乐高洁净村', house1: '第一座屋 (壁炉客厅 · 指南屋)', house2: '第二座屋 (棋牌休息室 · 研究所)',
+      forest: '第1阶段：诱惑之森', cave: '第2阶段：谎言洞窟', ruins: '第3阶段：债务废墟', tower: '第4阶段：求助热线塔'
+    },
+    guideLines: [
+      '【引导员的冒险规则说明】\n本次冒险共分为4个阶段！\n① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔',
+      '对战中使用技能时会弹出4选1问答！\n8秒内快速答对将触发【暴击攻击（1.5倍伤害）】和速度奖励分！',
+      '此外，4个阶段通关时的剩余HP、未使用的恢复药、造成的伤害将合计为总分，\n登上名人堂排行榜，快来挑战高分吧！'
+    ],
+    starterTitle: '请选择你的伙伴洁净怪兽！',
+    starterFoot: '选择伙伴后才能前往诱惑之森',
+    cleanmons: [
+      {
+        name: '护盾猫', type: '骑士·防御',
+        desc: '戴着骑士头盔手持爱心盾牌，抵挡赌博诱惑的防御型伙伴',
+        moves: ['爱心盾牌格挡', '果断拒绝', '骑士头盔冲撞']
+      },
+      {
+        name: '晴空鸟', type: '幸运·理性',
+        desc: '衔着四叶草翱翔天际，看穿虚假概率的蓝鸟伙伴',
+        moves: ['四叶草之风', '理性振翅', '看穿概率']
+      },
+      {
+        name: '守护龙', type: '金钥匙·勇气',
+        desc: '手持黄金钥匙开启希望之门，传递1336援助的绿龙伙伴',
+        moves: ['黄金钥匙之光', '1336守护光线', '勇气吐息']
+      }
+    ],
+    researcherAsk: '研究员：欢迎！请选择一位陪你对抗赌博诱惑的洁净怪兽伙伴吧！',
+    researcherGot: nm => `获得了可靠的伙伴【${nm}】！\n村口警卫已经让开道路，向北前往【第1阶段：诱惑之森】吧！`,
+    researcherHeal: nm => `研究员：已为 ${nm} 恢复全部体力，并补充了5瓶恢复药！加油！`,
+    guardBlock: '警卫：等一下！没有洁净怪兽进入森林太危险了！\n请先去右边房子（研究所）选择你的伙伴吧！',
+    guardPass: '警卫：太好了！有可靠的伙伴陪着你！\n道路已畅通，向北进入【第1阶段：诱惑之森】吧！',
+    exitNeedMon: '请先进入右侧的研究所选择洁净怪兽伙伴！',
+    exitNeedClear: st => `你还没有答完 ${st} 的所有题目！\n请走近守护怪兽完成挑战！`,
+    alreadyClear: st => `你已经通关了 ${st}！\n沿着北侧道路前往下一阶段吧！`,
+    remLabel: n => `剩余:${n}题`,
+    scoreHud: s => `得分:${s.toLocaleString()}分`,
+    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss}出现了！（答对${unit}全部5道题即可获胜！）`,
+    whatToDo: nm => `${nm} 要做什么？`,
+    actFight: '技能攻击 (答题)',
+    actHeal: n => `恢复药 (${n}瓶)`,
+    noPotion: '没有剩余的恢复药了！',
+    usedPotion: nm => `使用了恢复药！${nm} 恢复了 40 点体力！`,
+    quizRem: n => `剩余题目: ${n}道`,
+    quizSkill: mv => `技能: ${mv}`,
+    quizTimer: '8秒内答对触发暴击(1.5倍) + 速度加分！',
+    quizCrit: '回答正确！触发暴击（1.5倍）！',
+    quizOk: '回答正确！',
+    quizNg: '答错了！该题将在本阶段后半部分再次出现！',
+    quizNext: '继续 ▶',
+    quizAnsLabel: '正确答案：',
+    atkMsg: (nm, mv, crit, pts) => `${nm} 使出了 ${mv}！${crit ? '触发暴击(1.5倍)！' : ''}(+${pts}分！)`,
+    missMsg: '答题错误，攻击落空了！错题已移至本阶段最后重新挑战！',
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} 使出了「${skill}」！\n${pnm} 受到了 ${dmg} 点伤害！`,
+    faintMsg: nm => `${nm} 体力耗尽了！休息后已恢复全部体力，再次挑战吧！`,
+    stageWin: (st, enm, lv, hpBonus) => `恭喜！通关【${st}】击败了 ${enm}！\n剩余HP奖励 +${hpBonus}分！（等级 Lv.${lv}）`,
+    bossMove: enm => `${enm} 让开了道路！沿着北侧通道前往下一阶段吧！`,
+    hofTitle: '★ 名人堂 ★',
+    hofSub: '冠山中学预防赌博大冒险排行榜',
+    hofPartner: (nm, lv) => `伙伴: ${nm} (Lv.${lv})`,
+    hofTotalScore: s => `总分: ${s.toLocaleString()}分`,
+    hofBreakdown: (dmg, spd, hp, pot) => `• 伤害得分: +${dmg} | 速度奖励: +${spd}\n• 4阶段HP合计: +${hp} | 剩余药水: +${pot}`,
+    rankTitle: '🏆 冠山中学学生排行榜 TOP 5',
+    replay: '重新开始游戏 ↻',
+    bosses: [
+      { name: '红色火焰巨龙', title: '第1阶段 诱惑之森首领', skills: ['红色火焰', '狂风振翅', '巨尾横扫'] },
+      { name: '熔岩傀儡', title: '第2阶段 谎言洞窟首领', skills: ['石拳重击', '熔岩投掷', '热浪屏障'] },
+      { name: '巨型地下蠕虫', title: '第3阶段 债务废墟首领', skills: ['旋转粉碎', '地面崩塌', '巨齿吞噬'] },
+      { name: '霜冻妖怪(寒冰傀儡)', title: '第4阶段 求助热线塔最终首领', skills: ['冰枪突刺', '绝对零度寒波', '冰锥乱射'] }
+    ],
+    units: ['Ⅰ. 赌博的概念与现状', 'Ⅱ. 心理陷阱与大脑变化', 'Ⅲ. 次生犯罪与危害', 'Ⅳ. 拒绝技巧与1336求助']
+  },
+  ru: {
+    actionBtn: 'Выбор /<br>Разговор',
+    badge: 'Школа Квансан · Профилактика игромании',
+    logo: 'КЛИНМОНСТР GOLD',
+    lblId: '№ ученика', phId: 'Напр: 20315',
+    lblName: 'Имя', phName: 'Напр: Иван',
+    startBtn: 'Начать игру ▶',
+    errEmpty: 'Введите номер ученика и имя!',
+    customTitle: 'Создай свой LEGO-аватар',
+    customSub: 'Используйте кнопки ◀ ▶ для выбора',
+    parts: ['Выражение лица', 'Прическа', 'Головной убор', 'Верх одежды', 'Низ одежды'],
+    faces: ['Улыбка', 'Смех', 'Подмигивание', 'Умные очки', 'Уверенный'],
+    hairs: ['Короткая', 'Каре', 'Хвостик', 'Два хвостика', 'Спортивная'],
+    hats: ['Без шапки', 'Красная кепка', 'Шляпа', 'Золотая корона', 'Наушники'],
+    tops: ['Синяя форма', 'Розовый кардиган', 'Зеленое худи', 'Оранжевая куртка', 'Фиолетовая рубашка'],
+    bottoms: ['Темно-синие брюки', 'Джинсы', 'Черные брюки', 'Бежевые брюки', 'Серые брюки'],
+    customDone: 'Выбрать этот аватар ✔',
+    welcome: (id, nm) => `Добро пожаловать, ${id} ${nm}!\nЭто LEGO-деревня. Сначала зайдите в два дома!`,
+    sign1: '① Инфо', sign2: '② Лаборатория',
+    maps: {
+      village: 'LEGO-Деревня', house1: 'Дом 1 (Гостиная с камином)', house2: 'Дом 2 (Шахматный зал · Лаборатория)',
+      forest: 'Этап 1: Лес Соблазнов', cave: 'Этап 2: Пещера Лжи', ruins: 'Этап 3: Руины Долгов', tower: 'Этап 4: Башня 1336'
+    },
+    guideLines: [
+      '【Правила приключения от Гида】\nПриключение состоит из 4 этапов!\n① Лес Соблазнов → ② Пещера Лжи → ③ Руины Долгов → ④ Башня 1336',
+      'Ответьте на викторину за 8 секунд для [Крит. удара (1.5x)] и бонуса скорости!',
+      'Итоговый счет складывается из урона, скорости, оставшегося HP за 4 этапа и неиспользованных зелий!'
+    ],
+    starterTitle: 'Выберите партнера Клинмона!',
+    starterFoot: 'Без Клинмона нельзя войти в Лес Соблазнов',
+    cleanmons: [
+      {
+        name: 'Кот-Щит', type: 'Рыцарь·Защита',
+        desc: 'Отражает соблазны рыцарским шлемом и щитом с сердцем',
+        moves: ['Блок щитом сердца', 'Твердый отказ', 'Рыцарский таран']
+      },
+      {
+        name: 'Ясная Птица', type: 'Удача·Разум',
+        desc: 'Синяя птица с клевером, видящая ложные шансы казино',
+        moves: ['Ветер клевера', 'Взмах разума', 'Прозрение шансов']
+      },
+      {
+        name: 'Дракон-Страж', type: 'Золотой ключ·Смелость',
+        desc: 'Открывает дверь надежды золотым ключом и линией 1336',
+        moves: ['Свет золотого ключа', 'Луч защиты 1336', 'Дыхание смелости']
+      }
+    ],
+    researcherAsk: 'Ученый: Привет! Выбери партнера Клинмона для борьбы с азартными играми!',
+    researcherGot: nm => `Вы получили партнера 【${nm}】!\nСтражник отошел в сторону. Идите на север в [Этап 1: Лес Соблазнов]!`,
+    researcherHeal: nm => `Ученый: Здоровье ${nm} восстановлено, добавлено 5 зелий! Удачи!`,
+    guardBlock: 'Стражник: Стой! Входить в лес без Клинмона опасно!\nЗайди в правый дом (Лабораторию) и выбери партнера!',
+    guardPass: 'Стражник: Отлично! С Клинмоном ты в безопасности!\nПуть на север в [Этап 1: Лес Соблазнов] открыт!',
+    exitNeedMon: 'Сначала зайдите в правый дом (Лабораторию) и выберите Клинмона!',
+    exitNeedClear: st => `Вы еще не решили все задачи в ${st}!\nПодойдите к боссу этапа!`,
+    alreadyClear: st => `Этап ${st} уже пройден!\nИдите на север к следующему этапу!`,
+    remLabel: n => `Осталось:${n}`,
+    scoreHud: s => `Счет:${s.toLocaleString()}`,
+    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\nПоявился ${boss}! (Решите все 5 задач по теме: ${unit}!)`,
+    whatToDo: nm => `Что сделает ${nm}?`,
+    actFight: 'Атака (Викторина)',
+    actHeal: n => `Зелье (${n} шт.)`,
+    noPotion: 'Зелья закончились!',
+    usedPotion: nm => `Использовано зелье! ${nm} восстановил 40 HP!`,
+    quizRem: n => `Осталось вопросов: ${n}`,
+    quizSkill: mv => `Навык: ${mv}`,
+    quizTimer: 'Ответ за 8 сек. = Крит. удар (1.5x) + бонус скорости!',
+    quizCrit: 'Верно! Критический удар (1.5x)!',
+    quizOk: 'Правильно!',
+    quizNg: 'Неверно! Вопрос появится снова в конце этого этапа!',
+    quizNext: 'Далее ▶',
+    quizAnsLabel: 'Ответ:',
+    atkMsg: (nm, mv, crit, pts) => `${nm} использует ${mv}! ${crit ? 'Крит. удар (1.5x)! ' : ''}(+${pts} очков!)`,
+    missMsg: 'Ошибка! Атака промахнулась, вопрос перенесен в конец этапа!',
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} использует «${skill}»!\n${pnm} получает ${dmg} урона!`,
+    faintMsg: nm => `${nm} без сил! После отдыха здоровье восстановлено. Попробуйте снова!`,
+    stageWin: (st, enm, lv, hpBonus) => `Пройдено 【${st}】! Побежден ${enm}!\nБонус HP: +${hpBonus} очков! (Lv.${lv})`,
+    bossMove: enm => `${enm} уступил дорогу! Идите на север к следующему этапу!`,
+    hofTitle: '★ ЗАЛ СЛАВЫ ★',
+    hofSub: 'Рейтинг учеников школы Квансан',
+    hofPartner: (nm, lv) => `Партнер: ${nm} (Lv.${lv})`,
+    hofTotalScore: s => `Итого: ${s.toLocaleString()} очк.`,
+    hofBreakdown: (dmg, spd, hp, pot) => `• Урон: +${dmg} | Скорость: +${spd}\n• HP 4 этапов: +${hp} | Зелья: +${pot}`,
+    rankTitle: '🏆 ТОП-5 РЕЙТИНГ УЧЕНИКОВ',
+    replay: 'Играть снова ↻',
+    bosses: [
+      { name: 'Красный Огненный Дракон', title: 'Босс 1 этапа: Лес Соблазнов', skills: ['Красное пламя', 'Шквальный взмах крыльев', 'Удар хвостом'] },
+      { name: 'Лавовый Голем', title: 'Босс 2 этапа: Пещера Лжи', skills: ['Удар каменным кулаком', 'Бросок лавы', 'Тепловой барьер'] },
+      { name: 'Гигантский Подземный Червь', title: 'Босс 3 этапа: Руины Долгов', skills: ['Вращающее дробление', 'Обвал земли', 'Поглощение гигантскими клыками'] },
+      { name: 'Ледяной Голем (Морозный Дух)', title: 'Финальный босс: Башня 1336', skills: ['Удар ледяным копьем', 'Волна абсолютного нуля', 'Град сосулек'] }
+    ],
+    units: ['I. Понятие азартных игр', 'II. Психологические ловушки', 'III. Преступления и вред', 'IV. Отказ и помощь 1336']
+  }
+};
+
+// ================== 2. 4개 국어 퀴즈 데이터 (4단계 × 5문제 = 20문제) ==================
+const QUIZ_TRANSLATIONS = {
+  ko: [
+    [
+      { q: "'도박'의 핵심적인 세 가지 요소로 바르게 짝지어진 것은?", a: "재물(돈) - 우연성 - 득실", ds: ["노력 - 실력 - 공정한 보상", "시간 - 취미 - 스트레스 해소", "규칙 - 협동 - 공동의 목표"], ex: "도박은 재물을 걸고 우연한 승부에 의해 재산상 이익과 손실이 결정되는 행위야." },
+      { q: "청소년이 온라인 불법 도박에 쉽게 빠지는 이유로 가장 거리가 먼 것은?", a: "국가에서 청소년 전용 도박을 합법 운영해서", ds: ["스마트폰으로 24시간 접속 가능해서", "1,000원 등 소액으로도 시작할 수 있어서", "SNS 광고나 친구의 유혹을 받아서"], ex: "국가에서 운영하는 청소년 전용 합법 도박은 전혀 존재하지 않아!" },
+      { q: "다음 중 청소년에게 법적으로 허용되는 사행성 게임이나 도박은?", a: "허용되는 합법적 도박은 하나도 없다", ds: ["불법 스포츠 토토", "사다리·달팽이 등 미니게임 베팅", "친구들과 돈을 걸고 하는 내기 게임"], ex: "청소년에게는 모든 형태의 사행성 도박과 돈 내기가 법으로 금지되어 있어." },
+      { q: "SNS나 불법 웹툰 사이트에 뜨는 도박 광고의 특징으로 옳지 않은 것은?", a: "도박의 위험성과 중독 예방법을 크게 안내한다", ds: ["'첫 충전 보너스', '꽁머니'로 유혹한다", "합법 스포츠 분석이나 재테크처럼 위장한다", "연예인 사진을 무단 도용해 신뢰감을 준다"], ex: "불법 도박 사이트는 위험성을 숨기고 달콤한 말로만 접속을 유도해." },
+      { q: "청소년 도박이 단순한 '장난'이나 '놀이'가 아닌 심각한 문제인 이유는?", a: "뇌가 발달하는 시기라 중독 속도가 빠르기 때문", ds: ["도박을 하면 키가 크지 않기 때문", "학교 시험 점수가 0점 처리되기 때문", "스마트폰 배터리가 빨리 닳기 때문"], ex: "청소년기는 충동을 조절하는 전두엽이 발달 중이라 성인보다 중독이 훨씬 빠르게 진행돼." }
+    ],
+    [
+      { q: "초기에 소액으로 돈을 따면서 '나는 운과 실력이 좋다'고 착각하게 만드는 심리적 단계는?", a: "승리 단계 (초심자의 행운)", ds: ["절망 단계", "포기 단계", "회복 단계"], ex: "초기의 작은 당첨 경험(승리 단계)은 도박에 깊이 빠지게 만드는 가장 위험한 덫이야." },
+      { q: "잃은 돈을 만회하려고 더 큰 돈을 걸다가 결국 빚더미에 앉게 만드는 가장 위험한 심리는?", a: "본전 심리 (추격 매수)", ds: ["이타심", "협동심", "만족감"], ex: "잃은 돈을 도박으로 되찾으려는 '본전 심리' 때문에 멈추지 못하고 파국으로 치닫게 돼." },
+      { q: "도박 중독이 깊어질수록 나타나는 행동 변화로 알맞지 않은 것은?", a: "돈의 가치를 알고 저축하는 습관이 생긴다", ds: ["부모님이나 친구에게 거짓말이 늘어난다", "수업 시간에도 불안해하거나 예민해진다", "학업 성적이 떨어지고 기존 취미에 흥미를 잃는다"], ex: "도박에 빠지면 현실의 돈 가치를 잃어버리고 거짓말과 결석이 늘어나." },
+      { q: "불법 도박 운영자가 처음 접속한 청소년에게 일부러 돈을 따게 해주는 이유는?", a: "쾌감을 맛보게 해 더 큰 돈을 입금시키려고", ds: ["청소년들의 용돈을 보태주기 위해서", "사이트 운영자가 계산 실수를 해서", "청소년의 수학 계산 능력을 키워주려고"], ex: "운영자가 확률을 조작해 처음엔 따게 해준 뒤, 큰돈을 걸면 모두 잃게 만들어." },
+      { q: "도박에 중독되면 뇌에서 분비되어 강한 쾌감과 중독을 유발하는 신경전달물질은?", a: "도파민", ds: ["멜라토닌", "인슐린", "헤모글로빈"], ex: "도박의 불확실한 보상은 뇌에서 도파민을 과다 분비시켜 점점 더 강한 자극을 찾게 만들어." }
+    ],
+    [
+      { q: "도박 자금을 마련하기 위해 친구 돈을 빌린 뒤 갚지 못하거나 갈취하는 현상과 연결되는 것은?", a: "학교폭력 및 청소년 범죄", ds: ["봉사활동 시간 인정", "교내 모범상 수상", "건전한 경제 관념 형성"], ex: "도박 빚을 갚기 위해 금품 갈취, 중고거래 사기 등 2차 범죄로 이어지는 경우가 많아." },
+      { q: "불법 도박 사이트에 개인정보(이름, 연락처, 계좌번호)를 입력했을 때 발생할 수 있는 위험은?", a: "보이스피싱 등 범죄 조직에 팔려 악용된다", ds: ["은행에서 우대 금리 혜택을 준다", "생활기록부에 모범 학생으로 기록된다", "아무런 불이익 없이 즉시 탈퇴가 완료된다"], ex: "입력한 개인정보와 계좌는 대포통장이나 보이스피싱, 협박 수단으로 악용될 수 있어." },
+      { q: "다음 중 '도박 중독'의 위험 신호(자각 증상)에 해당하는 것은?", a: "도박을 안 하면 불안·초조해 일상이 어렵다", ds: ["스포츠 경기를 내기 없이 순수하게 응원한다", "용돈 기입장을 쓰며 계획적으로 소비한다", "주말에 친구들과 운동장에서 축구를 한다"], ex: "도박을 멈췄을 때 불안하고 초조한 금단 증상이 나타난다면 이미 중독 위험 신호야." },
+      { q: "'대리 베팅'이나 '총판(친구 모집책)' 아르바이트 제안에 대한 올바른 설명은?", a: "친구를 끌어들이는 중대한 형사 처벌 범죄다", ds: ["용돈을 쉽게 벌 수 있는 합법 청소년 알바다", "학생이라서 적발되어도 처벌받지 않는다", "수익 일부를 기부하면 법적 문제가 없다"], ex: "도박 사이트 홍보나 회원 모집(총판)은 도박 공간 개설 방조 등 무거운 형사 처벌 대상이야." },
+      { q: "도박 중독을 개인의 의지 부족이 아닌 '질병(행위 중독)'으로 보는 이유는?", a: "뇌의 보상 회로와 자제력 기능이 손상되기 때문", ds: ["약을 한 번 먹으면 100% 완치되기 때문", "감기처럼 기침과 콧물이 동반되기 때문", "특정 혈액형만 유전적으로 걸리기 때문"], ex: "반복된 도박 자극은 뇌 구조를 실제로 변화시키므로 전문적인 상담과 치유가 필요한 질병이야." }
+    ],
+    [
+      { q: "친구가 '5천 원 줄 테니 한 번만 해봐'라며 도박 사이트를 권유할 때 올바른 대처는?", a: "'불법 도박은 절대 안 해'라며 단호히 거절한다", ds: ["우정을 위해 한 번만 해주고 바로 탈퇴한다", "5천 원만 따서 맛있는 걸 사 먹고 그만둔다", "다른 친구들에게도 좋은 사이트라고 알린다"], ex: "호기심에 한 번만 해보는 것이 중독의 시작! 단호하게 거절하고 자리를 피해야 해." },
+      { q: "도박으로 돈을 잃어 혼자 해결할 수 없는 상황에 빠졌을 때 가장 먼저 할 행동은?", a: "부모님, 선생님, 상담 기관에 도움을 요청한다", ds: ["다른 도박 사이트에서 돈을 따서 빚을 갚는다", "불법 사채나 대리 입금으로 급한 불을 끈다", "아무에게도 말 안 하고 결석하며 혼자 고민한다"], ex: "혼자 해결하려 할수록 상황은 더 악화돼. 믿을 수 있는 어른과 전문 기관에 바로 알려야 해." },
+      { q: "도박 문제로 어려움을 겪는 청소년을 위해 무료 상담을 제공하는 '한국도박문제예방치유원' 헬프라인 번호는?", a: "국번 없이 1336", ds: ["국번 없이 112", "국번 없이 119", "국번 없이 114"], ex: "한국도박문제예방치유원 헬프라인은 국번 없이 1336! 꼭 기억해 두자." },
+      { q: "한국도박문제예방치유원 상담 서비스에 대한 설명으로 옳지 않은 것은?", a: "청소년은 부모와 동행해야만 전화 상담이 된다", ds: ["전화 외에 문자(#1336)나 채팅 상담이 가능하다", "상담 내용은 철저하게 비밀이 보장된다", "친구나 가족의 도박 문제도 상담받을 수 있다"], ex: "1336 상담은 청소년 혼자서도 언제든 무료로 전화·문자·채팅 상담을 받을 수 있어." },
+      { q: "도박의 유혹에서 벗어나 건강한 학교생활을 유지하기 위한 방법으로 적절하지 않은 것은?", a: "스트레스 받을 때마다 소액 내기 게임을 한다", ds: ["도박 관련 앱이나 스팸 문자를 즉시 차단한다", "운동, 악기, 동아리 등 건전한 대체 여가를 찾는다", "유해 사이트 차단 프로그램을 설치한다"], ex: "소액 내기 역시 사행심을 키우는 도박의 시작점이므로 건전한 취미로 스트레스를 풀어야 해." }
+    ]
+  ],
+  en: [
+    [
+      { q: "Which are the three core elements of 'gambling'?", a: "Money/Property - Chance - Gain/Loss", ds: ["Effort - Skill - Fair Reward", "Time - Hobby - Stress Relief", "Rules - Teamwork - Shared Goal"], ex: "Gambling involves betting money on an uncertain outcome for financial gain or loss." },
+      { q: "Which is NOT a reason why teens easily fall into illegal online gambling?", a: "The government legally runs teen-only gambling sites", ds: ["24/7 access via smartphones", "Can start with small amounts like $1–$5", "Temptation from SNS ads or friends"], ex: "There are NO legal gambling sites for teenagers operated by the government!" },
+      { q: "Which form of betting or gambling is legally permitted for teenagers?", a: "None; all gambling is illegal for teens", ds: ["Illegal sports betting", "Mini-game betting like ladder games", "Betting money on games with friends"], ex: "All forms of gambling and money betting are strictly prohibited for minors." },
+      { q: "Which is NOT true about gambling ads on SNS or illegal webtoon sites?", a: "They clearly warn about addiction risks and prevention", ds: ["They lure users with 'free bonus money'", "They disguise themselves as legal investments", "They misuse celebrity photos to look trustworthy"], ex: "Illegal sites hide the risks and use sweet lies to lure teenagers." },
+      { q: "Why is teen gambling a serious issue rather than a simple game?", a: "Developing teen brains get addicted much faster", ds: ["Because gambling stops your height growth", "School test scores automatically become zero", "Smartphone batteries drain too quickly"], ex: "Because the prefrontal cortex is still developing, teens become addicted far faster than adults." }
+    ],
+    [
+      { q: "What stage makes beginners believe 'I am lucky and skilled' after small early wins?", a: "Winning Phase (Beginner's Luck)", ds: ["Despair Phase", "Giving-up Phase", "Recovery Phase"], ex: "Small early wins create a false sense of confidence, acting as the most dangerous trap." },
+      { q: "What dangerous mindset drives people to bet bigger to recover lost money, leading to debt?", a: "Chasing Losses (Break-even Mindset)", ds: ["Altruism", "Cooperation", "Contentment"], ex: "Trying to win back lost money through more gambling leads straight to financial ruin." },
+      { q: "Which is NOT a behavioral change seen as gambling addiction deepens?", a: "Learning the value of money and saving habits", ds: ["Lying more often to parents and friends", "Feeling anxious and irritable during class", "Dropping grades and losing interest in hobbies"], ex: "Gambling addiction destroys financial sense and increases lies and school absences." },
+      { q: "Why do illegal gambling operators let new teen users win at first?", a: "To make them taste the thrill and deposit bigger money", ds: ["To help teenagers earn extra allowance", "Because the operator made a math mistake", "To improve teenagers' math skills"], ex: "Operators rig the odds to let beginners win small first, then take everything when they bet big." },
+      { q: "Which neurotransmitter is released in excess during gambling, causing intense pleasure and addiction?", a: "Dopamine", ds: ["Melatonin", "Insulin", "Hemoglobin"], ex: "Uncertain rewards trigger massive dopamine spikes, making the brain crave stronger thrills." }
+    ],
+    [
+      { q: "Borrowing money from friends for gambling and failing to repay or extorting leads to:", a: "School violence and youth crime", ds: ["Volunteer service hours", "School model student awards", "Healthy economic habits"], ex: "Gambling debts often push teens into secondary crimes like extortion and online fraud." },
+      { q: "What happens if you enter personal info (name, phone, bank account) on an illegal gambling site?", a: "Sold to crime rings for voice phishing & scams", ds: ["Banks offer preferential interest rates", "Recorded as a model student at school", "Account is safely deleted without harm"], ex: "Your personal and bank data can be abused for voice phishing, mule accounts, and blackmail." },
+      { q: "Which of the following is a warning sign of gambling addiction?", a: "Feeling anxious and restless when not gambling", ds: ["Cheering for sports purely without betting", "Keeping an allowance ledger to spend wisely", "Playing soccer with friends on weekends"], ex: "Withdrawal symptoms like anxiety and restlessness when stopping indicate addiction." },
+      { q: "Which is true about 'proxy betting' or 'recruiting friends (promoter)' part-time job offers?", a: "It is a serious crime subject to criminal punishment", ds: ["It is a legal part-time job for teens", "Students are never punished even if caught", "It is legal if you donate part of the profit"], ex: "Promoting gambling sites or recruiting users is a severe criminal offense." },
+      { q: "Why is gambling addiction considered a 'disease (behavioral addiction)' rather than weak will?", a: "Repeated stimulation damages brain reward & control circuits", ds: ["A single pill cures it 100%", "It causes coughing and a runny nose like a cold", "Only specific blood types catch it"], ex: "Repeated gambling physically alters brain circuits, requiring professional counseling and treatment." }
+    ],
+    [
+      { q: "What is the right response when a friend offers $5 to try a gambling site just once?", a: "Firmly refuse: 'I never do illegal gambling' and leave", ds: ["Try it once for friendship and then quit", "Win just $5 to buy snacks and stop", "Tell other friends it is a great site"], ex: "Trying 'just once' out of curiosity is how addiction begins. Refuse firmly!" },
+      { q: "When you lose money gambling and cannot solve it alone, what should you do first?", a: "Ask parents, teachers, or counseling centers for help", ds: ["Gamble on another site to pay off the debt", "Use illegal loans to cover the immediate loss", "Skip school and worry alone without telling anyone"], ex: "Solving it alone makes it worse. Tell trusted adults and professional agencies immediately." },
+      { q: "What is the free helpline number for the Korea Center on Gambling Problems?", a: "1336 (no area code)", ds: ["112 (no area code)", "119 (no area code)", "114 (no area code)"], ex: "Remember 1336! It is the free 24/7 helpline for gambling problems." },
+      { q: "Which statement about the 1336 gambling counseling service is FALSE?", a: "Teens must be accompanied by parents to call", ds: ["Text (#1336) and online chat are also available", "All counseling is strictly confidential", "Friends and family can also receive counseling"], ex: "Teens can call, text (#1336), or chat alone for free at any time." },
+      { q: "Which is NOT an appropriate way to stay away from gambling and enjoy school life?", a: "Play small-money betting games whenever stressed", ds: ["Immediately block gambling apps and spam texts", "Find healthy hobbies like sports, music, or clubs", "Install harmful-site blocking software"], ex: "Even small-money bets fuel gambling impulses. Relieve stress with healthy hobbies!" }
+    ]
+  ],
+  zh: [
+    [
+      { q: "下列哪一项正确概括了“赌博”的三个核心要素？", a: "财物(金钱) - 偶然性 - 得失", ds: ["努力 - 实力 - 公正回报", "时间 - 兴趣 - 缓解压力", "规则 - 合作 - 共同目标"], ex: "赌博是指以财物为赌注，根据偶然的胜负决定财产得失的行为。" },
+      { q: "关于青少年容易陷入网络非法赌博的原因，最不相符的是？", a: "国家合法运营青少年专用赌博网站", ds: ["通过智能手机24小时随时可登录", "仅用1000韩元等小额资金就能开始", "受到社交广告或朋友的诱惑"], ex: "国家根本不存在所谓合法的青少年专用赌博网站！" },
+      { q: "下列哪一项是法律允许青少年参与的博彩游戏或赌博？", a: "没有任何允许青少年参与的合法赌博", ds: ["非法体育博彩", "梯子游戏、蜗牛赛跑等迷你下注", "和朋友之间赌钱的游戏"], ex: "法律严禁青少年参与任何形式的博彩赌博和金钱打赌。" },
+      { q: "关于社交软件或非法漫画网站上赌博广告的特点，错误的是？", a: "会醒目地提示赌博的危害和戒赌方法", ds: ["用“首充奖励”、“免费彩金”进行诱惑", "伪装成合法的体育分析或理财投资", "盗用明星照片以增加可信度"], ex: "非法赌博网站会隐瞒危害，只用花言巧语诱骗青少年点击。" },
+      { q: "青少年赌博不是单纯的“玩笑”或“游戏”，而是严重问题的原因是？", a: "大脑正处于发育期，成瘾速度比成人快得多", ds: ["因为赌博会导致长不高", "学校考试成绩会自动变成0分", "智能手机电池会消耗得太快"], ex: "青少年控制冲动的前额叶尚未发育成熟，成瘾速度远快于成年人。" }
+    ],
+    [
+      { q: "初期赢了小钱后，让人产生“我运气好、实力强”错觉的心理阶段是？", a: "赢钱阶段（新手的好运）", ds: ["绝望阶段", "放弃阶段", "恢复阶段"], ex: "初期的小额中奖体验会让人产生盲目自信，这是最危险的陷阱。" },
+      { q: "为了挽回输掉的钱而投入更大赌注，最终债台高筑的危险心理是？", a: "回本心理（追击下注）", ds: ["利他心理", "合作精神", "满足感"], ex: "想靠继续赌博赢回本金的“回本心理”会让人无法自拔，最终走向破产。" },
+      { q: "随着赌博成瘾加深，不会出现的行为变化是？", a: "懂得金钱的价值并养成储蓄习惯", ds: ["对父母或朋友撒谎的次数增多", "上课时也感到焦虑、敏感不安", "学习成绩下降，对原有爱好失去兴趣"], ex: "沉迷赌博会让人丧失金钱观念，导致撒谎和旷课不断增加。" },
+      { q: "非法赌博运营者故意让刚登录的青少年赢钱的原因是？", a: "为了让他们尝到甜头，诱导充值更多钱", ds: ["为了补贴青少年的零花钱", "因为网站运营者计算失误", "为了提高青少年的数学计算能力"], ex: "后台会操控概率先让你赢小钱，等你投入大钱时就会全部输光。" },
+      { q: "赌博成瘾时，大脑分泌并引发强烈快感与依赖的神经递质是？", a: "多巴胺", ds: ["褪黑素", "胰岛素", "血红蛋白"], ex: "赌博的不确定性奖励会促使大脑过量分泌多巴胺，让人不断追求更强刺激。" }
+    ],
+    [
+      { q: "为了筹集赌资向朋友借钱不还，甚至进行威胁勒索，这与什么密切相关？", a: "校园暴力及青少年犯罪", ds: ["志愿服务时间认证", "校内模范生表彰", "树立健康的经济观念"], ex: "为了偿还赌债，往往会演变为勒索、二手交易诈骗等次生犯罪。" },
+      { q: "在非法赌博网站输入个人信息（姓名、电话、银行账号）可能带来的风险是？", a: "被卖给电信诈骗等犯罪团伙并遭恶意利用", ds: ["银行会给予优惠利率", "学生档案中会记录为模范学生", "没有任何损失并立即完成注销"], ex: "输入的个人信息和账户极易被用于洗钱账户、电信诈骗或敲诈勒索。" },
+      { q: "下列哪一项属于“赌博成瘾”的危险信号（自我察觉症状）？", a: "不赌博就会焦虑不安，难以正常生活", ds: ["不赌输赢，纯粹地为体育比赛加油", "坚持记账并有计划地消费零花钱", "周末和朋友在操场踢足球挥洒汗水"], ex: "停止赌博时若出现焦躁不安等戒断反应，说明已经处于成瘾危险之中。" },
+      { q: "关于“代下注”或“招揽朋友（代理推广）”兼职提议，正确的说法是？", a: "拉朋友入坑是会受到刑事处罚的严重犯罪", ds: ["这是轻松赚零花钱的合法青少年兼职", "因为是学生，即使被抓也不会受罚", "只要捐出一部分收益就不算违法"], ex: "推广赌博网站或招揽会员属于开设赌场共犯，将面临严厉的刑事处罚。" },
+      { q: "不把赌博成瘾单纯看作“意志薄弱”，而视为“疾病（行为成瘾）”的原因是？", a: "反复刺激会实际损伤大脑的奖赏回路与自控功能", ds: ["因为只要吃一次药就能100%痊愈", "像感冒一样会伴随咳嗽和流鼻涕", "只有特定血型才会遗传患病"], ex: "反复的赌博刺激会改变大脑生理结构，需要接受专业的心理咨询与治疗。" }
+    ],
+    [
+      { q: "当好朋友说“我给你5000韩元，就玩一次试试”并推荐赌博网站时，正确的做法是？", a: "果断拒绝：“我绝不碰非法赌博”并离开", ds: ["为了朋友义气只玩一次就马上注销", "赢了5000韩元买好吃的后就收手", "向其他朋友宣传这是个好网站"], ex: "出于好奇“只玩一次”正是成瘾的开端！必须果断拒绝并远离。" },
+      { q: "因赌博输钱陷入无法独自解决的困境时，最先应该采取的行动是？", a: "向父母、老师或专业咨询机构坦白并求助", ds: ["去其他赌博网站赢钱来还债", "借非法高利贷或代付先解燃眉之急", "谁也不告诉，旷课独自苦恼"], ex: "越想独自解决情况越糟，必须立刻向信任的长辈和专业机构求助。" },
+      { q: "韩国赌博问题预防治愈院为受赌博困扰的青少年提供的免费求助热线是？", a: "直拨 1336", ds: ["直拨 112", "直拨 119", "直拨 114"], ex: "韩国赌博问题预防治愈院热线是直拨 1336！请务必牢记。" },
+      { q: "关于韩国赌博问题预防治愈院咨询服务的说明，错误的是？", a: "青少年必须有父母陪同才能进行电话咨询", ds: ["除电话外，还支持短信(#1336)和在线咨询", "咨询内容会受到严格的保密保护", "不仅本人，朋友或家人的赌博问题也可咨询"], ex: "青少年无需父母陪同，随时可以独自免费拨打1336或发短信咨询。" },
+      { q: "为了远离赌博诱惑、保持健康校园生活，最不恰当的做法是？", a: "每当有压力时就玩小额赌钱游戏放松", ds: ["立即屏蔽手机里的赌博软件和垃圾短信", "寻找运动、乐器、社团等健康的替代爱好", "安装不良网站拦截软件切断访问环境"], ex: "小额打赌同样会助长投机心理，应通过健康的兴趣爱好来释放压力。" }
+    ]
+  ],
+  ru: [
+    [
+      { q: "Какие три элемента являются ключевыми признаками «азартной игры»?", a: "Деньги/имущество - Случайность - Выигрыш/проигрыш", ds: ["Труд - Мастерство - Честная награда", "Время - Хобби - Снятие стресса", "Правила - Команда - Общая цель"], ex: "Азартная игра — это ставка денег на случайный исход ради выигрыша." },
+      { q: "Что НЕ является причиной вовлечения подростков в нелегальные онлайн-игры?", a: "Государство легально открыло казино для подростков", ds: ["Доступ со смартфона 24 часа в сутки", "Можно начать с мелких сумм (1000 вон)", "Соблазн от рекламы в соцсетях и друзей"], ex: "Государство НЕ проводит легальных азартных игр для подростков!" },
+      { q: "Какие азартные игры на деньги разрешены подросткам по закону?", a: "Никакие, все азартные игры запрещены", ds: ["Нелегальные ставки на спорт", "Мини-игры (лесенка, улитки и др.)", "Игры на деньги с друзьями"], ex: "Для несовершеннолетних законом запрещены любые игры на деньги." },
+      { q: "Что НЕ верно о рекламе казино в соцсетях и на пиратских сайтах?", a: "Она честно предупреждает об опасности зависимости", ds: ["Заманивает «бонусами за первый депозит»", "Маскируется под легальные инвестиции", "Незаконно использует фото знаменитостей"], ex: "Нелегальные сайты скрывают риски и заманивают сладкой ложью." },
+      { q: "Почему подростковая игромания — это серьезная проблема, а не просто игра?", a: "Мозг подростка развивается, и зависимость возникает быстрее", ds: ["Потому что от игр перестают расти", "Оценки в школе автоматически станут нулями", "Слишком быстро садится батарея телефона"], ex: "Из-за развития префронтальной коры подростки привыкают гораздо быстрее взрослых." }
+    ],
+    [
+      { q: "На какой стадии после мелких выигрышей кажется: «Мне везет, я профи»?", a: "Стадия выигрыша (удача новичка)", ds: ["Стадия отчаяния", "Стадия отказа", "Стадия выздоровления"], ex: "Первые мелкие выигрыши создают ложную уверенность — это главная ловушка." },
+      { q: "Как называется опасное желание отыграться, приводящее к огромным долгам?", a: "Психология отыгрыша (погоня за проигрышем)", ds: ["Альтруизм", "Сотрудничество", "Удовлетворение"], ex: "Попытка вернуть проигранные деньги через новые ставки ведет к краху." },
+      { q: "Какое изменение поведения НЕ характерно при развитии игромании?", a: "Понимание ценности денег и привычка копить", ds: ["Частая ложь родителям и друзьям", "Тревожность и раздражительность на уроках", "Снижение успеваемости и потеря интереса к хобби"], ex: "Игромания разрушает отношение к деньгам и усиливает лживость." },
+      { q: "Зачем владельцы нелегальных сайтов дают новичкам-подросткам выиграть в начале?", a: "Чтобы вызвать азарт и заставить внести крупные суммы", ds: ["Чтобы добавить подросткам денег на карманные расходы", "Из-за ошибки в расчетах сайта", "Чтобы развить математические способности"], ex: "Алгоритм настроен так, чтобы дать выиграть мелочь, а затем забрать всё." },
+      { q: "Какой нейромедиатор вырабатывается в мозге при игре, вызывая эйфорию и зависимость?", a: "Дофамин", ds: ["Мелатонин", "Инсулин", "Гемоглобин"], ex: "Непредсказуемый выигрыш вызывает выброс дофамина, требуя все большего риска." }
+    ],
+    [
+      { q: "К чему приводит занимание денег у друзей на игру с невозвратом или вымогательством?", a: "К школьному насилию и подростковой преступности", ds: ["К зачету волонтерских часов", "К награде образцового ученика", "К здоровым финансовым привычкам"], ex: "Игровые долги часто толкают подростков на вымогательство и мошенничество." },
+      { q: "Чем опасен ввод личных данных (имя, телефон, счет) на нелегальном сайте?", a: "Их продадут мошенникам для фишинга и шантажа", ds: ["Банк повысит процент по вкладу", "В школе запишут в отличники", "Аккаунт удалят без последствий"], ex: "Ваши данные и счета преступники используют для обмана и шантажа." },
+      { q: "Что из перечисленного является тревожным признаком игромании?", a: "Тревога и раздражение, если нет возможности играть", ds: ["Болеть за любимую команду без ставок", "Вести учет карманных денег", "Играть с друзьями в футбол на выходных"], ex: "Тревога при прекращении игры (синдром отмены) — явный признак зависимости." },
+      { q: "Что верно о предложениях подработать «ставками за других» или «приглашением друзей»?", a: "Это тяжкое уголовное преступление", ds: ["Это легальная подработка для школьников", "Школьников не наказывают даже при поимке", "Это законно, если отдать часть на благотворительность"], ex: "Реклама казино и вербовка игроков караются по уголовному закону." },
+      { q: "Почему игроманию считают «болезнью», а не просто слабостью воли?", a: "Постоянная стимуляция повреждает центры контроля в мозге", ds: ["Потому что она лечится одной таблеткой", "Она вызывает кашель и насморк как простуда", "Ей болеют только люди с определенной группой крови"], ex: "Азартные игры физически меняют работу мозга, поэтому нужна помощь специалистов." }
+    ],
+    [
+      { q: "Как правильно поступить, если друг дает 5000 вон и зовет «сыграть разок»?", a: "Твердо отказать: «Я не играю в нелегальные игры» и уйти", ds: ["Сыграть один раз ради дружбы и удалить сайт", "Выиграть 5000 вон на еду и остановиться", "Рассказать другим друзьям об этом сайте"], ex: "Любопытство «всего один раз» — начало зависимости. Откажите твердо!" },
+      { q: "Что нужно сделать в первую очередь, если вы проиграли деньги и не можете решить проблему?", a: "Рассказать родителям, учителям или позвонить в службу помощи", ds: ["Отыграться на другом сайте", "Взять нелегальный заем под огромный процент", "Прогуливать школу и молчать"], ex: "Попытки решить проблему в одиночку только ухудшают ситуацию. Обратитесь к взрослым!" },
+      { q: "По какому бесплатному номеру можно получить помощь при игровой зависимости в Корее?", a: "1336 (без кода города)", ds: ["112 (без кода города)", "119 (без кода города)", "114 (без кода города)"], ex: "Запомните номер 1336! Это бесплатная круглосуточная линия помощи." },
+      { q: "Какое утверждение о службе помощи 1336 является НЕВЕРНЫМ?", a: "Подросток может звонить только в присутствии родителей", ds: ["Доступны СМС (#1336) и онлайн-чат", "Гарантируется полная конфиденциальность", "Помощь могут получить также друзья и семья"], ex: "Подростки могут звонить или писать в 1336 самостоятельно, бесплатно и анонимно." },
+      { q: "Какой способ НЕ подходит для защиты от азартных игр и здоровой школьной жизни?", a: "Играть на мелкие деньги каждый раз при стрессе", ds: ["Сразу блокировать игровые приложения и спам", "Найти здоровые хобби: спорт, музыку, кружки", "Установить программу блокировки вредных сайтов"], ex: "Даже мелкие ставки разжигают азарт. Снимайте стресс спортом и хобби!" }
+    ]
+  ]
+};
+
+// ================== 3. 아바타 커스터마이징 데이터 (5부위 × 5옵션) ==================
+const CUSTOM_DATA = {
+  faces: ['smile', 'laugh', 'wink', 'glasses', 'smirk'],
+  hairs: [
+    { style: 'short', col: '#2b2420' },
+    { style: 'bob', col: '#4a2e1b' },
+    { style: 'pony', col: '#6b3e26' },
+    { style: 'twin', col: '#8c4a27' },
+    { style: 'spiky', col: '#1c1e26' }
+  ],
+  hats: ['none', 'cap', 'hat', 'crown', 'headset'],
+  tops: ['#3b6ec2', '#f06595', '#2f9e44', '#f59f00', '#7048e8'],
+  bottoms: ['#2c3545', '#3b5bdb', '#212529', '#a68a64', '#495057']
+};
+
+const CLEANMON_BASE = [
+  { id: 'cat', hp: 70, atk: 24 },
+  { id: 'bird', hp: 65, atk: 26 },
+  { id: 'dragon', hp: 68, atk: 25 }
+];
+
+const STAGE_META = [
+  { id: 0, mapKey: 'forest', sp: 'reddragon', lvl: 6 },
+  { id: 1, mapKey: 'cave', sp: 'lavagolem', lvl: 10 },
+  { id: 2, mapKey: 'ruins', sp: 'sandworm', lvl: 14 },
+  { id: 3, mapKey: 'tower', sp: 'icegolem', lvl: 18 }
+];
+
+// ================== 4. 레고 미니피규어 & 레고 몬스터 스프라이트 렌더러 ==================
+const legoCache = {};
+function drawCustomLego(cfg, scale = 1) {
+  const key = `${cfg.face}_${cfg.hair}_${cfg.hat}_${cfg.top}_${cfg.bottom}_${scale}`;
+  if (legoCache[key]) return legoCache[key];
+  const W = Math.round(48 * scale), H = Math.round(58 * scale);
+  const cvs = document.createElement('canvas'); cvs.width = W; cvs.height = H;
+  const c = cvs.getContext('2d');
+  c.scale(scale, scale);
+
+  const skin = '#ffd43b', skinDark = '#eab308';
+  const hairObj = CUSTOM_DATA.hairs[cfg.hair];
+  const hatType = CUSTOM_DATA.hats[cfg.hat];
+  const faceType = CUSTOM_DATA.faces[cfg.face];
+  const topCol = CUSTOM_DATA.tops[cfg.top];
+  const botCol = CUSTOM_DATA.bottoms[cfg.bottom];
+
+  c.fillStyle = skinDark; c.fillRect(19, 3, 10, 4);
+  c.strokeStyle = '#1e1e28'; c.lineWidth = 1.5; c.strokeRect(19, 3, 10, 4);
+
+  c.fillStyle = skin;
+  c.beginPath(); c.roundRect(14, 7, 20, 17, 4); c.fill(); c.stroke();
+
+  c.fillStyle = hairObj.col;
+  if (hairObj.style === 'short') {
+    c.beginPath(); c.roundRect(13, 5, 22, 6, 3); c.fill(); c.stroke();
+  } else if (hairObj.style === 'bob') {
+    c.fillRect(12, 7, 3, 14); c.fillRect(33, 7, 3, 14);
+    c.beginPath(); c.roundRect(12, 5, 24, 6, 3); c.fill(); c.stroke();
+  } else if (hairObj.style === 'pony') {
+    c.beginPath(); c.roundRect(13, 5, 22, 6, 3); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(36, 11, 3.5, 6, 0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (hairObj.style === 'twin') {
+    c.beginPath(); c.roundRect(13, 5, 22, 6, 3); c.fill(); c.stroke();
+    c.fillRect(10, 10, 3, 11); c.fillRect(35, 10, 3, 11);
+  } else if (hairObj.style === 'spiky') {
+    c.beginPath(); c.roundRect(13, 5, 22, 6, 3); c.fill(); c.stroke();
+    c.fillRect(16, 2, 4, 4); c.fillRect(22, 1, 4, 5); c.fillRect(28, 2, 4, 4);
+  }
+
+  if (hatType === 'cap') {
+    c.fillStyle = '#e03131';
+    c.beginPath(); c.roundRect(13, 4, 22, 7, 3); c.fill(); c.stroke();
+    c.fillRect(14, 9, 24, 2.5);
+  } else if (hatType === 'hat') {
+    c.fillStyle = '#8c6239';
+    c.beginPath(); c.roundRect(14, 3, 20, 7, 3); c.fill(); c.stroke();
+    c.fillRect(10, 9, 28, 2.5);
+  } else if (hatType === 'crown') {
+    c.fillStyle = '#fcc419';
+    c.beginPath(); c.moveTo(15, 7); c.lineTo(15, 1); c.lineTo(20, 5); c.lineTo(24, 0); c.lineTo(28, 5); c.lineTo(33, 1); c.lineTo(33, 7); c.closePath(); c.fill(); c.stroke();
+  } else if (hatType === 'headset') {
+    c.strokeStyle = '#ff4d4d'; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(24, 12, 12, Math.PI, 0); c.stroke();
+    c.fillStyle = '#ff4d4d'; c.fillRect(10, 11, 4, 7); c.fillRect(34, 11, 4, 7);
+    c.strokeStyle = '#1e1e28'; c.lineWidth = 1.5;
+  }
+
+  c.fillStyle = '#1e1e28'; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.4;
+  if (faceType === 'smile') {
+    c.beginPath(); c.arc(20, 15, 1.6, 0, Math.PI * 2); c.arc(28, 15, 1.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(24, 18, 3.5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (faceType === 'laugh') {
+    c.beginPath(); c.arc(20, 15, 2, Math.PI, 0); c.stroke();
+    c.beginPath(); c.arc(28, 15, 2, Math.PI, 0); c.stroke();
+    c.fillStyle = '#e03131';
+    c.beginPath(); c.arc(24, 18, 3.5, 0, Math.PI); c.fill(); c.stroke();
+  } else if (faceType === 'wink') {
+    c.beginPath(); c.arc(20, 15, 1.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.moveTo(26, 15); c.lineTo(30, 15); c.stroke();
+    c.beginPath(); c.arc(24, 18, 3.5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (faceType === 'glasses') {
+    c.beginPath(); c.arc(20, 15, 1.4, 0, Math.PI * 2); c.arc(28, 15, 1.4, 0, Math.PI * 2); c.fill();
+    c.strokeRect(17, 12.5, 6, 5); c.strokeRect(25, 12.5, 6, 5);
+    c.beginPath(); c.moveTo(23, 15); c.lineTo(25, 15); c.stroke();
+    c.beginPath(); c.arc(24, 18.5, 3, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (faceType === 'smirk') {
+    c.beginPath(); c.arc(20, 15, 1.6, 0, Math.PI * 2); c.arc(28, 15, 1.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.moveTo(21, 19); c.quadraticCurveTo(25, 20, 28, 17.5); c.stroke();
+  }
+
+  c.fillStyle = topCol; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(14, 25); c.lineTo(34, 25); c.lineTo(37, 41); c.lineTo(11, 41); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(21, 25); c.lineTo(27, 25); c.lineTo(24, 30); c.closePath(); c.fill();
+
+  c.fillStyle = topCol;
+  c.fillRect(7, 26, 4, 11); c.strokeRect(7, 26, 4, 11);
+  c.fillRect(37, 26, 4, 11); c.strokeRect(37, 26, 4, 11);
+  c.fillStyle = skin;
+  c.beginPath(); c.arc(9, 39, 2.5, 0, Math.PI * 2); c.arc(39, 39, 2.5, 0, Math.PI * 2); c.fill(); c.stroke();
+
+  c.fillStyle = botCol;
+  c.fillRect(13, 41, 10, 13); c.strokeRect(13, 41, 10, 13);
+  c.fillRect(25, 41, 10, 13); c.strokeRect(25, 41, 10, 13);
+
+  return legoCache[key] = cvs;
+}
+
+const monCache = {};
+function drawMonsterSprite(sp, back = false) {
+  const key = sp + (back ? '_b' : '_f');
+  if (monCache[key]) return monCache[key];
+  const P = 72, cvs = document.createElement('canvas'); cvs.width = cvs.height = P;
+  const c = cvs.getContext('2d');
+  if (back) { c.translate(P, 0); c.scale(-1, 1); }
+
+  const rect = (x, y, w, h, col, r = 2) => {
+    c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
+    c.strokeStyle = '#1d1d26'; c.lineWidth = 1.4; c.stroke();
+  };
+  const poly = (col, pts) => {
+    c.fillStyle = col; c.beginPath();
+    pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.closePath(); c.fill();
+    c.strokeStyle = '#1d1d26'; c.lineWidth = 1.4; c.stroke();
+  };
+  const eye = (x, y) => {
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 2.8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(x - 0.5, y, 1.5, 0, Math.PI * 2); c.fill();
+  };
+
+  if (sp === 'cat') {
+    poly('#f7931e', [[48,56],[58,44],[54,32],[46,36],[48,48]]);
+    rect(22, 34, 24, 26, '#ffffff', 4);
+    rect(20, 36, 12, 16, '#f7931e', 3);
+    rect(22, 56, 9, 8, '#ffffff', 2); rect(35, 56, 9, 8, '#ffffff', 2);
+    poly('#ffd43b', [[26,34],[42,34],[39,43],[34,46],[29,43]]);
+    rect(18, 14, 32, 20, '#ffffff', 5);
+    rect(18, 14, 32, 11, '#f7931e', 4);
+    rect(31, 14, 6, 14, '#ffffff', 1);
+    poly('#f7931e', [[18,15],[18,7],[25,14]]);
+    poly('#f7931e', [[50,15],[50,7],[43,14]]);
+    poly('#adb5bd', [[24,14],[26,6],[42,6],[44,14]]);
+    poly('#f76707', [[32,6],[30,1],[36,3]]);
+    eye(26, 23); eye(42, 23);
+    c.fillStyle = '#ff8787'; c.beginPath(); c.arc(34, 26, 2, 0, Math.PI * 2); c.fill();
+    poly('#c92a2a', [[6,34],[26,34],[26,52],[16,62],[6,52]]);
+    c.strokeStyle = '#ffd43b'; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = '#ff4d6d';
+    c.beginPath(); c.arc(13.5, 45, 3, 0, Math.PI * 2); c.arc(18.5, 45, 3, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.moveTo(10.8, 46.5); c.lineTo(21.2, 46.5); c.lineTo(16, 53); c.closePath(); c.fill();
+  } else if (sp === 'bird') {
+    c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(33, 50, 6, 16);
+    rect(28, 47, 6, 4, '#fcc419', 1); rect(38, 47, 6, 4, '#fcc419', 1);
+    poly('#1c7ed6', [[30,44],[22,56],[32,54]]);
+    poly('#228be6', [[26,28],[6,14],[10,32],[24,38]]);
+    poly('#ffffff', [[12,24],[8,28],[22,34]]);
+    poly('#4dabf7', [[46,28],[66,14],[62,32],[48,38]]);
+    rect(26, 26, 20, 22, '#339af0', 6);
+    rect(29, 31, 14, 15, '#ffffff', 4);
+    rect(27, 13, 18, 15, '#339af0', 5);
+    poly('#a5d8ff', [[33,13],[34,8],[37,11],[40,8],[41,13]]);
+    poly('#37b24d', [[27,14],[22,9],[25,16]]);
+    eye(32, 20);
+    poly('#fcc419', [[22,21],[28,19],[28,24]]);
+    c.fillStyle = '#2f9e44';
+    c.beginPath(); c.arc(18, 24, 3, 0, Math.PI * 2); c.arc(14, 21, 2.5, 0, Math.PI * 2); c.arc(14, 27, 2.5, 0, Math.PI * 2); c.fill();
+  } else if (sp === 'dragon') {
+    poly('#2b8a3e', [[46,52],[62,42],[60,26],[52,28],[54,42]]);
+    rect(55, 24, 6, 10, '#e03131', 2);
+    rect(24, 30, 24, 28, '#2f9e44', 5);
+    rect(26, 32, 12, 24, '#e6b84c', 3);
+    rect(38, 32, 12, 12, '#e03131', 3);
+    rect(22, 54, 10, 10, '#2b8a3e', 3); rect(38, 54, 10, 10, '#2b8a3e', 3);
+    rect(16, 12, 26, 18, '#2f9e44', 4);
+    rect(10, 17, 14, 11, '#37b24d', 3);
+    poly('#fcc419', [[32,12],[38,4],[40,12]]);
+    poly('#e03131', [[42,14],[48,12],[44,22]]);
+    eye(24, 18);
+    c.strokeStyle = '#fcc419'; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(18, 44, 4.5, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = '#fcc419'; c.fillRect(16.8, 48, 2.6, 14); c.fillRect(13, 56, 4, 2.5); c.fillRect(13, 60, 4, 2.5);
+  } else if (sp === 'reddragon') {
+    poly('#a61e4d', [[34,26],[64,8],[66,30],[44,36]]);
+    poly('#c92a2a', [[26,26],[6,10],[10,30],[24,36]]);
+    rect(24, 30, 24, 28, '#c92a2a', 5);
+    rect(26, 33, 12, 22, '#fcc419', 3);
+    rect(22, 54, 10, 10, '#a61e4d', 3); rect(38, 54, 10, 10, '#a61e4d', 3);
+    rect(14, 12, 24, 17, '#e03131', 4);
+    poly('#212529', [[30,12],[36,3],[38,12]]);
+    eye(21, 18);
+    poly('#ff6b35', [[14,23],[2,28],[6,34],[16,27]]);
+    poly('#ffd43b', [[14,24],[6,28],[12,30]]);
+  } else if (sp === 'lavagolem') {
+    rect(6, 22, 12, 26, '#5c5f66', 3); rect(54, 22, 12, 26, '#5c5f66', 3);
+    rect(18, 18, 36, 26, '#495057', 4);
+    rect(23, 22, 26, 8, '#ff5400', 2);
+    rect(30, 30, 12, 10, '#ff9e00', 2);
+    rect(20, 44, 12, 20, '#5c5f66', 3); rect(40, 44, 12, 20, '#5c5f66', 3);
+    rect(26, 7, 20, 12, '#6c757d', 3);
+    c.fillStyle = '#ff4d4d'; c.fillRect(30, 11, 4, 3); c.fillRect(38, 11, 4, 3);
+  } else if (sp === 'sandworm') {
+    c.fillStyle = '#d4b483'; c.beginPath(); c.ellipse(36, 63, 28, 6, 0, 0, Math.PI * 2); c.fill();
+    rect(34, 46, 22, 16, '#8c5a32', 5);
+    rect(32, 32, 24, 16, '#a66e3e', 5);
+    rect(24, 18, 26, 18, '#b87d4b', 6);
+    c.fillStyle = '#5c2b16'; c.beginPath(); c.arc(24, 24, 14, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#8c5a32'; c.lineWidth = 3; c.stroke();
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+      const tx = 24 + Math.cos(a) * 11, ty = 24 + Math.sin(a) * 11;
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(tx, ty, 2.3, 0, Math.PI * 2); c.fill();
+    }
+    rect(8, 12, 5, 5, '#8c5a32', 1); rect(56, 18, 5, 5, '#8c5a32', 1);
+  } else {
+    c.strokeStyle = '#74c0fc'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(10, 62); c.lineTo(10, 8); c.stroke();
+    poly('#a5d8ff', [[10,2],[5,14],[15,14]]);
+    rect(8, 22, 11, 24, '#4dabf7', 3); rect(53, 22, 11, 24, '#4dabf7', 3);
+    poly('#d0ebff', [[56,22],[64,12],[62,24]]);
+    rect(19, 18, 34, 26, '#339af0', 4);
+    rect(24, 22, 24, 16, '#a5d8ff', 3);
+    rect(21, 44, 11, 20, '#4dabf7', 3); rect(40, 44, 11, 20, '#4dabf7', 3);
+    rect(26, 6, 20, 13, '#74c0fc', 3);
+    poly('#e7f5ff', [[30,19],[32,26],[34,19]]); poly('#e7f5ff', [[38,19],[40,26],[42,19]]);
+    c.fillStyle = '#1864ab'; c.fillRect(30, 11, 3, 3); c.fillRect(39, 11, 3, 3);
+  }
+
+  return monCache[key] = cvs;
+}
+
+// ================== 4-2. 21종 전용 스킬 이펙트 애니메이션 렌더러 ==================
+// p: 0.0 -> 1.0 진행률
+function drawSkillEffect(fx, p) {
+  const { kind, fromPlayer } = fx;
+  // 플레이어 위치 (200, 255) <-> 보스 위치 (535, 140)
+  const sx = fromPlayer ? 215 : 515, sy = fromPlayer ? 250 : 140;
+  const ex = fromPlayer ? 525 : 200, ey = fromPlayer ? 140 : 255;
+  const cx = sx + (ex - sx) * p;
+  const cy = sy + (ey - sy) * p;
+  const arcY = cy - Math.sin(p * Math.PI) * 32;
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  // ---------- 1) 방패냥 스킬 ----------
+  if (kind === 'cat_0') {
+    // 하트 방패 막기: 하트가 날아가며 빛남
+    for (let i = 0; i < 3; i++) {
+      const tp = Math.max(0, p - i * 0.09);
+      const hx = sx + (ex - sx) * tp, hy = sy + (ey - sy) * tp - Math.sin(tp * Math.PI) * 28;
+      const sc = (1 - i * 0.22) * (1 + Math.sin(p * Math.PI) * 0.35);
+      ctx.save(); ctx.translate(hx, hy); ctx.scale(sc, sc);
+      ctx.fillStyle = i === 0 ? '#ff2a6d' : '#ff85a1';
+      ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 14);
+      ctx.bezierCurveTo(-22, -4, -12, -22, 0, -9);
+      ctx.bezierCurveTo(12, -22, 22, -4, 0, 14);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  } else if (kind === 'cat_1') {
+    // 단호한 거절: 붉은 금지(NO) 표지판 브릭 투사체
+    ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * Math.PI * 4);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e03131'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-15, -15); ctx.lineTo(15, 15); ctx.stroke();
+    ctx.restore();
+  } else if (kind === 'cat_2') {
+    // 기사 투구 돌진: 은색 기사 투구 & 주황 불꽃 잔상
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.fillStyle = '#adb5bd'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 22, Math.PI, 0); ctx.lineTo(22, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f76707';
+    ctx.beginPath(); ctx.moveTo(-4, -22); ctx.lineTo(12, -36); ctx.lineTo(6, -20); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+  // ---------- 2) 맑음새 스킬 ----------
+  } else if (kind === 'bird_0') {
+    // 클로버 바람: 회전하는 네잎클로버 3개 + 초록 바람선
+    for (let k = 0; k < 3; k++) {
+      const ang = p * 8 + k * 2.1;
+      const lx = cx + Math.cos(ang) * 20, ly = arcY + Math.sin(ang) * 16;
+      ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
+      ctx.fillStyle = '#2f9e44'; ctx.strokeStyle = '#1b5e2a'; ctx.lineWidth = 1.5;
+      for (let j = 0; j < 4; j++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.beginPath(); ctx.arc(6, 0, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  } else if (kind === 'bird_1') {
+    // 이성의 날갯짓: 푸른 날개 모양 충격파 2연타
+    for (let w = 0; w < 2; w++) {
+      const wp = Math.max(0, p - w * 0.14);
+      const wx = sx + (ex - sx) * wp, wy = sy + (ey - sy) * wp;
+      ctx.strokeStyle = w === 0 ? '#339af0' : '#a5d8ff';
+      ctx.lineWidth = 7 - w * 2;
+      ctx.beginPath();
+      ctx.moveTo(wx - 18, wy - 28); ctx.quadraticCurveTo(wx + 24, wy, wx - 18, wy + 28);
+      ctx.stroke();
+    }
+  } else if (kind === 'bird_2') {
+    // 확률 꿰뚫기: 황금빛 분석 레이저 빔 + 타겟 조준원
+    ctx.strokeStyle = '#4dabf7'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.strokeStyle = '#e03131'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(ex, ey, 26 * (1.2 - p * 0.5), 0, Math.PI * 2); ctx.stroke();
+
+  // ---------- 3) 지킴룡 스킬 ----------
+  } else if (kind === 'dragon_0') {
+    // 황금 열쇠의 빛: 거대한 황금 열쇠가 회전하며 날아감
+    ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * Math.PI * 3);
+    ctx.fillStyle = '#fcc419'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(-14, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff9db'; ctx.beginPath(); ctx.arc(-14, 0, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fcc419';
+    ctx.fillRect(-3, -3.5, 28, 7); ctx.strokeRect(-3, -3.5, 28, 7);
+    ctx.fillRect(14, 3.5, 5, 8); ctx.fillRect(21, 3.5, 5, 8);
+    ctx.restore();
+  } else if (kind === 'dragon_1') {
+    // 1336 수호 광선: 초록/황금 광선 + 1336 배지 탄환
+    ctx.strokeStyle = '#2f9e44'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.fillStyle = '#1864ab'; ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(cx - 26, cy - 14, 52, 28, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('1336', cx, cy + 1);
+  } else if (kind === 'dragon_2') {
+    // 용기의 브레스: 초록+금빛 불꽃 구슬 연사
+    for (let i = 0; i < 6; i++) {
+      const fp = Math.max(0, p - i * 0.06);
+      const fx2 = sx + (ex - sx) * fp + Math.sin(fp * 12 + i) * 10;
+      const fy2 = sy + (ey - sy) * fp + Math.cos(fp * 12 + i) * 10;
+      ctx.fillStyle = i % 2 === 0 ? '#40c057' : '#fcc419';
+      ctx.beginPath(); ctx.arc(fx2, fy2, 16 - i * 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+  // ---------- 4) 1단계 붉은 화염 드래곤 스킬 ----------
+  } else if (kind === 'reddragon_0') {
+    // 붉은 화염: 붉은색과 주황색 불꽃 덩어리 분사
+    for (let i = 0; i < 7; i++) {
+      const fp = Math.max(0, p - i * 0.05);
+      const bx = sx + (ex - sx) * fp, by = sy + (ey - sy) * fp + Math.sin(i * 2) * 12;
+      ctx.fillStyle = i % 2 === 0 ? '#e03131' : '#ff922b';
+      ctx.beginPath(); ctx.arc(bx, by, 19 - i * 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (kind === 'reddragon_1') {
+    // 돌풍의 날개짓: 거센 회오리 바람
+    for (let r = 0; r < 4; r++) {
+      const wy = cy - 24 + r * 16;
+      const rw = 34 - r * 5;
+      ctx.strokeStyle = r % 2 === 0 ? '#e9ecef' : '#74c0fc';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx, wy, rw, 7, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  } else if (kind === 'reddragon_2') {
+    // 꼬리 후려치기: 후려치기 바람(초승달 모양의 날카로운 바람 검기)이 날아감
+    for (let w = 0; w < 2; w++) {
+      const wp = Math.max(0, p - w * 0.12);
+      const wx = sx + (ex - sx) * wp, wy = sy + (ey - sy) * wp;
+      ctx.save(); ctx.translate(wx, wy);
+      ctx.fillStyle = w === 0 ? 'rgba(255, 255, 255, 0.85)' : 'rgba(165, 216, 255, 0.7)';
+      ctx.strokeStyle = '#339af0'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(14, -36);
+      ctx.quadraticCurveTo(-36, 0, 14, 36);
+      ctx.quadraticCurveTo(-12, 0, 14, -36);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+  // ---------- 5) 2단계 용암 골렘 스킬 ----------
+  } else if (kind === 'lavagolem_0') {
+    // 돌주먹 내려치기: 거대한 회색 바위 주먹 브릭 강타
+    ctx.save(); ctx.translate(cx, arcY);
+    ctx.fillStyle = '#5c5f66'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(-24, -22, 48, 44, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#868e96';
+    for (let k = -16; k <= 8; k += 12) ctx.fillRect(k, -14, 9, 14);
+    ctx.restore();
+  } else if (kind === 'lavagolem_1') {
+    // 용암 투척: 불타는 용암 바위 덩어리
+    ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * 6);
+    ctx.fillStyle = '#343a40'; ctx.strokeStyle = '#ff5400'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ff9e00';
+    ctx.beginPath(); ctx.arc(-5, -4, 7, 0, Math.PI * 2); ctx.arc(7, 6, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  } else if (kind === 'lavagolem_2') {
+    // 열기 장막: 붉은 용암 불기둥 3개가 솟구침
+    for (let i = -1; i <= 1; i++) {
+      const px = ex + i * 36;
+      const h = Math.sin(p * Math.PI) * 95;
+      ctx.fillStyle = 'rgba(255, 84, 0, 0.78)';
+      ctx.fillRect(px - 12, ey + 30 - h, 24, h);
+      ctx.fillStyle = '#ffd43b';
+      ctx.fillRect(px - 5, ey + 30 - h * 0.8, 10, h * 0.8);
+    }
+
+  // ---------- 6) 3단계 거대 지하 벌레 스킬 ----------
+  } else if (kind === 'sandworm_0') {
+    // 회전 분쇄: 회전하는 톱니 드릴 브릭
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(p * 12);
+    ctx.fillStyle = '#a66e3e'; ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const r = i % 2 === 0 ? 28 : 15;
+      const a = (i / 12) * Math.PI * 2;
+      i === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (kind === 'sandworm_1') {
+    // 땅 붕괴: 솟구치는 갈색 바위 기둥들
+    for (let i = -1; i <= 1; i++) {
+      const rx = ex + i * 38;
+      const rh = Math.sin(p * Math.PI) * 85;
+      ctx.fillStyle = '#8c5a32'; ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rx - 16, ey + 35); ctx.lineTo(rx, ey + 35 - rh); ctx.lineTo(rx + 16, ey + 35);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  } else if (kind === 'sandworm_2') {
+    // 거대 이빨로 상대 삼키기: 위아래에서 덮치는 하얀 송곳니
+    const gap = Math.max(4, (1 - Math.sin(p * Math.PI)) * 55);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 2;
+    for (let i = -2; i <= 2; i++) {
+      const tx = ex + i * 18;
+      // 윗이빨
+      ctx.beginPath(); ctx.moveTo(tx - 8, ey - gap - 22); ctx.lineTo(tx + 8, ey - gap - 22); ctx.lineTo(tx, ey - gap); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 아랫이빨
+      ctx.beginPath(); ctx.moveTo(tx - 8, ey + gap + 22); ctx.lineTo(tx + 8, ey + gap + 22); ctx.lineTo(tx, ey + gap); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+  // ---------- 7) 4단계 서리요괴(얼음 골렘) 스킬 ----------
+  } else if (kind === 'icegolem_0') {
+    // 얼음 창 찌르기: 거대한 푸른 얼음 창 투척
+    const ang = Math.atan2(ey - sy, ex - sx);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+    ctx.fillStyle = '#74c0fc'; ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2;
+    ctx.fillRect(-34, -4, 52, 8); ctx.strokeRect(-34, -4, 52, 8);
+    ctx.fillStyle = '#d0ebff';
+    ctx.beginPath(); ctx.moveTo(18, -11); ctx.lineTo(42, 0); ctx.lineTo(18, 11); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (kind === 'icegolem_1') {
+    // 절대영도 서리파동: 얼음 결정 눈보라 파동
+    ctx.strokeStyle = '#74c0fc'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, 18 + p * 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#e7f5ff'; ctx.lineWidth = 3;
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8);
+      ctx.lineTo(cx + Math.cos(a) * 32, cy + Math.sin(a) * 32);
+      ctx.stroke();
+    }
+  } else if (kind === 'icegolem_2') {
+    // 고드름 난사: 날카로운 고드름 5개 연속 발사
+    const ang = Math.atan2(ey - sy, ex - sx);
+    for (let i = 0; i < 5; i++) {
+      const ip = Math.max(0, p - i * 0.08);
+      const ix = sx + (ex - sx) * ip + (i - 2) * 10;
+      const iy = sy + (ey - sy) * ip + (i - 2) * 12;
+      ctx.save(); ctx.translate(ix, iy); ctx.rotate(ang);
+      ctx.fillStyle = '#a5d8ff'; ctx.strokeStyle = '#1971c2'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-14, -5); ctx.lineTo(16, 0); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  ctx.restore();
+}
+
+// ================== 5. 오디오 & 입력 처리 ==================
+let AC = null;
+function beep(f, d, type = 'square', vol = .04, when = 0) {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime + when;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.start(t); o.stop(t + d + .03);
+  } catch (e) {}
+}
+const SFX = {
+  mv: () => beep(660, .04, 'square', .025),
+  sel: () => beep(990, .06),
+  ok: () => { beep(784, .1); beep(988, .1, 'square', .04, .1); beep(1319, .22, 'square', .04, .2); },
+  no: () => { beep(220, .18, 'sawtooth', .05); beep(160, .28, 'sawtooth', .05, .16); },
+  hit: () => { beep(140, .12, 'square', .07); beep(90, .15, 'triangle', .08, .05); },
+  crit: () => { beep(1400, .05); beep(140, .2, 'square', .08, .05); },
+  lvl: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, .12, 'square', .04, i * .1)),
+  heal: () => [523, 784, 659, 1047].forEach((f, i) => beep(f, .15, 'triangle', .07, i * .12))
+};
+
+const $ = s => document.querySelector(s);
+const cv = $('#cv'), ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const ui = $('#ui'), tb = $('#tb'), tbt = $('#tbt'), tbn = $('#tbn');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyZ: 'a', Enter: 'a', Space: 'a', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4' };
+const handlers = [], heldKeys = [];
+function pushHandler(fn) { handlers.push(fn); return () => { const i = handlers.indexOf(fn); if (i >= 0) handlers.splice(i, 1); }; }
+function press(act) {
+  if (handlers.length) { handlers[handlers.length - 1](act); return; }
+  worldPress(act);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const act = KEYMAP[e.code]; if (!act) return;
+  e.preventDefault();
+  if (['up', 'down', 'left', 'right'].includes(act) && !heldKeys.includes(act)) heldKeys.push(act);
+  if (!e.repeat) press(act);
+});
+document.addEventListener('keyup', e => {
+  const act = KEYMAP[e.code];
+  const i = heldKeys.indexOf(act); if (i >= 0) heldKeys.splice(i, 1);
+});
+document.querySelectorAll('#pad [data-k]').forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => {
+    e.preventDefault(); b.classList.add('press');
+    if (['up', 'down', 'left', 'right'].includes(k) && !heldKeys.includes(k)) heldKeys.push(k);
+    press(k);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => {
+    b.classList.remove('press');
+    const i = heldKeys.indexOf(k); if (i >= 0) heldKeys.splice(i, 1);
+  }));
+});
+
+// ================== 6. 게임 상태 & 점수·랭킹 시스템 ==================
+const GAME = {
+  lang: 'ko',
+  phase: 'login',
+  studentId: '',
+  studentName: '',
+  avatar: { face: 0, hair: 0, hat: 0, top: 0, bottom: 0 },
+  monIdx: -1,
+  mon: null,
+  potions: 5,
+  scoreDamage: 0,
+  scoreSpeed: 0,
+  stageHpScores: [0, 0, 0, 0],
+  scorePotion: 0,
+  stageQueues: [[0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4]],
+  stageCleared: [false, false, false, false],
+  totalAttempts: 0,
+  mapId: 'village',
+  px: 7, py: 8, dir: 'up',
+  moving: false, moveProg: 0, sx: 7, sy: 8, tx: 7, ty: 8,
+  battleStage: 0,
+  enemy: null,
+  fx: null,
+  skillFx: null // { kind, fromPlayer, start, dur }
+};
+
+function playSkillAnim(kind, fromPlayer, dur = 520) {
+  return new Promise(res => {
+    GAME.skillFx = { kind, fromPlayer, start: performance.now(), dur };
+    setTimeout(() => {
+      GAME.skillFx = null;
+      res();
+    }, dur);
+  });
+}
+
+function getTotalScore() {
+  const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
+  return GAME.scoreDamage + GAME.scoreSpeed + hpSum + GAME.scorePotion;
+}
+
+const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v1';
+function saveAndGetRanking() {
+  let list = [];
+  try {
+    list = JSON.parse(localStorage.getItem(RANK_STORAGE_KEY) || '[]');
+  } catch (e) { list = []; }
+  const total = getTotalScore();
+  const entry = {
+    id: GAME.studentId,
+    name: GAME.studentName,
+    score: total,
+    ts: Date.now()
+  };
+  list.push(entry);
+  list.sort((a, b) => b.score - a.score || a.ts - b.ts);
+  const top5 = list.slice(0, 5);
+  try {
+    localStorage.setItem(RANK_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+  } catch (e) {}
+  return { top5, currentTs: entry.ts };
+}
+
+const T = () => I18N[GAME.lang];
+
+const MAPS = {
+  village: {
+    legoStyle: 'village',
+    grid: [
+      'PPPPPPP=PPPPPPP',
+      'A.C...Y=..C..AP',
+      'A......=.....AP',
+      '...............',
+      '.11111...22222.',
+      '.1D1D1...22222.',
+      '.......O.22P22.',
+      '==...=====..B..',
+      '.......=.......',
+      'PPPPPPPPPPPPPPP'
+    ],
+    solids: new Set([
+      '0,0','1,0','2,0','3,0','4,0','5,0','6,0','8,0','9,0','10,0','11,0','12,0','13,0','14,0',
+      '0,1','2,1','6,1','10,1','13,1','14,1',
+      '0,2','13,2','14,2',
+      '1,4','2,4','3,4','4,4','5,4','9,4','10,4','11,4','12,4','13,4',
+      '1,5','3,5','5,5','9,5','10,5','11,5','12,5','13,5',
+      '7,6','9,6','10,6','12,6','13,6',
+      '12,7'
+    ]),
+    doors: {
+      '2,5': { to: 'house1', tx: 7, ty: 8 },
+      '4,5': { to: 'house1', tx: 7, ty: 8 },
+      '11,6': { to: 'house2', tx: 7, ty: 8 }
+    },
+    exits: {
+      '7,0': { to: 'forest', tx: 6, ty: 7, needMon: true }
+    },
+    npcs: [
+      { x: 7, y: 1, role: 'guard', cfg: { face: 4, hair: 0, hat: 1, top: 2, bottom: 0 } }
+    ]
+  },
+  house1: {
+    legoStyle: 'house1',
+    grid: [
+      'WWWWWWWWWWWWWWW',
+      'W..FFF..TT..SSW',
+      'W..FFF..TT..SSW',
+      'W...........SSW',
+      'W......N....SSW',
+      'W....RRRRR..SSW',
+      'W....RRRRR....W',
+      'W.............W',
+      'WWWWWWW=WWWWWWW',
+      'WWWWWWWWWWWWWWW'
+    ],
+    solids: new Set([
+      '1,1','2,1','3,1','4,1','5,1','8,1','9,1','12,1','13,1',
+      '1,2','3,2','4,2','5,2','8,2','9,2','12,2','13,2',
+      '12,3','12,4','12,5',
+      '1,5','2,5','1,6','2,6','10,7','11,7'
+    ]),
+    exits: { '7,8': { to: 'village', tx: 2, ty: 6 } },
+    npcs: [{ x: 7, y: 4, role: 'guide', cfg: { face: 3, hair: 0, hat: 0, top: 0, bottom: 2 } }]
+  },
+  house2: {
+    legoStyle: 'house2',
+    grid: [
+      'WWWWWWWWWWWWWWW',
+      'W..PP..A..PP..W',
+      'W.....TTT.....W',
+      'W.....TTT.....W',
+      'W......N......W',
+      'W.............W',
+      'W.........CCC.W',
+      'W.........CCC.W',
+      'WWWWWWW=WWWWWWW',
+      'WWWWWWWWWWWWWWW'
+    ],
+    solids: new Set([
+      '1,1','2,1','12,1','13,1',
+      '1,2','13,2',
+      '6,2','7,2','8,2','6,3','7,3','8,3',
+      '1,5','2,5','12,5','13,5',
+      '10,6','11,6','12,6',
+      '10,7','11,7','12,7'
+    ]),
+    exits: { '7,8': { to: 'village', tx: 11, ty: 7 } },
+    npcs: [{ x: 7, y: 4, role: 'starter', cfg: { face: 0, hair: 2, hat: 4, top: 4, bottom: 0 } }]
+  },
+  forest: {
+    stageId: 0, bg: '#7bc96f', path: '#d8c690', wall: '#1e522d',
+    grid: [
+      'TTTTTT=TTTTTTTT',
+      'TTTTTT=TTTTTTTT',
+      'TTTT..B..TTTTTT',
+      'TTTT..=..TTTTTT',
+      'TTT...=...TTTTT',
+      'TTT..===..TTTTT',
+      'TTTT..=..TTTTTT',
+      'TTTTTT=TTTTTTTT',
+      'TTTTTT=TTTTTTTT',
+      'TTTTTTTTTTTTTTT'
+    ],
+    exits: {
+      '6,8': { to: 'village', tx: 7, ty: 1 },
+      '6,0': { to: 'cave', tx: 7, ty: 7, needClear: 0 }
+    },
+    bossPos: { x: 6, y: 2, homeX: 6, homeY: 2 }
+  },
+  cave: {
+    stageId: 1, bg: '#9c8675', path: '#cbb8a8', wall: '#3d302a',
+    grid: [
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTT..B..TTTTT',
+      'TTTTT..=..TTTTT',
+      'TTTT...=...TTTT',
+      'TTTT..===..TTTT',
+      'TTTTT..=..TTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTTTTTTTTTT'
+    ],
+    exits: {
+      '7,8': { to: 'forest', tx: 6, ty: 1 },
+      '7,0': { to: 'ruins', tx: 7, ty: 7, needClear: 1 }
+    },
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+  },
+  ruins: {
+    stageId: 2, bg: '#9d96b8', path: '#cbc5de', wall: '#39334d',
+    grid: [
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTT..B..TTTTT',
+      'TTTTT..=..TTTTT',
+      'TTTT...=...TTTT',
+      'TTTT..===..TTTT',
+      'TTTTT..=..TTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTTTTTTTTTT'
+    ],
+    exits: {
+      '7,8': { to: 'cave', tx: 7, ty: 1 },
+      '7,0': { to: 'tower', tx: 7, ty: 7, needClear: 2 }
+    },
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+  },
+  tower: {
+    stageId: 3, bg: '#f2ce85', path: '#fff0c2', wall: '#784814',
+    grid: [
+      'TTTTTTTTTTTTTTT',
+      'TTTTT.....TTTTT',
+      'TTTTT..B..TTTTT',
+      'TTTTT..=..TTTTT',
+      'TTTT...=...TTTT',
+      'TTTT..===..TTTT',
+      'TTTTT..=..TTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTT=TTTTTTT',
+      'TTTTTTTTTTTTTTT'
+    ],
+    exits: {
+      '7,8': { to: 'ruins', tx: 7, ty: 1 }
+    },
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+  }
+};
+
+function syncPositions() {
+  const guard = MAPS.village.npcs.find(n => n.role === 'guard');
+  if (guard) {
+    if (GAME.mon) { guard.x = 6; guard.y = 2; }
+    else { guard.x = 7; guard.y = 1; }
+  }
+  ['forest', 'cave', 'ruins', 'tower'].forEach(key => {
+    const m = MAPS[key];
+    if (!m.bossPos) return;
+    if (GAME.stageCleared[m.stageId]) {
+      m.bossPos.x = m.bossPos.homeX - 1;
+      m.bossPos.y = m.bossPos.homeY;
+    } else {
+      m.bossPos.x = m.bossPos.homeX;
+      m.bossPos.y = m.bossPos.homeY;
+    }
+  });
+}
+
+// ================== 7. 언어 변경 & 첫 화면 처리 ==================
+function applyLanguage(lang) {
+  GAME.lang = lang;
+  const t = T();
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  $('#uiBadge').textContent = t.badge;
+  $('#uiLogo').textContent = t.logo;
+  $('#lblId').textContent = t.lblId;
+  $('#inId').placeholder = t.phId;
+  $('#lblName').textContent = t.lblName;
+  $('#inName').placeholder = t.phName;
+  $('#loginBtn').textContent = t.startBtn;
+  $('#actionBtn').innerHTML = t.actionBtn;
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.onclick = () => {
+    SFX.sel();
+    applyLanguage(btn.dataset.lang);
+  };
+});
+
+$('#loginBtn').onclick = () => {
+  const idVal = $('#inId').value.trim();
+  const nmVal = $('#inName').value.trim();
+  if (!idVal || !nmVal) {
+    toast(T().errEmpty);
+    SFX.no();
+    return;
+  }
+  GAME.studentId = idVal;
+  GAME.studentName = nmVal;
+  SFX.ok();
+  $('#loginScreen').hidden = true;
+  openAvatarCustomizer();
+};
+$('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#loginBtn').click(); });
+
+// ================== 8. 레고 아바타 커스터마이징 화면 (5부위 × 5옵션) ==================
+function openAvatarCustomizer() {
+  GAME.phase = 'avatar';
+  const t = T();
+  const partKeys = ['face', 'hair', 'hat', 'top', 'bottom'];
+  const partLists = [t.faces, t.hairs, t.hats, t.tops, t.bottoms];
+  let rowIdx = 0;
+
+  const el = document.createElement('div'); el.className = 'panel box';
+  el.innerHTML = `
+    <h3><span>${t.customTitle}</span><small>${GAME.studentId} ${GAME.studentName}</small></h3>
+    <div class="custom-wrap">
+      <div class="custom-preview">
+        <div id="avPreviewBox"></div>
+        <div class="pname">${GAME.studentId}<br>${GAME.studentName}</div>
+      </div>
+      <div class="custom-controls">
+        ${partKeys.map((k, i) => `
+          <div class="part-row" data-r="${i}">
+            <span class="plabel">${t.parts[i]}</span>
+            <div class="pval">
+              <button class="arr" data-d="-1">◀</button>
+              <span class="ptext" style="min-width:14cqw;text-align:center"></span>
+              <button class="arr" data-d="1">▶</button>
+            </div>
+          </div>
+        `).join('')}
+        <button class="custom-done" data-r="5">${t.customDone}</button>
+      </div>
+    </div>
+    <div class="foot"><span>${t.customSub}</span><span>${t.actionBtn.replace('<br>', ' ')}</span></div>
+  `;
+  ui.appendChild(el);
+
+  const rows = [...el.querySelectorAll('[data-r]')];
+  const ptexts = [...el.querySelectorAll('.ptext')];
+  const prevBox = el.querySelector('#avPreviewBox');
+
+  function renderCustom() {
+    rows.forEach((r, i) => r.classList.toggle('on', i === rowIdx));
+    partKeys.forEach((k, i) => {
+      ptexts[i].textContent = partLists[i][GAME.avatar[k]];
+    });
+    prevBox.innerHTML = '';
+    prevBox.appendChild(drawCustomLego(GAME.avatar, 3.2));
+  }
+
+  function changePart(r, delta) {
+    const k = partKeys[r];
+    GAME.avatar[k] = (GAME.avatar[k] + delta + 5) % 5;
+    SFX.mv();
+    renderCustom();
+  }
+
+  el.querySelectorAll('.part-row').forEach((row, r) => {
+    row.querySelectorAll('.arr').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        rowIdx = r;
+        changePart(r, Number(btn.dataset.d));
+      };
+    });
+    row.onclick = () => { rowIdx = r; renderCustom(); };
+  });
+
+  async function finishCustom() {
+    off(); el.remove(); SFX.ok();
+    GAME.phase = 'world';
+    syncPositions();
+    await say(T().welcome(GAME.studentId, GAME.studentName));
+    hideTb();
+  }
+
+  el.querySelector('.custom-done').onclick = finishCustom;
+
+  const off = pushHandler(a => {
+    if (a === 'up') { rowIdx = (rowIdx + 5) % 6; SFX.mv(); renderCustom(); }
+    else if (a === 'down') { rowIdx = (rowIdx + 1) % 6; SFX.mv(); renderCustom(); }
+    else if (a === 'left' && rowIdx < 5) changePart(rowIdx, -1);
+    else if (a === 'right' && rowIdx < 5) changePart(rowIdx, 1);
+    else if (a === 'a') {
+      if (rowIdx < 5) changePart(rowIdx, 1);
+      else finishCustom();
+    }
+  });
+
+  renderCustom();
+}
+
+// ================== 9. 대화창 & 선택 UI ==================
+let tbClick = null;
+tb.addEventListener('click', () => tbClick && tbClick());
+
+function say(text, { wait = true, half = false } = {}) {
+  return new Promise(res => {
+    tb.hidden = false; tb.classList.toggle('half', half); tbn.hidden = true;
+    if (!wait) { tbt.textContent = text; res(); return; }
+    let i = 0, done = false; tbt.textContent = '';
+    const iv = setInterval(() => {
+      i++; tbt.textContent = text.slice(0, i);
+      if (i >= text.length) finish();
+    }, 15);
+    function finish() { clearInterval(iv); tbt.textContent = text; done = true; tbn.hidden = false; }
+    const h = act => {
+      if (act !== 'a') return;
+      if (!done) finish();
+      else { off(); tbClick = null; SFX.sel(); res(); }
+    };
+    const off = pushHandler(h);
+    tbClick = () => h('a');
+  });
+}
+function hideTb() { tb.hidden = true; tb.classList.remove('half'); }
+
+function choose(items, { cls = '', cols = 1, start = 0 } = {}) {
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'menu box ' + cls;
+    if (cols > 1) el.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    let idx = start; const n = items.length;
+    const btns = items.map((t, i) => {
+      const b = document.createElement('button'); b.className = 'mi'; b.textContent = t;
+      b.onclick = () => { idx = i; render(); done(i); };
+      el.appendChild(b); return b;
+    });
+    ui.appendChild(el);
+    function render() { btns.forEach((b, i) => b.classList.toggle('on', i === idx)); }
+    function done(v) { off(); el.remove(); SFX.sel(); res(v); }
+    const off = pushHandler(a => {
+      const o = idx;
+      if (a === 'up') idx = cols === 1 ? (idx - 1 + n) % n : (idx - cols >= 0 ? idx - cols : idx);
+      else if (a === 'down') idx = cols === 1 ? (idx + 1) % n : (idx + cols < n ? idx + cols : idx);
+      else if (a === 'left' && cols > 1 && idx % cols > 0) idx--;
+      else if (a === 'right' && cols > 1 && idx % cols < cols - 1 && idx + 1 < n) idx++;
+      else if (a === 'a') return done(idx);
+      if (o !== idx) { SFX.mv(); render(); }
+    });
+    render();
+  });
+}
+
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  ui.appendChild(t); setTimeout(() => t.remove(), 1700);
+}
+
+// ================== 10. 두 채의 집 이벤트 (안내소 & 클린몬 선택) ==================
+function selectCleanmon() {
+  const t = T();
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'panel box';
+    el.innerHTML = `
+      <h3><span>${t.starterTitle}</span><small>◀ ▶ / ${t.actionBtn.replace('<br>', ' ')}</small></h3>
+      <div class="starter-grid"></div>
+      <div class="foot"><span>${t.starterFoot}</span><span></span></div>
+    `;
+    const grid = el.querySelector('.starter-grid');
+    let idx = 0;
+    const cards = CLEANMON_BASE.map((base, i) => {
+      const info = t.cleanmons[i];
+      const c = document.createElement('button'); c.className = 'scard';
+      c.innerHTML = `<b>${info.name}</b><small style="color:var(--btn);font-weight:700">[${info.type}]</small><span>${info.desc}</span><div class="skills-tag">⚔ ${info.moves.join(' · ')}</div>`;
+      c.insertBefore(drawMonsterSprite(base.id, false), c.children[1]);
+      c.onclick = () => { idx = i; upd(); done(); };
+      grid.appendChild(c); return c;
+    });
+    ui.appendChild(el);
+    function upd() { cards.forEach((c, i) => c.classList.toggle('on', i === idx)); }
+    function done() {
+      off(); el.remove(); SFX.sel();
+      const base = CLEANMON_BASE[idx];
+      GAME.monIdx = idx;
+      GAME.mon = { id: base.id, lvl: 5, maxhp: base.hp, hp: base.hp, atk: base.atk };
+      syncPositions();
+      res();
+    }
+    const off = pushHandler(a => {
+      if (a === 'left') { idx = (idx + 2) % 3; upd(); SFX.mv(); }
+      else if (a === 'right') { idx = (idx + 1) % 3; upd(); SFX.mv(); }
+      else if (a === 'a') done();
+    });
+    upd();
+  });
+}
+
+async function interactNPC(npc) {
+  const t = T();
+  if (npc.role === 'guide') {
+    for (const line of t.guideLines) await say(line);
+    hideTb();
+  } else if (npc.role === 'starter') {
+    if (!GAME.mon) {
+      await say(t.researcherAsk);
+      await selectCleanmon();
+      SFX.ok();
+      await say(t.researcherGot(t.cleanmons[GAME.monIdx].name));
+    } else {
+      GAME.mon.hp = GAME.mon.maxhp;
+      GAME.potions = 5;
+      syncPositions();
+      SFX.heal();
+      await say(t.researcherHeal(t.cleanmons[GAME.monIdx].name));
+    }
+    hideTb();
+  } else if (npc.role === 'guard') {
+    if (!GAME.mon) {
+      await say(t.guardBlock);
+    } else {
+      syncPositions();
+      await say(t.guardPass);
+    }
+    hideTb();
+  }
+}
+
+// ================== 11. 배틀 퀴즈 시스템 ==================
+function askStageQuiz(stageId, moveName) {
+  const t = T();
+  const queue = GAME.stageQueues[stageId];
+  const qIdx = queue[0];
+  const qObj = QUIZ_TRANSLATIONS[GAME.lang][stageId][qIdx];
+  const opts = shuffle([qObj.a, ...qObj.ds]);
+
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'quiz box';
+    el.innerHTML = `
+      <div class="qh">
+        <span class="qu">${t.maps[STAGE_META[stageId].mapKey]} (${t.quizRem(queue.length)})</span>
+        <span class="qt">${t.quizSkill(moveName)}</span>
+      </div>
+      <div class="tbar"><i></i><span>${t.quizTimer}</span></div>
+      <div class="qq">${qObj.q}</div>
+      <div class="qo"></div>
+      <div class="qf" hidden></div>
+    `;
+    const qo = el.querySelector('.qo');
+    let idx = 0, answered = false, ready = false, savedElapsed = 99;
+    const btns = opts.map((o, i) => {
+      const b = document.createElement('button'); b.className = 'opt';
+      b.innerHTML = `<b>${'①②③④'[i]}</b><span>${o}</span>`;
+      b.onclick = () => { if (!answered) { idx = i; render(); submit(i); } else if (ready) close(); };
+      qo.appendChild(b); return b;
+    });
+    ui.appendChild(el);
+
+    const t0 = performance.now(), bar = el.querySelector('.tbar i');
+    let raf = requestAnimationFrame(function tick(now) {
+      if (answered) return;
+      const p = Math.max(0, 1 - (now - t0) / 8000);
+      bar.style.width = (p * 100) + '%';
+      if (p > 0) raf = requestAnimationFrame(tick);
+    });
+
+    function render() { btns.forEach((b, i) => b.classList.toggle('on', i === idx)); }
+
+    function submit(choiceIdx) {
+      answered = true; cancelAnimationFrame(raf);
+      GAME.totalAttempts++;
+      savedElapsed = (performance.now() - t0) / 1000;
+      const isCorrect = opts[choiceIdx] === qObj.a;
+      const isCrit = isCorrect && savedElapsed <= 8;
+
+      el.classList.add('done');
+      btns.forEach((b, i) => {
+        if (opts[i] === qObj.a) b.classList.add('ok');
+        else if (i === choiceIdx) b.classList.add('ng');
+      });
+
+      const currentIdx = queue.shift();
+      if (isCorrect) {
+        SFX.ok();
+      } else {
+        SFX.no();
+        queue.push(currentIdx);
+      }
+
+      const qf = el.querySelector('.qf');
+      qf.hidden = false;
+      qf.innerHTML = `
+        <div>
+          <span class="${isCorrect ? 'good' : 'bad'}">${isCorrect ? (isCrit ? t.quizCrit : t.quizOk) : t.quizNg}</span>
+          <span class="go">${t.quizNext}</span>
+        </div>
+        <div class="ex"><b>${t.quizAnsLabel}</b> ${qObj.a}<br>${qObj.ex}</div>
+      `;
+      setTimeout(() => { ready = true; }, 350);
+    }
+
+    function close() {
+      off(); el.remove(); SFX.sel();
+      const isCorrect = opts[idx] === qObj.a;
+      const isCrit = isCorrect && savedElapsed <= 8;
+      res({ ok: isCorrect, crit: isCrit, elapsed: savedElapsed });
+    }
+
+    const off = pushHandler(a => {
+      if (!answered) {
+        if (a === 'up' && idx >= 2) { idx -= 2; render(); SFX.mv(); }
+        else if (a === 'down' && idx < 2) { idx += 2; render(); SFX.mv(); }
+        else if (a === 'left' && idx % 2 === 1) { idx--; render(); SFX.mv(); }
+        else if (a === 'right' && idx % 2 === 0) { idx++; render(); SFX.mv(); }
+        else if (['1', '2', '3', '4'].includes(a)) { idx = Number(a) - 1; render(); submit(idx); }
+        else if (a === 'a') submit(idx);
+      } else if (ready && a === 'a') {
+        close();
+      }
+    });
+    render();
+  });
+}
+
+function createHUD() {
+  document.querySelectorAll('.stat').forEach(e => e.remove());
+  const eBox = document.createElement('div'); eBox.id = 'ehp'; eBox.className = 'stat box';
+  eBox.innerHTML = `<div class="nm"><span id="enm"></span><span id="erem"></span></div><div class="hpb"><span>HP</span><div class="bar"><i id="ebar"></i></div></div><div class="num" id="enum"></div>`;
+  const pBox = document.createElement('div'); pBox.id = 'php'; pBox.className = 'stat box';
+  pBox.innerHTML = `<div class="nm"><span id="pnm"></span><span>Lv.<b id="plv"></b></span></div><div class="hpb"><span>HP</span><div class="bar"><i id="pbar"></i></div></div><div class="num" id="pnum"></div>`;
+  ui.appendChild(eBox); ui.appendChild(pBox);
+}
+
+function updateHUD() {
+  if (!GAME.enemy || !GAME.mon) return;
+  const t = T(), e = GAME.enemy, p = GAME.mon;
+  const rem = GAME.stageQueues[GAME.battleStage].length;
+  $('#enm').textContent = t.bosses[GAME.battleStage].name;
+  $('#erem').textContent = t.remLabel(rem);
+  const er = Math.max(0, e.hp / e.maxhp);
+  $('#ebar').style.width = (er * 100) + '%';
+  $('#ebar').className = er > .5 ? '' : er > .2 ? 'mid' : 'low';
+  $('#enum').textContent = `${Math.max(0, e.hp)} / ${e.maxhp}`;
+
+  $('#pnm').textContent = t.cleanmons[GAME.monIdx].name;
+  $('#plv').textContent = p.lvl;
+  const pr = Math.max(0, p.hp / p.maxhp);
+  $('#pbar').style.width = (pr * 100) + '%';
+  $('#pbar').className = pr > .5 ? '' : pr > .2 ? 'mid' : 'low';
+  $('#pnum').textContent = `${Math.max(0, p.hp)} / ${p.maxhp}`;
+}
+
+async function startStageBattle(stageId) {
+  const t = T();
+  const stName = t.maps[STAGE_META[stageId].mapKey];
+  if (GAME.stageCleared[stageId]) {
+    await say(t.alreadyClear(stName));
+    hideTb();
+    return;
+  }
+  GAME.phase = 'battle';
+  GAME.battleStage = stageId;
+  const meta = STAGE_META[stageId];
+  const bossInfo = t.bosses[stageId];
+  const monInfo = t.cleanmons[GAME.monIdx];
+
+  GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 10 + stageId * 3 };
+  createHUD(); updateHUD();
+
+  await say(t.battleIntro(stName, bossInfo.title, bossInfo.name, t.units[stageId]));
+
+  while (GAME.mon.hp > 0 && GAME.stageQueues[stageId].length > 0) {
+    await say(t.whatToDo(monInfo.name), { wait: false, half: true });
+    const act = await choose([t.actFight, t.actHeal(GAME.potions)], { cls: 'battle' });
+
+    if (act === 1) {
+      if (GAME.potions <= 0) { await say(t.noPotion); continue; }
+      GAME.potions--;
+      GAME.mon.hp = Math.min(GAME.mon.maxhp, GAME.mon.hp + 40);
+      SFX.heal(); updateHUD();
+      await say(t.usedPotion(monInfo.name));
+      continue;
+    }
+
+    const mIdx = await choose(monInfo.moves, { cls: 'moves', cols: 3 });
+    const moveName = monInfo.moves[mIdx];
+
+    const qRes = await askStageQuiz(stageId, moveName);
+    const remCount = GAME.stageQueues[stageId].length;
+
+    if (qRes.ok) {
+      // 클린몬의 고유 스킬 이펙트 애니메이션 실행!
+      await playSkillAnim(`${GAME.mon.id}_${mIdx}`, true, 540);
+
+      const baseDmg = qRes.crit ? 30 : 20;
+      const dmgPts = baseDmg * 10;
+      const spdPts = qRes.crit ? Math.max(20, Math.round((8 - qRes.elapsed) * 20)) : 0;
+      GAME.scoreDamage += dmgPts;
+      GAME.scoreSpeed += spdPts;
+
+      GAME.enemy.hp = remCount === 0 ? 0 : Math.max(remCount * 15, GAME.enemy.hp - baseDmg);
+      GAME.fx = 'ehit'; qRes.crit ? SFX.crit() : SFX.hit();
+      updateHUD();
+      await sleep(320); GAME.fx = null;
+      await say(t.atkMsg(monInfo.name, moveName, qRes.crit, dmgPts + spdPts));
+    } else {
+      await say(t.missMsg);
+    }
+
+    if (remCount === 0) break;
+
+    // 보스 몬스터의 3가지 전용 스킬 중 랜덤 선택 및 스킬 이펙트 애니메이션 실행!
+    const eSkillIdx = Math.floor(Math.random() * bossInfo.skills.length);
+    const enemySkill = bossInfo.skills[eSkillIdx];
+    await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
+
+    const eDmg = GAME.enemy.atk;
+    GAME.mon.hp = Math.max(0, GAME.mon.hp - eDmg);
+    GAME.fx = 'phit'; SFX.hit(); updateHUD();
+    await sleep(320); GAME.fx = null;
+    await say(t.enemyAtk(bossInfo.name, enemySkill, eDmg, monInfo.name));
+  }
+
+  document.querySelectorAll('.stat').forEach(e => e.remove());
+
+  if (GAME.mon.hp <= 0) {
+    SFX.no();
+    GAME.mon.hp = GAME.mon.maxhp;
+    GAME.phase = 'world';
+    await say(t.faintMsg(monInfo.name));
+    hideTb();
+    return;
+  }
+
+  const stageHpBonus = GAME.mon.hp * 10;
+  GAME.stageHpScores[stageId] = stageHpBonus;
+  GAME.stageCleared[stageId] = true;
+  syncPositions();
+
+  GAME.mon.lvl += 3;
+  GAME.mon.maxhp += 15;
+  GAME.mon.hp = GAME.mon.maxhp;
+  GAME.potions += 2;
+  SFX.lvl();
+  await say(t.stageWin(stName, bossInfo.name, GAME.mon.lvl, stageHpBonus));
+
+  if (stageId === 3) {
+    GAME.scorePotion = GAME.potions * 300;
+    showHallOfFame();
+  } else {
+    GAME.phase = 'world';
+    await say(t.bossMove(bossInfo.name));
+    hideTb();
+  }
+}
+
+// ================== 12. 명예의 전당 & 학생 랭킹 화면 ==================
+function showHallOfFame() {
+  GAME.phase = 'hof';
+  SFX.lvl();
+  const t = T();
+  const monInfo = t.cleanmons[GAME.monIdx];
+  const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
+  const total = getTotalScore();
+  const { top5, currentTs } = saveAndGetRanking();
+
+  const el = document.createElement('div'); el.className = 'hof';
+  el.innerHTML = `
+    <div class="crown">${t.hofTitle}</div>
+    <div style="font-size:2.3cqw;color:#ffd84a;font-weight:700">${t.hofSub}</div>
+    <div class="hof-grid">
+      <div class="cert">
+        <div class="cert-top">
+          <div class="cert-pics" id="hofPics"></div>
+          <div class="cert-info">
+            <b>${GAME.studentId} ${GAME.studentName}</b>
+            <div>${t.hofPartner(monInfo.name, GAME.mon.lvl)}</div>
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score-total">${t.hofTotalScore(total)}</div>
+          <div style="white-space:pre-line;color:#3a3a58;font-weight:700">${t.hofBreakdown(GAME.scoreDamage, GAME.scoreSpeed, hpSum, GAME.scorePotion)}</div>
+        </div>
+      </div>
+      <div class="rank-card">
+        <h4>${t.rankTitle}</h4>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+    </div>
+    <button class="again" id="replayBtn">${t.replay}</button>
+  `;
+  ui.appendChild(el);
+
+  const pics = el.querySelector('#hofPics');
+  pics.appendChild(drawCustomLego(GAME.avatar, 1.8));
+  pics.appendChild(drawMonsterSprite(GAME.mon.id, false));
+
+  const rList = el.querySelector('#rankList');
+  const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+  top5.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'rank-row' + (item.ts === currentTs ? ' me' : '');
+    row.innerHTML = `<span>${medals[i]} ${item.id} ${item.name}</span><span>${item.score.toLocaleString()}</span>`;
+    rList.appendChild(row);
+  });
+
+  el.querySelector('#replayBtn').onclick = () => location.reload();
+}
+
+// ================== 13. 월드 이동 & 상호작용 ==================
+function isWalkable(mapId, x, y) {
+  const m = MAPS[mapId];
+  if (x < 0 || y < 0 || x >= 15 || y >= 10) return false;
+  const key = `${x},${y}`;
+  if (m.exits && m.exits[key]) return true;
+  if (m.doors && m.doors[key]) return true;
+
+  if (m.solids && m.solids.has(key)) return false;
+  const ch = m.grid[y][x];
+  if (ch === 'T' || ch === 'W') return false;
+  if (m.npcs && m.npcs.some(n => n.x === x && n.y === y)) return false;
+  if (m.bossPos && m.bossPos.x === x && m.bossPos.y === y) return false;
+  return true;
+}
+
+async function checkTileEvent() {
+  const t = T();
+  const m = MAPS[GAME.mapId];
+  const key = `${GAME.px},${GAME.py}`;
+
+  if (m.doors && m.doors[key]) {
+    const d = m.doors[key];
+    SFX.sel();
+    GAME.mapId = d.to; GAME.px = d.tx; GAME.py = d.ty; GAME.dir = 'up';
+    toast(t.maps[GAME.mapId]);
+    return;
+  }
+
+  if (m.exits && m.exits[key]) {
+    const ex = m.exits[key];
+    if (ex.needMon && !GAME.mon) {
+      await say(t.exitNeedMon);
+      hideTb();
+      GAME.py = 2;
+      return;
+    }
+    if (ex.needClear !== undefined && !GAME.stageCleared[ex.needClear]) {
+      await say(t.exitNeedClear(t.maps[STAGE_META[ex.needClear].mapKey]));
+      hideTb();
+      GAME.py = 1;
+      return;
+    }
+    SFX.sel();
+    GAME.mapId = ex.to; GAME.px = ex.tx; GAME.py = ex.ty;
+    syncPositions();
+    toast(t.maps[GAME.mapId]);
+  }
+}
+
+async function worldPress(act) {
+  if (GAME.phase !== 'world' || GAME.moving) return;
+  if (act === 'a') {
+    const dv = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[GAME.dir];
+    const nx = GAME.px + dv[0], ny = GAME.py + dv[1];
+    const m = MAPS[GAME.mapId];
+    if (m.npcs) {
+      const npc = m.npcs.find(n => n.x === nx && n.y === ny);
+      if (npc) { await interactNPC(npc); return; }
+    }
+    if (m.bossPos && m.bossPos.x === nx && m.bossPos.y === ny) {
+      await startStageBattle(m.stageId);
+    }
+  }
+}
+
+function stepWorld(dt) {
+  if (GAME.phase !== 'world') return;
+  if (GAME.moving) {
+    GAME.moveProg += dt * 6.5;
+    if (GAME.moveProg >= 1) {
+      GAME.px = GAME.tx; GAME.py = GAME.ty;
+      GAME.moving = false; GAME.moveProg = 0;
+      checkTileEvent();
+    }
+    return;
+  }
+  if (heldKeys.length > 0 && handlers.length === 0) {
+    const dir = heldKeys[heldKeys.length - 1];
+    GAME.dir = dir;
+    const dv = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+    const nx = GAME.px + dv[0], ny = GAME.py + dv[1];
+    if (isWalkable(GAME.mapId, nx, ny)) {
+      GAME.moving = true; GAME.moveProg = 0;
+      GAME.sx = GAME.px; GAME.sy = GAME.py; GAME.tx = nx; GAME.ty = ny;
+    }
+  }
+}
+
+// ================== 14. 레고 브릭 전용 그래픽 렌더러 ==================
+function drawLegoStuds(x, y, w, h, baseCol, studCol) {
+  ctx.fillStyle = baseCol;
+  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = studCol;
+  for (let sy = y + 8; sy < y + h; sy += 16) {
+    for (let sx = x + 8; sx < x + w; sx += 16) {
+      ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+function drawLegoVillage(W, H, TS) {
+  ctx.fillStyle = '#a3d9e8'; ctx.fillRect(0, 0, W, 68);
+  ctx.fillStyle = '#6da384';
+  for (let x = -10; x < W + 20; x += 34) {
+    ctx.beginPath(); ctx.moveTo(x, 68); ctx.lineTo(x + 17, 22); ctx.lineTo(x + 34, 68); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = '#4e8566';
+  for (let x = 6; x < W + 20; x += 34) {
+    ctx.beginPath(); ctx.moveTo(x, 68); ctx.lineTo(x + 15, 32); ctx.lineTo(x + 30, 68); ctx.closePath(); ctx.fill();
+  }
+
+  drawLegoStuds(0, 64, W, H - 64, '#5ec258', '#49a844');
+  drawLegoStuds(0, 7 * TS, 10 * TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(7 * TS, 0, TS, 9 * TS, '#d8b778', '#bfa062');
+
+  const drawConifer = (tx, ty) => {
+    const px = tx * TS, py = ty * TS;
+    ctx.fillStyle = '#49a844'; ctx.beginPath(); ctx.ellipse(px + 24, py + 42, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6b4226'; ctx.fillRect(px + 18, py + 28, 12, 14);
+    ctx.fillStyle = '#237a3b'; ctx.beginPath(); ctx.moveTo(px + 24, py + 2); ctx.lineTo(px + 8, py + 32); ctx.lineTo(px + 40, py + 32); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#144d24'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#389e52'; ctx.beginPath(); ctx.moveTo(px + 24, py + 2); ctx.lineTo(px + 15, py + 32); ctx.lineTo(px + 24, py + 32); ctx.closePath(); ctx.fill();
+  };
+  const drawAppleTree = (tx, ty) => {
+    const px = tx * TS, py = ty * TS;
+    ctx.fillStyle = '#49a844'; ctx.beginPath(); ctx.ellipse(px + 24, py + 42, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6b4226'; ctx.fillRect(px + 18, py + 28, 12, 14);
+    ctx.fillStyle = '#37b24d';
+    ctx.beginPath(); ctx.roundRect(px + 6, py + 6, 36, 24, 8); ctx.fill();
+    ctx.strokeStyle = '#1b5e2a'; ctx.lineWidth = 1.5; ctx.stroke();
+    [[14,14],[32,14],[16,23],[30,23]].forEach(([ax, ay]) => {
+      ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(px + ax, py + ay, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffa8a8'; ctx.fillRect(px + ax - 1.5, py + ay - 1.5, 1.5, 1.5);
+    });
+  };
+  drawAppleTree(0, 1); drawAppleTree(0, 2);
+  drawAppleTree(13, 1); drawAppleTree(13, 2);
+  drawConifer(2, 1); drawConifer(10, 1);
+
+  const tx = 5 * TS + 24, ty = 1 * TS + 4;
+  ctx.fillStyle = '#fcc419';
+  ctx.beginPath(); ctx.moveTo(tx + 22, ty + 4); ctx.lineTo(tx + 4, ty + 38); ctx.lineTo(tx + 40, ty + 38); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#9c6f00'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#7048e8'; ctx.beginPath(); ctx.moveTo(tx + 22, ty + 14); ctx.lineTo(tx + 12, ty + 38); ctx.lineTo(tx + 32, ty + 38); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#6b4226'; ctx.fillRect(tx + 42, ty + 32, 14, 5);
+  ctx.fillStyle = '#ff6b35'; ctx.beginPath(); ctx.arc(tx + 49, ty + 28, 5, 0, Math.PI * 2); ctx.fill();
+
+  const h1x = 1 * TS, h1y = 4 * TS, h1w = 5 * TS, h1h = 2 * TS;
+  ctx.fillStyle = '#ead8b1'; ctx.fillRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
+  ctx.strokeStyle = '#5c4a2e'; ctx.lineWidth = 2; ctx.strokeRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
+  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(h1x + 2, h1y, h1w - 4, 20);
+  ctx.strokeRect(h1x + 2, h1y, h1w - 4, 20);
+  ctx.fillStyle = '#fff'; ctx.fillRect(h1x + 84, h1y + 4, 68, 12);
+  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(h1x + 118, h1y + 10, 4, 0, Math.PI * 2); ctx.fill();
+  for (let i = 0; i < 14; i++) {
+    ctx.fillStyle = i % 2 === 0 ? '#f76707' : '#fff9db';
+    ctx.fillRect(h1x + 6 + i * 16, h1y + 20, 16, 10);
+  }
+  [2 * TS + 8, 4 * TS + 8].forEach(dx => {
+    ctx.fillStyle = '#c92a2a'; ctx.fillRect(dx, h1y + 46, 32, 50);
+    ctx.strokeStyle = '#3b1010'; ctx.strokeRect(dx, h1y + 46, 32, 50);
+    ctx.fillStyle = '#a5d8ff'; ctx.fillRect(dx + 6, h1y + 52, 20, 18);
+  });
+
+  const h2x = 9 * TS, h2y = 4 * TS, h2w = 5 * TS, h2h = 3 * TS;
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(h2x + 6, h2y + 24, h2w - 12, h2h - 24);
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(h2x + 6, h2y + 24, h2w - 12, h2h - 24);
+  ctx.fillStyle = '#d4b483'; ctx.fillRect(h2x + 4, h2y + 2, h2w - 8, 24);
+  for (let rx = h2x + 8; rx < h2x + h2w - 14; rx += 18) {
+    ctx.fillStyle = '#b08954'; ctx.beginPath(); ctx.arc(rx + 8, h2y + 24, 7, 0, Math.PI); ctx.fill();
+  }
+  const d2x = 11 * TS + 6, d2y = 6 * TS - 6;
+  ctx.fillStyle = '#e9ecef'; ctx.beginPath(); ctx.roundRect(d2x - 6, d2y - 6, 48, 60, [22, 22, 0, 0]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e64980'; ctx.beginPath(); ctx.roundRect(d2x, d2y, 36, 54, [16, 16, 0, 0]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd8e8'; ctx.fillRect(d2x + 8, d2y + 10, 20, 16);
+
+  const px7 = 7 * TS + 24, py6 = 6 * TS + 28;
+  ctx.fillStyle = '#fff'; ctx.fillRect(px7 - 2, py6 - 20, 4, 24);
+  ctx.fillStyle = '#f06595'; ctx.beginPath(); ctx.arc(px7, py6 - 18, 18, Math.PI, 0); ctx.fill();
+  ctx.strokeStyle = '#a61e4d'; ctx.stroke();
+  const bx = 12 * TS + 8, by = 7 * TS + 28;
+  ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(bx + 6, by + 10, 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(bx + 26, by + 10, 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx + 6, by + 10); ctx.lineTo(bx + 15, by + 2); ctx.lineTo(bx + 26, by + 10); ctx.stroke();
+}
+
+function drawLegoHouse1(W, H, TS) {
+  drawLegoStuds(0, 0, W, H, '#ead8b1', '#d2be96');
+  ctx.fillStyle = '#5c3a21';
+  ctx.fillRect(0, 0, W, TS); ctx.fillRect(0, 0, TS, H); ctx.fillRect(W - TS, 0, TS, H);
+  ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
+  drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#fcc419', '#e0a800');
+
+  ctx.fillStyle = '#8c5327'; ctx.fillRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
+  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
+  ['#e03131','#1c7ed6','#2f9e44','#fcc419','#7048e8','#f76707'].forEach((col, i) => {
+    ctx.fillStyle = col; ctx.fillRect(1 * TS + 10 + i * 13, 1 * TS + 10, 10, 26);
+  });
+
+  const fx = 3 * TS, fy = 1 * TS;
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(fx + 6, fy + 4, 3 * TS - 12, 2 * TS - 8);
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(fx + 6, fy + 4, 3 * TS - 12, 2 * TS - 8);
+  ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(fx + 72, fy + 22, 11, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#e03131'; ctx.fillRect(fx + 68, fy + 30, 8, 6);
+  ctx.fillStyle = '#343a40'; ctx.fillRect(fx + 32, fy + 48, 80, 36);
+  ctx.fillStyle = '#ff922b'; ctx.beginPath(); ctx.arc(fx + 72, fy + 70, 14, Math.PI, 0); ctx.fill();
+
+  const tx = 8 * TS + 48, ty = 1 * TS + 8;
+  ctx.fillStyle = '#2f9e44';
+  ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 34, ty + 74); ctx.lineTo(tx + 34, ty + 74); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#1b5e2a'; ctx.lineWidth = 2; ctx.stroke();
+  [[tx - 10, ty + 26, '#ffd43b'], [tx + 12, ty + 34, '#e03131'], [tx - 14, ty + 54, '#339af0'], [tx + 10, ty + 58, '#ffd43b']].forEach(([ox, oy, col]) => {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.fillStyle = '#e03131'; ctx.fillRect(8 * TS + 8, 2 * TS + 24, 20, 18);
+  ctx.fillStyle = '#fcc419'; ctx.fillRect(8 * TS + 16, 2 * TS + 24, 4, 18);
+  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(9 * TS + 66, 2 * TS + 24, 20, 18);
+  ctx.fillStyle = '#fff'; ctx.fillRect(9 * TS + 74, 2 * TS + 24, 4, 18);
+
+  const sx1 = 1 * TS + 6, sy1 = 5 * TS + 6;
+  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(sx1, sy1, 34, 84);
+  ctx.fillStyle = '#1864ab'; ctx.fillRect(sx1, sy1, 10, 84);
+  ctx.strokeStyle = '#0b2e59'; ctx.strokeRect(sx1, sy1, 34, 84);
+  ctx.fillStyle = '#f8f9fa'; ctx.beginPath(); ctx.arc(2 * TS + 22, 6 * TS, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(2 * TS + 22, 6 * TS, 5, 0, Math.PI * 2); ctx.fill();
+
+  const cx = 6.5 * TS, cy = 6 * TS;
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#dee2e6'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#e03131'; ctx.fillRect(cx - 48, cy - 12, 16, 22);
+  ctx.fillStyle = '#2f9e44'; ctx.fillRect(cx + 32, cy - 10, 16, 20);
+
+  const px = 10 * TS + 6, py = 7 * TS + 6;
+  ctx.fillStyle = '#d9480f'; ctx.fillRect(px + 6, py + 18, 24, 18);
+  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(px + 18, py + 12, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f06595'; ctx.beginPath(); ctx.arc(px + 14, py + 8, 4, 0, Math.PI * 2); ctx.arc(px + 23, py + 10, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fcc419'; ctx.fillRect(11 * TS + 4, py + 6, 38, 30);
+  ctx.strokeStyle = '#5c3a21'; ctx.strokeRect(11 * TS + 4, py + 6, 38, 30);
+
+  const sx = 12 * TS + 4, sy = 1 * TS;
+  for (let step = 0; step < 8; step++) {
+    ctx.fillStyle = step % 2 === 0 ? '#e03131' : '#c92a2a';
+    ctx.fillRect(sx, sy + step * 28, 2 * TS - 8, 28);
+    ctx.strokeStyle = '#5c1414'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(sx, sy + step * 28, 2 * TS - 8, 28);
+  }
+}
+
+function drawLegoHouse2(W, H, TS) {
+  drawLegoStuds(0, 0, W, H, '#9c5a2b', '#82481f');
+  ctx.fillStyle = '#e6d3a7';
+  ctx.fillRect(0, 0, W, TS); ctx.fillRect(0, 0, TS, H); ctx.fillRect(W - TS, 0, TS, H);
+  ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
+  drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#339af0', '#1c7ed6');
+
+  ctx.fillStyle = '#5c3a21';
+  ctx.beginPath(); ctx.roundRect(7 * TS + 4, 8, TS - 8, TS + 20, [20, 20, 0, 0]); ctx.fill();
+  ctx.fillStyle = '#ffe8a3';
+  ctx.beginPath(); ctx.roundRect(7 * TS + 9, 13, TS - 18, TS + 10, [16, 16, 0, 0]); ctx.fill();
+
+  [3 * TS + 16, 10 * TS + 8].forEach(tx => {
+    ctx.fillStyle = '#c92a2a'; ctx.fillRect(tx, 16, 54, 58);
+    ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 2; ctx.strokeRect(tx + 4, 20, 46, 50);
+    ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(tx + 27, 45, 9, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.fillStyle = '#5c3a21'; ctx.fillRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 4);
+  ['#339af0','#fcc419','#e03131','#51cf66','#cc5de8'].forEach((col, i) => {
+    ctx.fillStyle = col; ctx.fillRect(1 * TS + 10 + i * 15, 1 * TS + 10, 11, 28);
+  });
+  ctx.fillStyle = '#495057'; ctx.fillRect(1 * TS + 20, 2 * TS + 18, 8, 22);
+  ctx.fillStyle = '#fcc419'; ctx.beginPath(); ctx.moveTo(1 * TS + 10, 2 * TS + 20); ctx.lineTo(1 * TS + 38, 2 * TS + 20); ctx.lineTo(1 * TS + 32, 2 * TS + 4); ctx.lineTo(1 * TS + 16, 2 * TS + 4); ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = '#343a40'; ctx.fillRect(12 * TS + 4, 1 * TS + 6, 2 * TS - 8, TS - 4);
+  ctx.fillStyle = '#4dabf7'; ctx.fillRect(12 * TS + 10, 1 * TS + 10, 32, 22);
+  ctx.fillStyle = '#69db7c'; ctx.fillRect(12 * TS + 48, 1 * TS + 10, 32, 22);
+  ctx.fillStyle = '#a5d8ff'; ctx.fillRect(13 * TS + 10, 2 * TS + 4, 28, 38);
+  ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.strokeRect(13 * TS + 10, 2 * TS + 4, 28, 38);
+  ctx.fillStyle = '#38d9a9'; ctx.beginPath(); ctx.arc(13 * TS + 24, 2 * TS + 24, 8, 0, Math.PI * 2); ctx.fill();
+
+  const tblX = 6 * TS + 10, tblY = 2 * TS + 10, tblW = 3 * TS - 20, tblH = 2 * TS - 20;
+  ctx.fillStyle = '#6b3e1d'; ctx.fillRect(tblX, tblY, tblW, tblH);
+  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(tblX, tblY, tblW, tblH);
+  ctx.fillStyle = '#fcc419'; ctx.beginPath(); ctx.arc(tblX + 36, tblY + 26, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(tblX + 68, tblY + 22, 14, 16);
+
+  ctx.fillStyle = '#5c3a21'; ctx.fillRect(1 * TS + 4, 5 * TS + 8, 2 * TS - 8, TS - 14);
+  ctx.fillStyle = '#fcc419'; ctx.fillRect(1 * TS + 14, 5 * TS + 12, 16, 16);
+  ctx.fillStyle = '#e03131'; ctx.fillRect(1 * TS + 44, 5 * TS + 12, 16, 16);
+
+  ctx.fillStyle = '#5c3a21'; ctx.fillRect(12 * TS + 4, 5 * TS + 8, 2 * TS - 8, TS - 14);
+  ctx.fillStyle = '#37b24d'; ctx.beginPath(); ctx.arc(12 * TS + 24, 5 * TS + 18, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#339af0'; ctx.fillRect(13 * TS + 10, 5 * TS + 12, 20, 18);
+
+  const chX = 10 * TS + 16, chY = 6 * TS + 10, chS = 80;
+  ctx.fillStyle = '#e03131';
+  ctx.fillRect(chX - 16, chY + 10, 14, 60);
+  ctx.fillRect(chX + chS + 2, chY + 10, 14, 60);
+  ctx.fillRect(chX + 12, chY - 12, 56, 10);
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      ctx.fillStyle = (r + c) % 2 === 0 ? '#f8f9fa' : '#212529';
+      ctx.fillRect(chX + c * 20, chY + r * 20, 20, 20);
+    }
+  }
+  ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.strokeRect(chX, chY, chS, chS);
+}
+
+// ================== 15. 메인 렌더링 루프 ==================
+let lastTime = performance.now();
+function render(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  stepWorld(dt);
+
+  const W = 720, H = 480, TS = 48;
+  ctx.clearRect(0, 0, W, H);
+  const t = T();
+  const totalScore = getTotalScore();
+
+  if (GAME.phase === 'world') {
+    const m = MAPS[GAME.mapId];
+
+    if (m.legoStyle === 'village') {
+      drawLegoVillage(W, H, TS);
+      ctx.fillStyle = 'rgba(30,30,45,0.85)';
+      ctx.fillRect(96, 164, 112, 22); ctx.fillRect(468, 164, 112, 22);
+      ctx.fillStyle = '#ffd84a'; ctx.font = 'bold 12px "Nanum Gothic Coding", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(t.sign1, 152, 179); ctx.fillText(t.sign2, 524, 179);
+    } else if (m.legoStyle === 'house1') {
+      drawLegoHouse1(W, H, TS);
+    } else if (m.legoStyle === 'house2') {
+      drawLegoHouse2(W, H, TS);
+    } else {
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 15; x++) {
+          const ch = m.grid[y][x];
+          const px = x * TS, py = y * TS;
+          ctx.fillStyle = (ch === '=' || ch === 'D' || ch === 'B') ? m.path : m.bg;
+          ctx.fillRect(px, py, TS, TS);
+          if (ch === 'T') {
+            ctx.fillStyle = m.wall;
+            ctx.beginPath(); ctx.roundRect(px + 4, py + 4, TS - 8, TS - 8, 10); ctx.fill();
+          }
+        }
+      }
+    }
+
+    if (m.npcs) {
+      m.npcs.forEach(n => {
+        ctx.drawImage(drawCustomLego(n.cfg, 1), n.x * TS + 2, n.y * TS - 8, 44, 52);
+      });
+    }
+
+    if (m.bossPos) {
+      const meta = STAGE_META[m.stageId];
+      const cleared = GAME.stageCleared[m.stageId];
+      ctx.globalAlpha = cleared ? 0.55 : 1;
+      const bob = Math.sin(now / 250) * 3;
+      ctx.drawImage(drawMonsterSprite(meta.sp, false), m.bossPos.x * TS - 8, m.bossPos.y * TS - 12 + bob, 64, 64);
+      ctx.globalAlpha = 1;
+    }
+
+    const rx = GAME.moving ? GAME.sx + (GAME.tx - GAME.sx) * GAME.moveProg : GAME.px;
+    const ry = GAME.moving ? GAME.sy + (GAME.ty - GAME.sy) * GAME.moveProg : GAME.py;
+    const walkBob = GAME.moving ? Math.abs(Math.sin(GAME.moveProg * Math.PI)) * 4 : 0;
+    ctx.drawImage(drawCustomLego(GAME.avatar, 1), rx * TS + 2, ry * TS - 8 - walkBob, 44, 52);
+
+    ctx.fillStyle = 'rgba(20, 24, 38, 0.88)';
+    ctx.fillRect(0, 0, W, 32);
+    ctx.fillStyle = '#ffd84a'; ctx.font = 'bold 14px "Nanum Gothic Coding", sans-serif';
+    ctx.textAlign = 'left'; ctx.fillText(`📍 ${t.maps[GAME.mapId]}`, 14, 21);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#6ee0a1';
+    ctx.fillText(`🏆 ${t.scoreHud(totalScore)}`, W - 14, 21);
+
+    ctx.fillStyle = '#fff';
+    const infoTxt = GAME.mon ? `${GAME.studentId} ${GAME.studentName} | ${t.cleanmons[GAME.monIdx].name} HP:${GAME.mon.hp}/${GAME.mon.maxhp}` : `${GAME.studentId} ${GAME.studentName}`;
+    ctx.fillText(infoTxt, W - 150, 21);
+
+  } else if (GAME.phase === 'battle' && GAME.enemy && GAME.mon) {
+    const stName = t.maps[STAGE_META[GAME.battleStage].mapKey];
+    const colors = [['#8fd478','#4e9a42','#2c6b2f'], ['#9c8675','#6e5a4f','#3d302a'], ['#a39bc2','#6b638f','#3a3454'], ['#a5d8ff','#4dabf7','#1864ab']][GAME.battleStage];
+    const grad = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+    grad.addColorStop(0, colors[0]); grad.addColorStop(1, colors[1]);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(20, 24, 38, 0.88)'; ctx.fillRect(0, 0, W, 32);
+    ctx.fillStyle = '#ffd84a'; ctx.font = 'bold 14px "Nanum Gothic Coding", sans-serif';
+    ctx.textAlign = 'left'; ctx.fillText(`${stName} - ${t.units[GAME.battleStage]}`, 14, 21);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#6ee0a1';
+    ctx.fillText(`🏆 ${t.scoreHud(totalScore)}`, W - 14, 21);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(`${GAME.studentId} ${GAME.studentName}`, W - 150, 21);
+
+    ctx.fillStyle = colors[2];
+    ctx.beginPath(); ctx.ellipse(535, 205, 115, 32, 0, 0, Math.PI * 2); ctx.fill();
+    const bobE = Math.sin(now / 260) * 4;
+    const shakeE = GAME.fx === 'ehit' ? (Math.sin(now / 25) * 10) : 0;
+    ctx.drawImage(drawMonsterSprite(GAME.enemy.sp, false), 455 + shakeE, 58 + bobE, 160, 160);
+
+    ctx.fillStyle = colors[2];
+    ctx.beginPath(); ctx.ellipse(185, 330, 130, 36, 0, 0, Math.PI * 2); ctx.fill();
+    const bobP = Math.cos(now / 280) * 3;
+    const shakeP = GAME.fx === 'phit' ? (Math.sin(now / 25) * 10) : 0;
+    ctx.drawImage(drawCustomLego(GAME.avatar, 1.5), 42, 215, 72, 87);
+    ctx.drawImage(drawMonsterSprite(GAME.mon.id, true), 115 + shakeP, 168 + bobP, 172, 172);
+
+    // 21종 전용 스킬 이펙트 렌더링
+    if (GAME.skillFx) {
+      const p = Math.min(1, (now - GAME.skillFx.start) / GAME.skillFx.dur);
+      drawSkillEffect(GAME.skillFx, p);
+    }
+  }
+
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
