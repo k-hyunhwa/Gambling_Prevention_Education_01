@@ -116,20 +116,34 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 /* 명예의 전당 & 학생 랭킹 */
 .hof{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 50% 30%,#3b2d63,#161326 85%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.8cqw 2.6cqw;text-align:center}
 .hof .crown{font:400 4.8cqw var(--f-title);color:#ffd84a;text-shadow:.35cqw .35cqw 0 #7a4900}
-.hof-grid{display:flex;gap:1.6cqw;width:94%;flex:1;min-height:0;align-items:stretch;margin:1cqw 0}
-.hof .cert{flex:1.15;background:#fbfaf2;color:var(--ink);border:.5cqw solid #d79a18;border-radius:1.4cqw;padding:1.4cqw 1.8cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .6cqw 0 #0006}
+.hof-grid{display:flex;gap:1.8cqw;width:94%;flex:1;min-height:0;align-items:stretch;margin:1cqw 0}
+.hof .cert{flex:1.25;background:#fbfaf2;color:var(--ink);border:.5cqw solid #d79a18;border-radius:1.4cqw;padding:1.5cqw 2cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .6cqw 0 #0006}
 .hof .cert-top{display:flex;align-items:center;gap:1.2cqw}
 .hof .cert-pics{display:flex;align-items:flex-end;gap:.4cqw}
-.hof .cert-info{flex:1;text-align:left;font-size:2.05cqw;line-height:1.45}
-.hof .cert-info b{font:400 3.1cqw var(--f-title);color:#1f3a6e;display:block;margin-bottom:.2cqw}
-.hof .score-box{background:#fff3c4;border:.3cqw solid #e0a800;border-radius:.9cqw;padding:.8cqw 1.1cqw;text-align:left;font-size:1.95cqw;line-height:1.45}
-.hof .score-total{font:400 3cqw var(--f-title);color:#b32400;margin-bottom:.2cqw}
-.hof .rank-card{flex:0.95;background:#fbfaf2;color:var(--ink);border:.5cqw solid #4a8be0;border-radius:1.4cqw;padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;box-shadow:0 .6cqw 0 #0006}
-.hof .rank-card h4{margin:0 0 .8cqw;font:400 2.9cqw var(--f-title);color:#1f3a6e;border-bottom:.3cqw solid #d0d7e6;padding-bottom:.4cqw}
-.rank-list{flex:1;display:flex;flex-direction:column;gap:.55cqw;overflow-y:auto;font-size:2.05cqw}
-.rank-row{display:flex;justify-content:space-between;align-items:center;padding:.55cqw .9cqw;border-radius:.7cqw;background:#eef2f8;font-weight:700}
-.rank-row.me{background:#ffd84a;color:#1e1e2a;border:.25cqw solid #b37400}
+.hof .cert-info{flex:1;text-align:left;font-size:2.1cqw;line-height:1.45}
+.hof .cert-info b{font:400 3.2cqw var(--f-title);color:#1f3a6e;display:block;margin-bottom:.2cqw}
+.hof .score-box{background:#fff3c4;border:.3cqw solid #e0a800;border-radius:.9cqw;padding:.9cqw 1.2cqw;text-align:left;font-size:2cqw;line-height:1.5}
+.hof .score-total{font:400 3.1cqw var(--f-title);color:#b32400;margin-bottom:.2cqw}
+/* 오른쪽 랭킹 확인 버튼 영역 */
+.hof .rank-action-card{flex:0.85;background:rgba(255,255,255,.08);border:.4cqw dashed #74c0fc;border-radius:1.4cqw;padding:1.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
+.hof .rank-open-btn{width:100%;height:100%;background:linear-gradient(180deg,#4dabf7,#1c7ed6)!important;color:#fff!important;border:.4cqw solid #fff!important;border-radius:1.4cqw!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;padding:1.4cqw!important;text-align:center!important;box-shadow:0 .6cqw 0 #1864ab;transition:transform .1s}
+.hof .rank-open-btn:active{transform:translateY(.3cqw);box-shadow:0 .3cqw 0 #1864ab}
+.hof .rank-open-btn .ico{font-size:5.2cqw;line-height:1}
+.hof .rank-open-btn .bt{font:400 3.4cqw/1.15 var(--f-title);text-shadow:.2cqw .2cqw 0 #1864ab}
+.hof .rank-open-btn .sub{font:700 2.1cqw var(--f-ui);background:rgba(0,0,0,.25);padding:.35cqw 1.2cqw;border-radius:5cqw;color:#fff3bf}
 .hof .again{background:var(--btn)!important;color:#fff!important;font:400 2.7cqw var(--f-title)!important;padding:.8cqw 2.8cqw!important;border-radius:5cqw!important;border:.3cqw solid #fff!important}
+/* 실시간 TOP 50 랭킹 모달 창 */
+.rank-modal{position:absolute;inset:2.5% 4%;z-index:14;background:var(--box);color:var(--ink);border:.55cqw solid #1c7ed6;border-radius:1.6cqw;padding:1.8cqw 2.2cqw;display:flex;flex-direction:column;gap:1cqw;box-shadow:0 0 0 100vmax rgba(10,12,24,.75),0 .8cqw 0 #0b2e59;animation:pop .18s ease-out}
+.rank-modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:.35cqw solid #cfd8e8;padding-bottom:.8cqw}
+.rank-modal-head h4{margin:0;font:400 3.5cqw/1.1 var(--f-title);color:#1864ab}
+.rank-close-btn{background:var(--bad)!important;color:#fff!important;font:700 2.2cqw var(--f-ui)!important;padding:.5cqw 1.5cqw!important;border-radius:.8cqw!important;box-shadow:0 .25cqw 0 #7a1c1c}
+.rank-table-wrap{flex:1;min-height:0;overflow-y:auto;border:.3cqw solid #c5d0e3;border-radius:1cqw;background:#fff}
+.rank-table{width:100%;border-collapse:collapse;font-size:2.15cqw;text-align:center}
+.rank-table thead th{position:sticky;top:0;background:#1f3a6e;color:#fff;padding:.75cqw .6cqw;font-weight:700;z-index:1}
+.rank-table tbody td{padding:.68cqw .6cqw;border-bottom:1px solid #e6ebf5;font-weight:700}
+.rank-table tbody tr:nth-child(even){background:#f7f9fc}
+.rank-table tbody tr.me{background:#ffd84a!important;color:#1e1e2a}
+.rank-modal-foot{background:#eef3fa;border:.25cqw solid #c5d0e3;border-radius:.8cqw;padding:.65cqw 1.2cqw;font-size:2cqw;font-weight:700;color:#495057;text-align:center}
 .toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8cqw 2.4cqw;border-radius:5cqw;font-weight:700;font-size:2.4cqw;z-index:15;pointer-events:none;animation:pop .2s;white-space:nowrap}
 
 /* 컨트롤 패드: 가운데 십자키 + 우측 '선택 또는 말걸기' 버튼 */
@@ -208,6 +222,9 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 </div>
 
 <script>
+// ================== 0. 구글 스프레드시트 웹앱 API URL ==================
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyLHqu-qgIa5KqwIC4JNqiH4cHBvEGAyxl8tQqH4BrbzEsX9GXOuOhPqjBWbO82PpYy/exec";
+
 // ================== 1. 다국어 사전 (한국어 / English / 中文 / Русский) ==================
 const I18N = {
   ko: {
@@ -288,11 +305,17 @@ const I18N = {
     stageWin: (st, enm, lv, hpBonus) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n남은 HP 보너스 +${hpBonus}점 획득! (레벨 Lv.${lv} 상승!)`,
     bossMove: enm => `${enm}이(가) 길 옆으로 비켜섰다! 북쪽 통로를 따라 다음 단계로 이동하자!`,
     hofTitle: '★ 명예의 전당 ★',
-    hofSub: '관산중학교 도박예방 대모험 랭킹 보드',
+    hofSub: '관산중학교 도박예방 대모험 최종 결과',
     hofPartner: (nm, lv) => `파트너: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `총점: ${s.toLocaleString()}점`,
     hofBreakdown: (dmg, spd, hp, pot) => `• 데미지 점수: +${dmg}점 | 스피드: +${spd}점\n• 4단계 HP 합산: +${hp}점 | 미사용 회복약: +${pot}점`,
-    rankTitle: '🏆 관산중 학생 랭킹 TOP 5',
+    rankBtnTitle: '랭킹 확인',
+    rankBtnSub: '실시간 순위 (TOP 50)',
+    rankModalTitle: '🏆 관산중 학생 실시간 랭킹 (상위 50위)',
+    rankCols: ['순위', '학번', '이름', '점수'],
+    rankClose: '닫기 ✕',
+    rankLoading: '구글 스프레드시트에서 실시간 순위를 불러오는 중...',
+    rankNotice: '※ 구글 스프레드시트 실시간 순위이므로 다른 학생의 참여에 따라 순위가 변경될 수 있습니다.',
     replay: '처음부터 다시 하기 ↻',
     bosses: [
       { name: '붉은 화염 드래곤', title: '1단계 유혹의 숲 보스', skills: ['붉은 화염', '돌풍의 날개짓', '꼬리 후려치기'] },
@@ -380,11 +403,17 @@ const I18N = {
     stageWin: (st, enm, lv, hpBonus) => `Cleared 【${st}】 and defeated ${enm}!\nRemaining HP Bonus: +${hpBonus} pts! (Lv.${lv})`,
     bossMove: enm => `${enm} stepped aside! Go north to the next stage!`,
     hofTitle: '★ HALL OF FAME ★',
-    hofSub: 'Gwansan Middle School Ranking Board',
+    hofSub: 'Gwansan Middle School Final Result',
     hofPartner: (nm, lv) => `Partner: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Total: ${s.toLocaleString()} pts`,
     hofBreakdown: (dmg, spd, hp, pot) => `• Damage: +${dmg} | Speed: +${spd}\n• 4-Stage HP: +${hp} | Potions: +${pot}`,
-    rankTitle: '🏆 TOP 5 STUDENT RANKING',
+    rankBtnTitle: 'Check Ranking',
+    rankBtnSub: 'Live Ranking (TOP 50)',
+    rankModalTitle: '🏆 LIVE STUDENT RANKING (TOP 50)',
+    rankCols: ['Rank', 'Student ID', 'Name', 'Score'],
+    rankClose: 'Close ✕',
+    rankLoading: 'Loading real-time ranking from Google Sheets...',
+    rankNotice: '※ Since this is a real-time ranking, ranks may change as other students play.',
     replay: 'Play Again ↻',
     bosses: [
       { name: 'Red Flame Dragon', title: 'Stage 1 Forest Boss', skills: ['Crimson Flame', 'Gust Wingbeat', 'Tail Slam'] },
@@ -472,11 +501,17 @@ const I18N = {
     stageWin: (st, enm, lv, hpBonus) => `恭喜！通关【${st}】击败了 ${enm}！\n剩余HP奖励 +${hpBonus}分！（等级 Lv.${lv}）`,
     bossMove: enm => `${enm} 让开了道路！沿着北侧通道前往下一阶段吧！`,
     hofTitle: '★ 名人堂 ★',
-    hofSub: '冠山中学预防赌博大冒险排行榜',
+    hofSub: '冠山中学预防赌博大冒险最终成绩',
     hofPartner: (nm, lv) => `伙伴: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `总分: ${s.toLocaleString()}分`,
     hofBreakdown: (dmg, spd, hp, pot) => `• 伤害得分: +${dmg} | 速度奖励: +${spd}\n• 4阶段HP合计: +${hp} | 剩余药水: +${pot}`,
-    rankTitle: '🏆 冠山中学学生排行榜 TOP 5',
+    rankBtnTitle: '查看排名',
+    rankBtnSub: '实时排行榜 (前50名)',
+    rankModalTitle: '🏆 冠山中学学生实时排行榜 (前50名)',
+    rankCols: ['排名', '学号', '姓名', '得分'],
+    rankClose: '关闭 ✕',
+    rankLoading: '正在从 Google 表格加载实时排名...',
+    rankNotice: '※ 此为实时排行榜，随着其他同学的参与，排名可能会发生变化。',
     replay: '重新开始游戏 ↻',
     bosses: [
       { name: '红色火焰巨龙', title: '第1阶段 诱惑之森首领', skills: ['红色火焰', '狂风振翅', '巨尾横扫'] },
@@ -564,11 +599,17 @@ const I18N = {
     stageWin: (st, enm, lv, hpBonus) => `Пройдено 【${st}】! Побежден ${enm}!\nБонус HP: +${hpBonus} очков! (Lv.${lv})`,
     bossMove: enm => `${enm} уступил дорогу! Идите на север к следующему этапу!`,
     hofTitle: '★ ЗАЛ СЛАВЫ ★',
-    hofSub: 'Рейтинг учеников школы Квансан',
+    hofSub: 'Итоговый результат ученика',
     hofPartner: (nm, lv) => `Партнер: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Итого: ${s.toLocaleString()} очк.`,
     hofBreakdown: (dmg, spd, hp, pot) => `• Урон: +${dmg} | Скорость: +${spd}\n• HP 4 этапов: +${hp} | Зелья: +${pot}`,
-    rankTitle: '🏆 ТОП-5 РЕЙТИНГ УЧЕНИКОВ',
+    rankBtnTitle: 'Рейтинг',
+    rankBtnSub: 'Онлайн-таблица (ТОП-50)',
+    rankModalTitle: '🏆 РЕЙТИНГ УЧЕНИКОВ В РЕАЛЬНОМ ВРЕМЕНИ (ТОП-50)',
+    rankCols: ['Место', '№ уч.', 'Имя', 'Очки'],
+    rankClose: 'Закрыть ✕',
+    rankLoading: 'Загрузка рейтинга из Google Таблиц...',
+    rankNotice: '※ Так как это рейтинг в реальном времени, места могут меняться по мере участия других учеников.',
     replay: 'Играть снова ↻',
     bosses: [
       { name: 'Красный Огненный Дракон', title: 'Босс 1 этапа: Лес Соблазнов', skills: ['Красное пламя', 'Шквальный взмах крыльев', 'Удар хвостом'] },
@@ -953,10 +994,8 @@ function drawMonsterSprite(sp, back = false) {
 }
 
 // ================== 4-2. 21종 전용 스킬 이펙트 애니메이션 렌더러 ==================
-// p: 0.0 -> 1.0 진행률
 function drawSkillEffect(fx, p) {
   const { kind, fromPlayer } = fx;
-  // 플레이어 위치 (200, 255) <-> 보스 위치 (535, 140)
   const sx = fromPlayer ? 215 : 515, sy = fromPlayer ? 250 : 140;
   const ex = fromPlayer ? 525 : 200, ey = fromPlayer ? 140 : 255;
   const cx = sx + (ex - sx) * p;
@@ -967,9 +1006,7 @@ function drawSkillEffect(fx, p) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  // ---------- 1) 방패냥 스킬 ----------
   if (kind === 'cat_0') {
-    // 하트 방패 막기: 하트가 날아가며 빛남
     for (let i = 0; i < 3; i++) {
       const tp = Math.max(0, p - i * 0.09);
       const hx = sx + (ex - sx) * tp, hy = sy + (ey - sy) * tp - Math.sin(tp * Math.PI) * 28;
@@ -985,24 +1022,19 @@ function drawSkillEffect(fx, p) {
       ctx.restore();
     }
   } else if (kind === 'cat_1') {
-    // 단호한 거절: 붉은 금지(NO) 표지판 브릭 투사체
     ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * Math.PI * 4);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e03131'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-15, -15); ctx.lineTo(15, 15); ctx.stroke();
     ctx.restore();
   } else if (kind === 'cat_2') {
-    // 기사 투구 돌진: 은색 기사 투구 & 주황 불꽃 잔상
     ctx.save(); ctx.translate(cx, cy);
     ctx.fillStyle = '#adb5bd'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(0, 0, 22, Math.PI, 0); ctx.lineTo(22, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#f76707';
     ctx.beginPath(); ctx.moveTo(-4, -22); ctx.lineTo(12, -36); ctx.lineTo(6, -20); ctx.closePath(); ctx.fill();
     ctx.restore();
-
-  // ---------- 2) 맑음새 스킬 ----------
   } else if (kind === 'bird_0') {
-    // 클로버 바람: 회전하는 네잎클로버 3개 + 초록 바람선
     for (let k = 0; k < 3; k++) {
       const ang = p * 8 + k * 2.1;
       const lx = cx + Math.cos(ang) * 20, ly = arcY + Math.sin(ang) * 16;
@@ -1015,7 +1047,6 @@ function drawSkillEffect(fx, p) {
       ctx.restore();
     }
   } else if (kind === 'bird_1') {
-    // 이성의 날갯짓: 푸른 날개 모양 충격파 2연타
     for (let w = 0; w < 2; w++) {
       const wp = Math.max(0, p - w * 0.14);
       const wx = sx + (ex - sx) * wp, wy = sy + (ey - sy) * wp;
@@ -1026,17 +1057,13 @@ function drawSkillEffect(fx, p) {
       ctx.stroke();
     }
   } else if (kind === 'bird_2') {
-    // 확률 꿰뚫기: 황금빛 분석 레이저 빔 + 타겟 조준원
     ctx.strokeStyle = '#4dabf7'; ctx.lineWidth = 10;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
     ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
     ctx.strokeStyle = '#e03131'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(ex, ey, 26 * (1.2 - p * 0.5), 0, Math.PI * 2); ctx.stroke();
-
-  // ---------- 3) 지킴룡 스킬 ----------
   } else if (kind === 'dragon_0') {
-    // 황금 열쇠의 빛: 거대한 황금 열쇠가 회전하며 날아감
     ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * Math.PI * 3);
     ctx.fillStyle = '#fcc419'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(-14, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1046,7 +1073,6 @@ function drawSkillEffect(fx, p) {
     ctx.fillRect(14, 3.5, 5, 8); ctx.fillRect(21, 3.5, 5, 8);
     ctx.restore();
   } else if (kind === 'dragon_1') {
-    // 1336 수호 광선: 초록/황금 광선 + 1336 배지 탄환
     ctx.strokeStyle = '#2f9e44'; ctx.lineWidth = 14;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
     ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 5;
@@ -1056,7 +1082,6 @@ function drawSkillEffect(fx, p) {
     ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('1336', cx, cy + 1);
   } else if (kind === 'dragon_2') {
-    // 용기의 브레스: 초록+금빛 불꽃 구슬 연사
     for (let i = 0; i < 6; i++) {
       const fp = Math.max(0, p - i * 0.06);
       const fx2 = sx + (ex - sx) * fp + Math.sin(fp * 12 + i) * 10;
@@ -1064,10 +1089,7 @@ function drawSkillEffect(fx, p) {
       ctx.fillStyle = i % 2 === 0 ? '#40c057' : '#fcc419';
       ctx.beginPath(); ctx.arc(fx2, fy2, 16 - i * 1.5, 0, Math.PI * 2); ctx.fill();
     }
-
-  // ---------- 4) 1단계 붉은 화염 드래곤 스킬 ----------
   } else if (kind === 'reddragon_0') {
-    // 붉은 화염: 붉은색과 주황색 불꽃 덩어리 분사
     for (let i = 0; i < 7; i++) {
       const fp = Math.max(0, p - i * 0.05);
       const bx = sx + (ex - sx) * fp, by = sy + (ey - sy) * fp + Math.sin(i * 2) * 12;
@@ -1075,7 +1097,6 @@ function drawSkillEffect(fx, p) {
       ctx.beginPath(); ctx.arc(bx, by, 19 - i * 1.8, 0, Math.PI * 2); ctx.fill();
     }
   } else if (kind === 'reddragon_1') {
-    // 돌풍의 날개짓: 거센 회오리 바람
     for (let r = 0; r < 4; r++) {
       const wy = cy - 24 + r * 16;
       const rw = 34 - r * 5;
@@ -1084,7 +1105,6 @@ function drawSkillEffect(fx, p) {
       ctx.beginPath(); ctx.ellipse(cx, wy, rw, 7, 0, 0, Math.PI * 2); ctx.stroke();
     }
   } else if (kind === 'reddragon_2') {
-    // 꼬리 후려치기: 후려치기 바람(초승달 모양의 날카로운 바람 검기)이 날아감
     for (let w = 0; w < 2; w++) {
       const wp = Math.max(0, p - w * 0.12);
       const wx = sx + (ex - sx) * wp, wy = sy + (ey - sy) * wp;
@@ -1098,10 +1118,7 @@ function drawSkillEffect(fx, p) {
       ctx.fill(); ctx.stroke();
       ctx.restore();
     }
-
-  // ---------- 5) 2단계 용암 골렘 스킬 ----------
   } else if (kind === 'lavagolem_0') {
-    // 돌주먹 내려치기: 거대한 회색 바위 주먹 브릭 강타
     ctx.save(); ctx.translate(cx, arcY);
     ctx.fillStyle = '#5c5f66'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(-24, -22, 48, 44, 8); ctx.fill(); ctx.stroke();
@@ -1109,7 +1126,6 @@ function drawSkillEffect(fx, p) {
     for (let k = -16; k <= 8; k += 12) ctx.fillRect(k, -14, 9, 14);
     ctx.restore();
   } else if (kind === 'lavagolem_1') {
-    // 용암 투척: 불타는 용암 바위 덩어리
     ctx.save(); ctx.translate(cx, arcY); ctx.rotate(p * 6);
     ctx.fillStyle = '#343a40'; ctx.strokeStyle = '#ff5400'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1117,7 +1133,6 @@ function drawSkillEffect(fx, p) {
     ctx.beginPath(); ctx.arc(-5, -4, 7, 0, Math.PI * 2); ctx.arc(7, 6, 5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   } else if (kind === 'lavagolem_2') {
-    // 열기 장막: 붉은 용암 불기둥 3개가 솟구침
     for (let i = -1; i <= 1; i++) {
       const px = ex + i * 36;
       const h = Math.sin(p * Math.PI) * 95;
@@ -1126,10 +1141,7 @@ function drawSkillEffect(fx, p) {
       ctx.fillStyle = '#ffd43b';
       ctx.fillRect(px - 5, ey + 30 - h * 0.8, 10, h * 0.8);
     }
-
-  // ---------- 6) 3단계 거대 지하 벌레 스킬 ----------
   } else if (kind === 'sandworm_0') {
-    // 회전 분쇄: 회전하는 톱니 드릴 브릭
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(p * 12);
     ctx.fillStyle = '#a66e3e'; ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -1141,7 +1153,6 @@ function drawSkillEffect(fx, p) {
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (kind === 'sandworm_1') {
-    // 땅 붕괴: 솟구치는 갈색 바위 기둥들
     for (let i = -1; i <= 1; i++) {
       const rx = ex + i * 38;
       const rh = Math.sin(p * Math.PI) * 85;
@@ -1151,20 +1162,14 @@ function drawSkillEffect(fx, p) {
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
   } else if (kind === 'sandworm_2') {
-    // 거대 이빨로 상대 삼키기: 위아래에서 덮치는 하얀 송곳니
     const gap = Math.max(4, (1 - Math.sin(p * Math.PI)) * 55);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#212529'; ctx.lineWidth = 2;
     for (let i = -2; i <= 2; i++) {
       const tx = ex + i * 18;
-      // 윗이빨
       ctx.beginPath(); ctx.moveTo(tx - 8, ey - gap - 22); ctx.lineTo(tx + 8, ey - gap - 22); ctx.lineTo(tx, ey - gap); ctx.closePath(); ctx.fill(); ctx.stroke();
-      // 아랫이빨
       ctx.beginPath(); ctx.moveTo(tx - 8, ey + gap + 22); ctx.lineTo(tx + 8, ey + gap + 22); ctx.lineTo(tx, ey + gap); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
-
-  // ---------- 7) 4단계 서리요괴(얼음 골렘) 스킬 ----------
   } else if (kind === 'icegolem_0') {
-    // 얼음 창 찌르기: 거대한 푸른 얼음 창 투척
     const ang = Math.atan2(ey - sy, ex - sx);
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
     ctx.fillStyle = '#74c0fc'; ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2;
@@ -1173,7 +1178,6 @@ function drawSkillEffect(fx, p) {
     ctx.beginPath(); ctx.moveTo(18, -11); ctx.lineTo(42, 0); ctx.lineTo(18, 11); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (kind === 'icegolem_1') {
-    // 절대영도 서리파동: 얼음 결정 눈보라 파동
     ctx.strokeStyle = '#74c0fc'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(cx, cy, 18 + p * 26, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = '#e7f5ff'; ctx.lineWidth = 3;
@@ -1184,7 +1188,6 @@ function drawSkillEffect(fx, p) {
       ctx.stroke();
     }
   } else if (kind === 'icegolem_2') {
-    // 고드름 난사: 날카로운 고드름 5개 연속 발사
     const ang = Math.atan2(ey - sy, ex - sx);
     for (let i = 0; i < 5; i++) {
       const ip = Math.max(0, p - i * 0.08);
@@ -1263,7 +1266,7 @@ document.querySelectorAll('#pad [data-k]').forEach(b => {
   }));
 });
 
-// ================== 6. 게임 상태 & 점수·랭킹 시스템 ==================
+// ================== 6. 게임 상태 & 구글 스프레드시트 랭킹 연동 ==================
 const GAME = {
   lang: 'ko',
   phase: 'login',
@@ -1286,7 +1289,7 @@ const GAME = {
   battleStage: 0,
   enemy: null,
   fx: null,
-  skillFx: null // { kind, fromPlayer, start, dur }
+  skillFx: null
 };
 
 function playSkillAnim(kind, fromPlayer, dur = 520) {
@@ -1305,25 +1308,54 @@ function getTotalScore() {
 }
 
 const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v1';
-function saveAndGetRanking() {
+
+// 로컬 백업 저장
+function saveLocalRanking(entry) {
   let list = [];
   try {
     list = JSON.parse(localStorage.getItem(RANK_STORAGE_KEY) || '[]');
   } catch (e) { list = []; }
-  const total = getTotalScore();
-  const entry = {
-    id: GAME.studentId,
-    name: GAME.studentName,
-    score: total,
-    ts: Date.now()
-  };
   list.push(entry);
   list.sort((a, b) => b.score - a.score || a.ts - b.ts);
-  const top5 = list.slice(0, 5);
+  const top50 = list.slice(0, 50);
   try {
-    localStorage.setItem(RANK_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+    localStorage.setItem(RANK_STORAGE_KEY, JSON.stringify(top50));
   } catch (e) {}
-  return { top5, currentTs: entry.ts };
+  return top50;
+}
+
+// 구글 스프레드시트(Apps Script)로 점수 전송
+async function submitScoreToGoogleSheet(entry) {
+  try {
+    await fetch(GAS_WEB_APP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(entry)
+    });
+  } catch (e) {
+    console.warn('Google Sheet POST error:', e);
+  }
+}
+
+// 구글 스프레드시트(Apps Script)에서 실시간 TOP 50 랭킹 불러오기
+async function fetchRankingFromGoogleSheet(fallbackTop50) {
+  try {
+    const res = await fetch(`${GAS_WEB_APP_URL}?t=${Date.now()}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const rows = Array.isArray(data) ? data : (data.ranking || data.data || []);
+    if (rows.length > 0) {
+      return rows.map(r => ({
+        id: String(r.id || r.studentId || r['학번'] || ''),
+        name: String(r.name || r.studentName || r['이름'] || ''),
+        score: Number(r.score || r['점수'] || 0),
+        ts: Number(r.ts || 0)
+      })).sort((a, b) => b.score - a.score).slice(0, 50);
+    }
+  } catch (e) {
+    console.warn('Google Sheet GET error:', e);
+  }
+  return fallbackTop50;
 }
 
 const T = () => I18N[GAME.lang];
@@ -1928,7 +1960,6 @@ async function startStageBattle(stageId) {
     const remCount = GAME.stageQueues[stageId].length;
 
     if (qRes.ok) {
-      // 클린몬의 고유 스킬 이펙트 애니메이션 실행!
       await playSkillAnim(`${GAME.mon.id}_${mIdx}`, true, 540);
 
       const baseDmg = qRes.crit ? 30 : 20;
@@ -1948,7 +1979,6 @@ async function startStageBattle(stageId) {
 
     if (remCount === 0) break;
 
-    // 보스 몬스터의 3가지 전용 스킬 중 랜덤 선택 및 스킬 이펙트 애니메이션 실행!
     const eSkillIdx = Math.floor(Math.random() * bossInfo.skills.length);
     const enemySkill = bossInfo.skills[eSkillIdx];
     await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
@@ -1993,7 +2023,79 @@ async function startStageBattle(stageId) {
   }
 }
 
-// ================== 12. 명예의 전당 & 학생 랭킹 화면 ==================
+// ================== 12. 명예의 전당 & 구글 스프레드시트 랭킹(TOP 50 모달) 화면 ==================
+async function openRankingModal(fallbackTop50, myEntry) {
+  if (document.querySelector('.rank-modal')) return;
+  SFX.sel();
+  const t = T();
+  const modal = document.createElement('div');
+  modal.className = 'rank-modal';
+  modal.innerHTML = `
+    <div class="rank-modal-head">
+      <h4>${t.rankModalTitle}</h4>
+      <button class="rank-close-btn" id="closeRankBtn">${t.rankClose}</button>
+    </div>
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th style="width:18%">${t.rankCols[0]}</th>
+            <th style="width:26%">${t.rankCols[1]}</th>
+            <th style="width:30%">${t.rankCols[2]}</th>
+            <th style="width:26%">${t.rankCols[3]}</th>
+          </tr>
+        </thead>
+        <tbody id="rankTbody">
+          <tr><td colspan="4" style="padding:3cqw;color:#1864ab">${t.rankLoading}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rank-modal-foot">${t.rankNotice}</div>
+  `;
+  ui.appendChild(modal);
+
+  function closeModal() {
+    off();
+    modal.remove();
+    SFX.sel();
+  }
+
+  modal.querySelector('#closeRankBtn').onclick = closeModal;
+  const off = pushHandler(a => {
+    const wrap = modal.querySelector('.rank-table-wrap');
+    if (a === 'up') wrap.scrollTop -= 40;
+    else if (a === 'down') wrap.scrollTop += 40;
+    else if (a === 'a') closeModal();
+  });
+
+  const top50 = await fetchRankingFromGoogleSheet(fallbackTop50);
+  const tbody = modal.querySelector('#rankTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  const medals = ['🥇 1', '🥈 2', '🥉 3'];
+  let highlighted = false;
+  top50.forEach((item, i) => {
+    const tr = document.createElement('tr');
+    const isMe = !highlighted && (
+      (item.ts && item.ts === myEntry.ts) ||
+      (String(item.id) === String(myEntry.id) && String(item.name) === String(myEntry.name) && Number(item.score) === Number(myEntry.score))
+    );
+    if (isMe) {
+      tr.className = 'me';
+      highlighted = true;
+    }
+    const rankLabel = i < 3 ? medals[i] : `${i + 1}`;
+    tr.innerHTML = `
+      <td>${rankLabel}</td>
+      <td>${item.id}</td>
+      <td>${item.name}</td>
+      <td>${item.score.toLocaleString()}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
 function showHallOfFame() {
   GAME.phase = 'hof';
   SFX.lvl();
@@ -2001,7 +2103,19 @@ function showHallOfFame() {
   const monInfo = t.cleanmons[GAME.monIdx];
   const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
   const total = getTotalScore();
-  const { top5, currentTs } = saveAndGetRanking();
+
+  const myEntry = {
+    id: GAME.studentId,
+    name: GAME.studentName,
+    score: total,
+    partner: monInfo.name,
+    level: GAME.mon.lvl,
+    ts: Date.now()
+  };
+
+  // 로컬 백업 저장 + 구글 스프레드시트 웹앱으로 비동기 전송
+  const fallbackTop50 = saveLocalRanking(myEntry);
+  submitScoreToGoogleSheet(myEntry);
 
   const el = document.createElement('div'); el.className = 'hof';
   el.innerHTML = `
@@ -2021,9 +2135,12 @@ function showHallOfFame() {
           <div style="white-space:pre-line;color:#3a3a58;font-weight:700">${t.hofBreakdown(GAME.scoreDamage, GAME.scoreSpeed, hpSum, GAME.scorePotion)}</div>
         </div>
       </div>
-      <div class="rank-card">
-        <h4>${t.rankTitle}</h4>
-        <div class="rank-list" id="rankList"></div>
+      <div class="rank-action-card">
+        <button class="rank-open-btn" id="openRankBtn">
+          <span class="ico">🏆</span>
+          <span class="bt">${t.rankBtnTitle}</span>
+          <span class="sub">${t.rankBtnSub}</span>
+        </button>
       </div>
     </div>
     <button class="again" id="replayBtn">${t.replay}</button>
@@ -2034,15 +2151,7 @@ function showHallOfFame() {
   pics.appendChild(drawCustomLego(GAME.avatar, 1.8));
   pics.appendChild(drawMonsterSprite(GAME.mon.id, false));
 
-  const rList = el.querySelector('#rankList');
-  const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
-  top5.forEach((item, i) => {
-    const row = document.createElement('div');
-    row.className = 'rank-row' + (item.ts === currentTs ? ' me' : '');
-    row.innerHTML = `<span>${medals[i]} ${item.id} ${item.name}</span><span>${item.score.toLocaleString()}</span>`;
-    rList.appendChild(row);
-  });
-
+  el.querySelector('#openRankBtn').onclick = () => openRankingModal(fallbackTop50, myEntry);
   el.querySelector('#replayBtn').onclick = () => location.reload();
 }
 
@@ -2463,7 +2572,6 @@ function render(now) {
     ctx.drawImage(drawCustomLego(GAME.avatar, 1.5), 42, 215, 72, 87);
     ctx.drawImage(drawMonsterSprite(GAME.mon.id, true), 115 + shakeP, 168 + bobP, 172, 172);
 
-    // 21종 전용 스킬 이펙트 렌더링
     if (GAME.skillFx) {
       const p = Math.min(1, (now - GAME.skillFx.start) / GAME.skillFx.dur);
       drawSkillEffect(GAME.skillFx, p);
