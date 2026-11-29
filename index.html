@@ -27,10 +27,19 @@ html,body{background:var(--page);color:var(--page-ink);margin:0;height:100%;over
 body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,8px) env(safe-area-inset-right,8px) env(safe-area-inset-bottom,8px) env(safe-area-inset-left,8px);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #app{width:100%;max-width:820px;max-height:100dvh;display:flex;flex-direction:column;gap:8px}
 #console{background:linear-gradient(180deg,var(--shell-hi),var(--shell) 16%,var(--shell) 82%,var(--shell-dark));border-radius:18px 18px 42px 18px;padding:12px 14px 16px;box-shadow:0 6px 0 #145231,0 14px 30px #0008;display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 36px)}
-#bezel{background:var(--bezel);border-radius:12px 12px 26px 12px;padding:10px 12px 8px;box-shadow:inset 0 2px 0 #fff2;flex-shrink:1;min-height:0;display:flex;flex-direction:column}
-#bezel .brand{display:flex;justify-content:space-between;align-items:center;color:#9a98b8;font:700 11px/1 var(--f-ui);letter-spacing:.1em;margin-top:6px}
+#bezel{background:var(--bezel);border-radius:12px 12px 26px 12px;padding:8px 12px 8px;box-shadow:inset 0 2px 0 #fff2;flex-shrink:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#bezel .brand{display:flex;justify-content:space-between;align-items:center;color:#9a98b8;font:700 11px/1 var(--f-ui);letter-spacing:.1em;margin-top:2px}
 #bezel .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f6;box-shadow:0 0 6px #3f6;margin-right:6px;vertical-align:middle}
-#screen{position:relative;width:100%;max-height:56dvh;aspect-ratio:3/2;margin:0 auto;background:#101420;container-type:inline-size;overflow:hidden;border-radius:4px}
+
+/* 모든 화면 상단 고정 다국어 전환 바 */
+#globalLangBar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 4px;flex-wrap:wrap}
+#globalLangBar .lang-label{font:700 11px/1 var(--f-ui);color:#b7b5d8;letter-spacing:.04em;display:flex;align-items:center;gap:4px}
+#globalLangBar .lang-btns{display:flex;gap:5px;flex-wrap:wrap}
+.lang-btn{background:rgba(255,255,255,.12);color:#e4e2f8;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font:700 11.5px/1.1 var(--f-ui);cursor:pointer;transition:all .15s}
+.lang-btn:hover{background:rgba(255,255,255,.22)}
+.lang-btn.active{background:#ffd84a;color:#1e1e2a;border-color:#fff;box-shadow:0 2px 0 #8a6400;transform:translateY(-1px)}
+
+#screen{position:relative;width:100%;max-height:54dvh;aspect-ratio:3/2;margin:0 auto;background:#101420;container-type:inline-size;overflow:hidden;border-radius:4px}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #ui{position:absolute;inset:0;font-size:3cqw;color:var(--ink);line-height:1.45}
 #ui button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -79,11 +88,8 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .quiz .qf .bad{color:var(--bad);font:400 3cqw var(--f-title)}
 .quiz .qf .ex{color:#46465e;margin-top:.2cqw}
 .quiz .qf .go{float:right;color:var(--btn);animation:blink .7s steps(2) infinite}
-/* 1. 첫 화면: 다국어 선택 + 학번/이름 입력 */
+/* 1. 첫 화면: 학번/이름 입력 */
 #loginScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;color:#fff;background:radial-gradient(circle at 50% 35%,#2a6e4c,#142b22 82%);padding:2.5cqw}
-.lang-bar{display:flex;gap:1.2cqw;margin-bottom:1.5cqw;flex-wrap:wrap;justify-content:center}
-.lang-btn{background:rgba(255,255,255,.15)!important;color:#fff!important;border:.3cqw solid rgba(255,255,255,.4)!important;border-radius:5cqw!important;padding:.6cqw 2cqw!important;font:700 2.3cqw var(--f-ui)!important;transition:all .15s}
-.lang-btn.active{background:#ffd84a!important;color:#1e1e2a!important;border-color:#fff!important;box-shadow:0 .3cqw 0 #8a6400;transform:scale(1.05)}
 #loginScreen .badge{background:#244c39;color:#9cf2c2;font:700 2.2cqw var(--f-ui);padding:.35cqw 1.6cqw;border-radius:5cqw;margin-bottom:.8cqw}
 #loginScreen .logo{font:400 7.6cqw/1.05 var(--f-title);color:#ffd84a;-webkit-text-stroke:.35cqw #1a3a2a;paint-order:stroke fill;text-shadow:.5cqw .5cqw 0 #0e2418;text-align:center;margin-bottom:1.8cqw}
 .login-box{background:var(--box);color:var(--ink);border:.5cqw solid var(--line);border-radius:1.6cqw;padding:2cqw 2.8cqw;width:74%;display:flex;flex-direction:column;gap:1.3cqw;box-shadow:0 .8cqw 0 #0005}
@@ -167,6 +173,7 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
   .dpad button,.dpad .c{width:42px;height:42px}
   .dpad .u,.dpad .d,.dpad .c{left:42px}.dpad .l,.dpad .r,.dpad .c{top:42px}
   .ab button{min-width:104px;height:70px;font-size:15px;padding:0 10px;border-radius:20px}
+  .lang-btn{padding:4px 8px;font-size:11px}
 }
 </style>
 </head>
@@ -174,17 +181,22 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 <div id="app">
   <div id="console">
     <div id="bezel">
+      <!-- 모든 화면 상단 고정 다국어 선택 바 -->
+      <div id="globalLangBar">
+        <span class="lang-label" id="langBarLabel">🌐 언어 선택</span>
+        <div class="lang-btns">
+          <button class="lang-btn active" data-lang="ko">한국어</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="ru">Русский</button>
+        </div>
+      </div>
+
       <div id="screen">
         <canvas id="cv" width="720" height="480"></canvas>
         <div id="ui">
-          <!-- 1. 첫 화면: 언어 선택 + 학번/이름 입력 -->
+          <!-- 1. 첫 화면: 학번/이름 입력 -->
           <div id="loginScreen">
-            <div class="lang-bar">
-              <button class="lang-btn active" data-lang="ko">한국어</button>
-              <button class="lang-btn" data-lang="en">English</button>
-              <button class="lang-btn" data-lang="zh">中文</button>
-              <button class="lang-btn" data-lang="ru">Русский</button>
-            </div>
             <div class="badge" id="uiBadge">관산중학교 도박예방 캠페인</div>
             <div class="logo" id="uiLogo">클린몬스터 골드</div>
             <div class="login-box">
@@ -228,6 +240,8 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyLHqu-qgIa5Kqw
 // ================== 1. 다국어 사전 (한국어 / English / 中文 / Русский) ==================
 const I18N = {
   ko: {
+    langBarLabel: '🌐 언어 선택',
+    langChanged: '언어가 한국어로 변경되었습니다',
     actionBtn: '선택 또는<br>말걸기',
     badge: '관산중학교 도박예방 캠페인',
     logo: '클린몬스터 골드',
@@ -326,6 +340,8 @@ const I18N = {
     units: ['Ⅰ. 도박의 개념과 실태', 'Ⅱ. 심리적 함정과 뇌 변화', 'Ⅲ. 2차 범죄와 피해', 'Ⅳ. 거절의 기술과 1336 도움 요청']
   },
   en: {
+    langBarLabel: '🌐 Language',
+    langChanged: 'Language switched to English',
     actionBtn: 'Select /<br>Talk',
     badge: 'Gwansan Middle School Gambling Prevention',
     logo: 'CLEAN MONSTER GOLD',
@@ -424,6 +440,8 @@ const I18N = {
     units: ['I. Concept of Gambling', 'II. Psychological Traps', 'III. Secondary Crimes', 'IV. Refusal & Helpline 1336']
   },
   zh: {
+    langBarLabel: '🌐 语言选择',
+    langChanged: '语言已切换为中文',
     actionBtn: '选择 /<br>对话',
     badge: '冠山中学预防赌博教育活动',
     logo: '洁净怪兽 金版',
@@ -522,6 +540,8 @@ const I18N = {
     units: ['Ⅰ. 赌博的概念与现状', 'Ⅱ. 心理陷阱与大脑变化', 'Ⅲ. 次生犯罪与危害', 'Ⅳ. 拒绝技巧与1336求助']
   },
   ru: {
+    langBarLabel: '🌐 Язык',
+    langChanged: 'Язык изменен на русский',
     actionBtn: 'Выбор /<br>Разговор',
     badge: 'Школа Квансан · Профилактика игромании',
     logo: 'КЛИНМОНСТР GOLD',
@@ -1289,7 +1309,8 @@ const GAME = {
   battleStage: 0,
   enemy: null,
   fx: null,
-  skillFx: null
+  skillFx: null,
+  activeLangRefresh: null
 };
 
 function playSkillAnim(kind, fromPlayer, dur = 520) {
@@ -1309,7 +1330,6 @@ function getTotalScore() {
 
 const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v1';
 
-// 로컬 백업 저장
 function saveLocalRanking(entry) {
   let list = [];
   try {
@@ -1324,7 +1344,6 @@ function saveLocalRanking(entry) {
   return top50;
 }
 
-// 구글 스프레드시트(Apps Script)로 점수 전송
 async function submitScoreToGoogleSheet(entry) {
   try {
     await fetch(GAS_WEB_APP_URL, {
@@ -1337,7 +1356,6 @@ async function submitScoreToGoogleSheet(entry) {
   }
 }
 
-// 구글 스프레드시트(Apps Script)에서 실시간 TOP 50 랭킹 불러오기
 async function fetchRankingFromGoogleSheet(fallbackTop50) {
   try {
     const res = await fetch(`${GAS_WEB_APP_URL}?t=${Date.now()}`);
@@ -1544,11 +1562,15 @@ function syncPositions() {
   });
 }
 
-// ================== 7. 언어 변경 & 첫 화면 처리 ==================
-function applyLanguage(lang) {
+// ================== 7. 전 화면 상단 언어 변경 & 실시간 UI 갱신 ==================
+function applyLanguage(lang, showNotice = false) {
   GAME.lang = lang;
+  document.documentElement.lang = lang;
   const t = T();
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('#globalLangBar .lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  $('#langBarLabel').textContent = t.langBarLabel;
   $('#uiBadge').textContent = t.badge;
   $('#uiLogo').textContent = t.logo;
   $('#lblId').textContent = t.lblId;
@@ -1557,12 +1579,22 @@ function applyLanguage(lang) {
   $('#inName').placeholder = t.phName;
   $('#loginBtn').textContent = t.startBtn;
   $('#actionBtn').innerHTML = t.actionBtn;
+
+  if (GAME.phase === 'battle') {
+    updateHUD();
+  }
+  if (typeof GAME.activeLangRefresh === 'function') {
+    GAME.activeLangRefresh();
+  }
+  if (showNotice) {
+    toast(t.langChanged);
+  }
 }
 
-document.querySelectorAll('.lang-btn').forEach(btn => {
+document.querySelectorAll('#globalLangBar .lang-btn').forEach(btn => {
   btn.onclick = () => {
     SFX.sel();
-    applyLanguage(btn.dataset.lang);
+    applyLanguage(btn.dataset.lang, true);
   };
 });
 
@@ -1585,14 +1617,12 @@ $('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#login
 // ================== 8. 레고 아바타 커스터마이징 화면 (5부위 × 5옵션) ==================
 function openAvatarCustomizer() {
   GAME.phase = 'avatar';
-  const t = T();
   const partKeys = ['face', 'hair', 'hat', 'top', 'bottom'];
-  const partLists = [t.faces, t.hairs, t.hats, t.tops, t.bottoms];
   let rowIdx = 0;
 
   const el = document.createElement('div'); el.className = 'panel box';
   el.innerHTML = `
-    <h3><span>${t.customTitle}</span><small>${GAME.studentId} ${GAME.studentName}</small></h3>
+    <h3><span id="custTitle"></span><small>${GAME.studentId} ${GAME.studentName}</small></h3>
     <div class="custom-wrap">
       <div class="custom-preview">
         <div id="avPreviewBox"></div>
@@ -1601,7 +1631,7 @@ function openAvatarCustomizer() {
       <div class="custom-controls">
         ${partKeys.map((k, i) => `
           <div class="part-row" data-r="${i}">
-            <span class="plabel">${t.parts[i]}</span>
+            <span class="plabel"></span>
             <div class="pval">
               <button class="arr" data-d="-1">◀</button>
               <span class="ptext" style="min-width:14cqw;text-align:center"></span>
@@ -1609,25 +1639,37 @@ function openAvatarCustomizer() {
             </div>
           </div>
         `).join('')}
-        <button class="custom-done" data-r="5">${t.customDone}</button>
+        <button class="custom-done" data-r="5"></button>
       </div>
     </div>
-    <div class="foot"><span>${t.customSub}</span><span>${t.actionBtn.replace('<br>', ' ')}</span></div>
+    <div class="foot"><span id="custSub"></span><span id="custAct"></span></div>
   `;
   ui.appendChild(el);
 
   const rows = [...el.querySelectorAll('[data-r]')];
+  const plabels = [...el.querySelectorAll('.plabel')];
   const ptexts = [...el.querySelectorAll('.ptext')];
   const prevBox = el.querySelector('#avPreviewBox');
+  const doneBtn = el.querySelector('.custom-done');
 
   function renderCustom() {
+    const t = T();
+    const partLists = [t.faces, t.hairs, t.hats, t.tops, t.bottoms];
+    el.querySelector('#custTitle').textContent = t.customTitle;
+    el.querySelector('#custSub').textContent = t.customSub;
+    el.querySelector('#custAct').textContent = t.actionBtn.replace('<br>', ' ');
+    doneBtn.textContent = t.customDone;
+
     rows.forEach((r, i) => r.classList.toggle('on', i === rowIdx));
     partKeys.forEach((k, i) => {
+      plabels[i].textContent = t.parts[i];
       ptexts[i].textContent = partLists[i][GAME.avatar[k]];
     });
     prevBox.innerHTML = '';
     prevBox.appendChild(drawCustomLego(GAME.avatar, 3.2));
   }
+
+  GAME.activeLangRefresh = renderCustom;
 
   function changePart(r, delta) {
     const k = partKeys[r];
@@ -1648,6 +1690,7 @@ function openAvatarCustomizer() {
   });
 
   async function finishCustom() {
+    GAME.activeLangRefresh = null;
     off(); el.remove(); SFX.ok();
     GAME.phase = 'world';
     syncPositions();
@@ -1655,7 +1698,7 @@ function openAvatarCustomizer() {
     hideTb();
   }
 
-  el.querySelector('.custom-done').onclick = finishCustom;
+  doneBtn.onclick = finishCustom;
 
   const off = pushHandler(a => {
     if (a === 'up') { rowIdx = (rowIdx + 5) % 6; SFX.mv(); renderCustom(); }
@@ -1696,8 +1739,10 @@ function say(text, { wait = true, half = false } = {}) {
 }
 function hideTb() { tb.hidden = true; tb.classList.remove('half'); }
 
-function choose(items, { cls = '', cols = 1, start = 0 } = {}) {
+function choose(itemsOrGetter, { cls = '', cols = 1, start = 0 } = {}) {
   return new Promise(res => {
+    const getItems = () => typeof itemsOrGetter === 'function' ? itemsOrGetter() : itemsOrGetter;
+    const items = getItems();
     const el = document.createElement('div'); el.className = 'menu box ' + cls;
     if (cols > 1) el.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
     let idx = start; const n = items.length;
@@ -1707,8 +1752,22 @@ function choose(items, { cls = '', cols = 1, start = 0 } = {}) {
       el.appendChild(b); return b;
     });
     ui.appendChild(el);
-    function render() { btns.forEach((b, i) => b.classList.toggle('on', i === idx)); }
-    function done(v) { off(); el.remove(); SFX.sel(); res(v); }
+    function render() {
+      const curItems = getItems();
+      btns.forEach((b, i) => {
+        b.textContent = curItems[i];
+        b.classList.toggle('on', i === idx);
+      });
+    }
+    const prevRefresh = GAME.activeLangRefresh;
+    GAME.activeLangRefresh = () => {
+      if (prevRefresh) prevRefresh();
+      render();
+    };
+    function done(v) {
+      GAME.activeLangRefresh = prevRefresh;
+      off(); el.remove(); SFX.sel(); res(v);
+    }
     const off = pushHandler(a => {
       const o = idx;
       if (a === 'up') idx = cols === 1 ? (idx - 1 + n) % n : (idx - cols >= 0 ? idx - cols : idx);
@@ -1730,27 +1789,40 @@ function toast(msg) {
 
 // ================== 10. 두 채의 집 이벤트 (안내소 & 클린몬 선택) ==================
 function selectCleanmon() {
-  const t = T();
   return new Promise(res => {
     const el = document.createElement('div'); el.className = 'panel box';
     el.innerHTML = `
-      <h3><span>${t.starterTitle}</span><small>◀ ▶ / ${t.actionBtn.replace('<br>', ' ')}</small></h3>
+      <h3><span id="stTitle"></span><small id="stKey"></small></h3>
       <div class="starter-grid"></div>
-      <div class="foot"><span>${t.starterFoot}</span><span></span></div>
+      <div class="foot"><span id="stFoot"></span><span></span></div>
     `;
     const grid = el.querySelector('.starter-grid');
     let idx = 0;
     const cards = CLEANMON_BASE.map((base, i) => {
-      const info = t.cleanmons[i];
       const c = document.createElement('button'); c.className = 'scard';
-      c.innerHTML = `<b>${info.name}</b><small style="color:var(--btn);font-weight:700">[${info.type}]</small><span>${info.desc}</span><div class="skills-tag">⚔ ${info.moves.join(' · ')}</div>`;
+      c.innerHTML = `<b></b><small style="color:var(--btn);font-weight:700"></small><span></span><div class="skills-tag"></div>`;
       c.insertBefore(drawMonsterSprite(base.id, false), c.children[1]);
       c.onclick = () => { idx = i; upd(); done(); };
       grid.appendChild(c); return c;
     });
     ui.appendChild(el);
-    function upd() { cards.forEach((c, i) => c.classList.toggle('on', i === idx)); }
+    function upd() {
+      const t = T();
+      el.querySelector('#stTitle').textContent = t.starterTitle;
+      el.querySelector('#stKey').textContent = `◀ ▶ / ${t.actionBtn.replace('<br>', ' ')}`;
+      el.querySelector('#stFoot').textContent = t.starterFoot;
+      cards.forEach((c, i) => {
+        const info = t.cleanmons[i];
+        c.querySelector('b').textContent = info.name;
+        c.querySelector('small').textContent = `[${info.type}]`;
+        c.querySelector('span').textContent = info.desc;
+        c.querySelector('.skills-tag').textContent = `⚔ ${info.moves.join(' · ')}`;
+        c.classList.toggle('on', i === idx);
+      });
+    }
+    GAME.activeLangRefresh = upd;
     function done() {
+      GAME.activeLangRefresh = null;
       off(); el.remove(); SFX.sel();
       const base = CLEANMON_BASE[idx];
       GAME.monIdx = idx;
@@ -1768,64 +1840,101 @@ function selectCleanmon() {
 }
 
 async function interactNPC(npc) {
-  const t = T();
   if (npc.role === 'guide') {
-    for (const line of t.guideLines) await say(line);
+    for (let i = 0; i < T().guideLines.length; i++) {
+      await say(T().guideLines[i]);
+    }
     hideTb();
   } else if (npc.role === 'starter') {
     if (!GAME.mon) {
-      await say(t.researcherAsk);
+      await say(T().researcherAsk);
       await selectCleanmon();
       SFX.ok();
-      await say(t.researcherGot(t.cleanmons[GAME.monIdx].name));
+      await say(T().researcherGot(T().cleanmons[GAME.monIdx].name));
     } else {
       GAME.mon.hp = GAME.mon.maxhp;
       GAME.potions = 5;
       syncPositions();
       SFX.heal();
-      await say(t.researcherHeal(t.cleanmons[GAME.monIdx].name));
+      await say(T().researcherHeal(T().cleanmons[GAME.monIdx].name));
     }
     hideTb();
   } else if (npc.role === 'guard') {
     if (!GAME.mon) {
-      await say(t.guardBlock);
+      await say(T().guardBlock);
     } else {
       syncPositions();
-      await say(t.guardPass);
+      await say(T().guardPass);
     }
     hideTb();
   }
 }
 
 // ================== 11. 배틀 퀴즈 시스템 ==================
-function askStageQuiz(stageId, moveName) {
-  const t = T();
+function askStageQuiz(stageId, moveIdx) {
   const queue = GAME.stageQueues[stageId];
   const qIdx = queue[0];
-  const qObj = QUIZ_TRANSLATIONS[GAME.lang][stageId][qIdx];
-  const opts = shuffle([qObj.a, ...qObj.ds]);
+  const order = shuffle([0, 1, 2, 3]); // 0: 정답, 1~3: 오답
 
   return new Promise(res => {
     const el = document.createElement('div'); el.className = 'quiz box';
     el.innerHTML = `
       <div class="qh">
-        <span class="qu">${t.maps[STAGE_META[stageId].mapKey]} (${t.quizRem(queue.length)})</span>
-        <span class="qt">${t.quizSkill(moveName)}</span>
+        <span class="qu"></span>
+        <span class="qt"></span>
       </div>
-      <div class="tbar"><i></i><span>${t.quizTimer}</span></div>
-      <div class="qq">${qObj.q}</div>
+      <div class="tbar"><i></i><span></span></div>
+      <div class="qq"></div>
       <div class="qo"></div>
       <div class="qf" hidden></div>
     `;
     const qo = el.querySelector('.qo');
-    let idx = 0, answered = false, ready = false, savedElapsed = 99;
-    const btns = opts.map((o, i) => {
+    let idx = 0, answered = false, ready = false, savedElapsed = 99, savedOk = false, savedCrit = false;
+
+    const btns = order.map((_, i) => {
       const b = document.createElement('button'); b.className = 'opt';
-      b.innerHTML = `<b>${'①②③④'[i]}</b><span>${o}</span>`;
+      b.innerHTML = `<b>${'①②③④'[i]}</b><span></span>`;
       b.onclick = () => { if (!answered) { idx = i; render(); submit(i); } else if (ready) close(); };
       qo.appendChild(b); return b;
     });
     ui.appendChild(el);
+
+    function getCurQ() {
+      return QUIZ_TRANSLATIONS[GAME.lang][stageId][qIdx];
+    }
+
+    function getOptText(qObj, ordVal) {
+      return ordVal === 0 ? qObj.a : qObj.ds[ordVal - 1];
+    }
+
+    function renderQuizTexts() {
+      const t = T();
+      const qObj = getCurQ();
+      const moveName = t.cleanmons[GAME.monIdx].moves[moveIdx];
+      const remDisplay = answered ? queue.length + (savedOk ? 1 : 0) : queue.length;
+      el.querySelector('.qu').textContent = `${t.maps[STAGE_META[stageId].mapKey]} (${t.quizRem(remDisplay)})`;
+      el.querySelector('.qt').textContent = t.quizSkill(moveName);
+      el.querySelector('.tbar span').textContent = t.quizTimer;
+      el.querySelector('.qq').textContent = qObj.q;
+
+      btns.forEach((b, i) => {
+        b.querySelector('span').textContent = getOptText(qObj, order[i]);
+        b.classList.toggle('on', i === idx);
+      });
+
+      if (answered) {
+        const qf = el.querySelector('.qf');
+        qf.innerHTML = `
+          <div>
+            <span class="${savedOk ? 'good' : 'bad'}">${savedOk ? (savedCrit ? t.quizCrit : t.quizOk) : t.quizNg}</span>
+            <span class="go">${t.quizNext}</span>
+          </div>
+          <div class="ex"><b>${t.quizAnsLabel}</b> ${qObj.a}<br>${qObj.ex}</div>
+        `;
+      }
+    }
+
+    GAME.activeLangRefresh = renderQuizTexts;
 
     const t0 = performance.now(), bar = el.querySelector('.tbar i');
     let raf = requestAnimationFrame(function tick(now) {
@@ -1841,17 +1950,17 @@ function askStageQuiz(stageId, moveName) {
       answered = true; cancelAnimationFrame(raf);
       GAME.totalAttempts++;
       savedElapsed = (performance.now() - t0) / 1000;
-      const isCorrect = opts[choiceIdx] === qObj.a;
-      const isCrit = isCorrect && savedElapsed <= 8;
+      savedOk = order[choiceIdx] === 0;
+      savedCrit = savedOk && savedElapsed <= 8;
 
       el.classList.add('done');
       btns.forEach((b, i) => {
-        if (opts[i] === qObj.a) b.classList.add('ok');
+        if (order[i] === 0) b.classList.add('ok');
         else if (i === choiceIdx) b.classList.add('ng');
       });
 
       const currentIdx = queue.shift();
-      if (isCorrect) {
+      if (savedOk) {
         SFX.ok();
       } else {
         SFX.no();
@@ -1860,21 +1969,14 @@ function askStageQuiz(stageId, moveName) {
 
       const qf = el.querySelector('.qf');
       qf.hidden = false;
-      qf.innerHTML = `
-        <div>
-          <span class="${isCorrect ? 'good' : 'bad'}">${isCorrect ? (isCrit ? t.quizCrit : t.quizOk) : t.quizNg}</span>
-          <span class="go">${t.quizNext}</span>
-        </div>
-        <div class="ex"><b>${t.quizAnsLabel}</b> ${qObj.a}<br>${qObj.ex}</div>
-      `;
+      renderQuizTexts();
       setTimeout(() => { ready = true; }, 350);
     }
 
     function close() {
+      GAME.activeLangRefresh = null;
       off(); el.remove(); SFX.sel();
-      const isCorrect = opts[idx] === qObj.a;
-      const isCrit = isCorrect && savedElapsed <= 8;
-      res({ ok: isCorrect, crit: isCrit, elapsed: savedElapsed });
+      res({ ok: savedOk, crit: savedCrit, elapsed: savedElapsed });
     }
 
     const off = pushHandler(a => {
@@ -1889,7 +1991,7 @@ function askStageQuiz(stageId, moveName) {
         close();
       }
     });
-    render();
+    renderQuizTexts();
   });
 }
 
@@ -1922,41 +2024,42 @@ function updateHUD() {
 }
 
 async function startStageBattle(stageId) {
-  const t = T();
-  const stName = t.maps[STAGE_META[stageId].mapKey];
+  const stNameInit = T().maps[STAGE_META[stageId].mapKey];
   if (GAME.stageCleared[stageId]) {
-    await say(t.alreadyClear(stName));
+    await say(T().alreadyClear(stNameInit));
     hideTb();
     return;
   }
   GAME.phase = 'battle';
   GAME.battleStage = stageId;
   const meta = STAGE_META[stageId];
-  const bossInfo = t.bosses[stageId];
-  const monInfo = t.cleanmons[GAME.monIdx];
 
   GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 10 + stageId * 3 };
   createHUD(); updateHUD();
 
-  await say(t.battleIntro(stName, bossInfo.title, bossInfo.name, t.units[stageId]));
+  await say(T().battleIntro(
+    T().maps[meta.mapKey],
+    T().bosses[stageId].title,
+    T().bosses[stageId].name,
+    T().units[stageId]
+  ));
 
   while (GAME.mon.hp > 0 && GAME.stageQueues[stageId].length > 0) {
-    await say(t.whatToDo(monInfo.name), { wait: false, half: true });
-    const act = await choose([t.actFight, t.actHeal(GAME.potions)], { cls: 'battle' });
+    await say(T().whatToDo(T().cleanmons[GAME.monIdx].name), { wait: false, half: true });
+    const act = await choose(() => [T().actFight, T().actHeal(GAME.potions)], { cls: 'battle' });
 
     if (act === 1) {
-      if (GAME.potions <= 0) { await say(t.noPotion); continue; }
+      if (GAME.potions <= 0) { await say(T().noPotion); continue; }
       GAME.potions--;
       GAME.mon.hp = Math.min(GAME.mon.maxhp, GAME.mon.hp + 40);
       SFX.heal(); updateHUD();
-      await say(t.usedPotion(monInfo.name));
+      await say(T().usedPotion(T().cleanmons[GAME.monIdx].name));
       continue;
     }
 
-    const mIdx = await choose(monInfo.moves, { cls: 'moves', cols: 3 });
-    const moveName = monInfo.moves[mIdx];
+    const mIdx = await choose(() => T().cleanmons[GAME.monIdx].moves, { cls: 'moves', cols: 3 });
 
-    const qRes = await askStageQuiz(stageId, moveName);
+    const qRes = await askStageQuiz(stageId, mIdx);
     const remCount = GAME.stageQueues[stageId].length;
 
     if (qRes.ok) {
@@ -1972,22 +2075,21 @@ async function startStageBattle(stageId) {
       GAME.fx = 'ehit'; qRes.crit ? SFX.crit() : SFX.hit();
       updateHUD();
       await sleep(320); GAME.fx = null;
-      await say(t.atkMsg(monInfo.name, moveName, qRes.crit, dmgPts + spdPts));
+      await say(T().atkMsg(T().cleanmons[GAME.monIdx].name, T().cleanmons[GAME.monIdx].moves[mIdx], qRes.crit, dmgPts + spdPts));
     } else {
-      await say(t.missMsg);
+      await say(T().missMsg);
     }
 
     if (remCount === 0) break;
 
-    const eSkillIdx = Math.floor(Math.random() * bossInfo.skills.length);
-    const enemySkill = bossInfo.skills[eSkillIdx];
+    const eSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
     await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
 
     const eDmg = GAME.enemy.atk;
     GAME.mon.hp = Math.max(0, GAME.mon.hp - eDmg);
     GAME.fx = 'phit'; SFX.hit(); updateHUD();
     await sleep(320); GAME.fx = null;
-    await say(t.enemyAtk(bossInfo.name, enemySkill, eDmg, monInfo.name));
+    await say(T().enemyAtk(T().bosses[stageId].name, T().bosses[stageId].skills[eSkillIdx], eDmg, T().cleanmons[GAME.monIdx].name));
   }
 
   document.querySelectorAll('.stat').forEach(e => e.remove());
@@ -1996,7 +2098,7 @@ async function startStageBattle(stageId) {
     SFX.no();
     GAME.mon.hp = GAME.mon.maxhp;
     GAME.phase = 'world';
-    await say(t.faintMsg(monInfo.name));
+    await say(T().faintMsg(T().cleanmons[GAME.monIdx].name));
     hideTb();
     return;
   }
@@ -2011,14 +2113,14 @@ async function startStageBattle(stageId) {
   GAME.mon.hp = GAME.mon.maxhp;
   GAME.potions += 2;
   SFX.lvl();
-  await say(t.stageWin(stName, bossInfo.name, GAME.mon.lvl, stageHpBonus));
+  await say(T().stageWin(T().maps[meta.mapKey], T().bosses[stageId].name, GAME.mon.lvl, stageHpBonus));
 
   if (stageId === 3) {
     GAME.scorePotion = GAME.potions * 300;
     showHallOfFame();
   } else {
     GAME.phase = 'world';
-    await say(t.bossMove(bossInfo.name));
+    await say(T().bossMove(T().bosses[stageId].name));
     hideTb();
   }
 }
@@ -2027,34 +2129,79 @@ async function startStageBattle(stageId) {
 async function openRankingModal(fallbackTop50, myEntry) {
   if (document.querySelector('.rank-modal')) return;
   SFX.sel();
-  const t = T();
+  let loadedList = null;
+
   const modal = document.createElement('div');
   modal.className = 'rank-modal';
   modal.innerHTML = `
     <div class="rank-modal-head">
-      <h4>${t.rankModalTitle}</h4>
-      <button class="rank-close-btn" id="closeRankBtn">${t.rankClose}</button>
+      <h4 id="rkTitle"></h4>
+      <button class="rank-close-btn" id="closeRankBtn"></button>
     </div>
     <div class="rank-table-wrap">
       <table class="rank-table">
         <thead>
           <tr>
-            <th style="width:18%">${t.rankCols[0]}</th>
-            <th style="width:26%">${t.rankCols[1]}</th>
-            <th style="width:30%">${t.rankCols[2]}</th>
-            <th style="width:26%">${t.rankCols[3]}</th>
+            <th style="width:18%" id="rkCol0"></th>
+            <th style="width:26%" id="rkCol1"></th>
+            <th style="width:30%" id="rkCol2"></th>
+            <th style="width:26%" id="rkCol3"></th>
           </tr>
         </thead>
-        <tbody id="rankTbody">
-          <tr><td colspan="4" style="padding:3cqw;color:#1864ab">${t.rankLoading}</td></tr>
-        </tbody>
+        <tbody id="rankTbody"></tbody>
       </table>
     </div>
-    <div class="rank-modal-foot">${t.rankNotice}</div>
+    <div class="rank-modal-foot" id="rkNotice"></div>
   `;
   ui.appendChild(modal);
 
+  function renderModalTexts() {
+    const t = T();
+    modal.querySelector('#rkTitle').textContent = t.rankModalTitle;
+    modal.querySelector('#closeRankBtn').textContent = t.rankClose;
+    modal.querySelector('#rkCol0').textContent = t.rankCols[0];
+    modal.querySelector('#rkCol1').textContent = t.rankCols[1];
+    modal.querySelector('#rkCol2').textContent = t.rankCols[2];
+    modal.querySelector('#rkCol3').textContent = t.rankCols[3];
+    modal.querySelector('#rkNotice').textContent = t.rankNotice;
+
+    const tbody = modal.querySelector('#rankTbody');
+    if (!loadedList) {
+      tbody.innerHTML = `<tr><td colspan="4" style="padding:3cqw;color:#1864ab">${t.rankLoading}</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = '';
+    const medals = ['🥇 1', '🥈 2', '🥉 3'];
+    let highlighted = false;
+    loadedList.forEach((item, i) => {
+      const tr = document.createElement('tr');
+      const isMe = !highlighted && (
+        (item.ts && item.ts === myEntry.ts) ||
+        (String(item.id) === String(myEntry.id) && String(item.name) === String(myEntry.name) && Number(item.score) === Number(myEntry.score))
+      );
+      if (isMe) {
+        tr.className = 'me';
+        highlighted = true;
+      }
+      const rankLabel = i < 3 ? medals[i] : `${i + 1}`;
+      tr.innerHTML = `
+        <td>${rankLabel}</td>
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td>${item.score.toLocaleString()}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  const prevRefresh = GAME.activeLangRefresh;
+  GAME.activeLangRefresh = () => {
+    if (prevRefresh) prevRefresh();
+    renderModalTexts();
+  };
+
   function closeModal() {
+    GAME.activeLangRefresh = prevRefresh;
     off();
     modal.remove();
     SFX.sel();
@@ -2068,39 +2215,14 @@ async function openRankingModal(fallbackTop50, myEntry) {
     else if (a === 'a') closeModal();
   });
 
-  const top50 = await fetchRankingFromGoogleSheet(fallbackTop50);
-  const tbody = modal.querySelector('#rankTbody');
-  if (!tbody) return;
-  tbody.innerHTML = '';
-
-  const medals = ['🥇 1', '🥈 2', '🥉 3'];
-  let highlighted = false;
-  top50.forEach((item, i) => {
-    const tr = document.createElement('tr');
-    const isMe = !highlighted && (
-      (item.ts && item.ts === myEntry.ts) ||
-      (String(item.id) === String(myEntry.id) && String(item.name) === String(myEntry.name) && Number(item.score) === Number(myEntry.score))
-    );
-    if (isMe) {
-      tr.className = 'me';
-      highlighted = true;
-    }
-    const rankLabel = i < 3 ? medals[i] : `${i + 1}`;
-    tr.innerHTML = `
-      <td>${rankLabel}</td>
-      <td>${item.id}</td>
-      <td>${item.name}</td>
-      <td>${item.score.toLocaleString()}</td>
-    `;
-    tbody.appendChild(tr);
-  });
+  renderModalTexts();
+  loadedList = await fetchRankingFromGoogleSheet(fallbackTop50);
+  if (document.body.contains(modal)) renderModalTexts();
 }
 
 function showHallOfFame() {
   GAME.phase = 'hof';
   SFX.lvl();
-  const t = T();
-  const monInfo = t.cleanmons[GAME.monIdx];
   const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
   const total = getTotalScore();
 
@@ -2108,44 +2230,59 @@ function showHallOfFame() {
     id: GAME.studentId,
     name: GAME.studentName,
     score: total,
-    partner: monInfo.name,
+    partner: I18N.ko.cleanmons[GAME.monIdx].name,
     level: GAME.mon.lvl,
     ts: Date.now()
   };
 
-  // 로컬 백업 저장 + 구글 스프레드시트 웹앱으로 비동기 전송
   const fallbackTop50 = saveLocalRanking(myEntry);
   submitScoreToGoogleSheet(myEntry);
 
   const el = document.createElement('div'); el.className = 'hof';
   el.innerHTML = `
-    <div class="crown">${t.hofTitle}</div>
-    <div style="font-size:2.3cqw;color:#ffd84a;font-weight:700">${t.hofSub}</div>
+    <div class="crown" id="hofCrown"></div>
+    <div style="font-size:2.3cqw;color:#ffd84a;font-weight:700" id="hofSub"></div>
     <div class="hof-grid">
       <div class="cert">
         <div class="cert-top">
           <div class="cert-pics" id="hofPics"></div>
           <div class="cert-info">
             <b>${GAME.studentId} ${GAME.studentName}</b>
-            <div>${t.hofPartner(monInfo.name, GAME.mon.lvl)}</div>
+            <div id="hofPartner"></div>
           </div>
         </div>
         <div class="score-box">
-          <div class="score-total">${t.hofTotalScore(total)}</div>
-          <div style="white-space:pre-line;color:#3a3a58;font-weight:700">${t.hofBreakdown(GAME.scoreDamage, GAME.scoreSpeed, hpSum, GAME.scorePotion)}</div>
+          <div class="score-total" id="hofTotal"></div>
+          <div style="white-space:pre-line;color:#3a3a58;font-weight:700" id="hofBreak"></div>
         </div>
       </div>
       <div class="rank-action-card">
         <button class="rank-open-btn" id="openRankBtn">
           <span class="ico">🏆</span>
-          <span class="bt">${t.rankBtnTitle}</span>
-          <span class="sub">${t.rankBtnSub}</span>
+          <span class="bt" id="rkBtnTitle"></span>
+          <span class="sub" id="rkBtnSub"></span>
         </button>
       </div>
     </div>
-    <button class="again" id="replayBtn">${t.replay}</button>
+    <button class="again" id="replayBtn"></button>
   `;
   ui.appendChild(el);
+
+  function renderHofTexts() {
+    const t = T();
+    const monInfo = t.cleanmons[GAME.monIdx];
+    el.querySelector('#hofCrown').textContent = t.hofTitle;
+    el.querySelector('#hofSub').textContent = t.hofSub;
+    el.querySelector('#hofPartner').textContent = t.hofPartner(monInfo.name, GAME.mon.lvl);
+    el.querySelector('#hofTotal').textContent = t.hofTotalScore(total);
+    el.querySelector('#hofBreak').textContent = t.hofBreakdown(GAME.scoreDamage, GAME.scoreSpeed, hpSum, GAME.scorePotion);
+    el.querySelector('#rkBtnTitle').textContent = t.rankBtnTitle;
+    el.querySelector('#rkBtnSub').textContent = t.rankBtnSub;
+    el.querySelector('#replayBtn').textContent = t.replay;
+  }
+
+  GAME.activeLangRefresh = renderHofTexts;
+  renderHofTexts();
 
   const pics = el.querySelector('#hofPics');
   pics.appendChild(drawCustomLego(GAME.avatar, 1.8));
@@ -2187,13 +2324,13 @@ async function checkTileEvent() {
   if (m.exits && m.exits[key]) {
     const ex = m.exits[key];
     if (ex.needMon && !GAME.mon) {
-      await say(t.exitNeedMon);
+      await say(T().exitNeedMon);
       hideTb();
       GAME.py = 2;
       return;
     }
     if (ex.needClear !== undefined && !GAME.stageCleared[ex.needClear]) {
-      await say(t.exitNeedClear(t.maps[STAGE_META[ex.needClear].mapKey]));
+      await say(T().exitNeedClear(T().maps[STAGE_META[ex.needClear].mapKey]));
       hideTb();
       GAME.py = 1;
       return;
@@ -2201,7 +2338,7 @@ async function checkTileEvent() {
     SFX.sel();
     GAME.mapId = ex.to; GAME.px = ex.tx; GAME.py = ex.ty;
     syncPositions();
-    toast(t.maps[GAME.mapId]);
+    toast(T().maps[GAME.mapId]);
   }
 }
 
