@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>클린몬스터 골드 - 관산중학교 레고 마을 도박예방 대모험</title>
+<title>클린몬스터 골드 - 관산중학교 관산 마을 도박예방 대모험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
@@ -23,23 +23,23 @@
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box}
-html,body{background:var(--page);color:var(--page-ink);margin:0;height:100%;overflow:hidden}
-body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,8px) env(safe-area-inset-right,8px) env(safe-area-inset-bottom,8px) env(safe-area-inset-left,8px);-webkit-user-select:none;user-select:none;touch-action:manipulation}
-#app{width:100%;max-width:820px;max-height:100dvh;display:flex;flex-direction:column;gap:8px}
-#console{background:linear-gradient(180deg,var(--shell-hi),var(--shell) 16%,var(--shell) 82%,var(--shell-dark));border-radius:18px 18px 42px 18px;padding:12px 14px 16px;box-shadow:0 6px 0 #145231,0 14px 30px #0008;display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 36px)}
-#bezel{background:var(--bezel);border-radius:12px 12px 26px 12px;padding:8px 12px 8px;box-shadow:inset 0 2px 0 #fff2;flex-shrink:1;min-height:0;display:flex;flex-direction:column;gap:6px}
-#bezel .brand{display:flex;justify-content:space-between;align-items:center;color:#9a98b8;font:700 11px/1 var(--f-ui);letter-spacing:.1em;margin-top:2px}
+html,body{background:var(--page);color:var(--page-ink);margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{width:100%;max-width:840px;height:100%;max-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+#console{width:100%;background:linear-gradient(180deg,var(--shell-hi),var(--shell) 16%,var(--shell) 82%,var(--shell-dark));border-radius:18px 18px 42px 18px;padding:10px 14px 14px;box-shadow:0 6px 0 #145231,0 14px 30px #0008;display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 28px)}
+#bezel{background:var(--bezel);border-radius:12px 12px 26px 12px;padding:8px 12px;box-shadow:inset 0 2px 0 #fff2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#bezel .brand{display:flex;justify-content:space-between;align-items:center;color:#9a98b8;font:700 11px/1 var(--f-ui);letter-spacing:.1em;margin-top:2px;flex-shrink:0}
 #bezel .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f6;box-shadow:0 0 6px #3f6;margin-right:6px;vertical-align:middle}
 
 /* 모든 화면 상단 고정 다국어 전환 바 */
-#globalLangBar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 4px;flex-wrap:wrap}
+#globalLangBar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 4px;flex-wrap:wrap;flex-shrink:0}
 #globalLangBar .lang-label{font:700 11px/1 var(--f-ui);color:#b7b5d8;letter-spacing:.04em;display:flex;align-items:center;gap:4px}
 #globalLangBar .lang-btns{display:flex;gap:5px;flex-wrap:wrap}
 .lang-btn{background:rgba(255,255,255,.12);color:#e4e2f8;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font:700 11.5px/1.1 var(--f-ui);cursor:pointer;transition:all .15s}
 .lang-btn:hover{background:rgba(255,255,255,.22)}
 .lang-btn.active{background:#ffd84a;color:#1e1e2a;border-color:#fff;box-shadow:0 2px 0 #8a6400;transform:translateY(-1px)}
 
-#screen{position:relative;width:100%;max-height:54dvh;aspect-ratio:3/2;margin:0 auto;background:#101420;container-type:inline-size;overflow:hidden;border-radius:4px}
+#screen{position:relative;width:100%;max-width:min(100%,calc((100dvh - 235px) * 1.5));aspect-ratio:3/2;margin:0 auto;background:#101420;container-type:inline-size;overflow:hidden;border-radius:4px;flex-shrink:1}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #ui{position:absolute;inset:0;font-size:3cqw;color:var(--ink);line-height:1.45}
 #ui button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -88,6 +88,26 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .quiz .qf .bad{color:var(--bad);font:400 3cqw var(--f-title)}
 .quiz .qf .ex{color:#46465e;margin-top:.2cqw}
 .quiz .qf .go{float:right;color:var(--btn);animation:blink .7s steps(2) infinite}
+
+/* 회복실 이동 확인 팝업 모달 */
+.confirm-modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74%;z-index:11;padding:2.6cqw 3cqw;display:flex;flex-direction:column;gap:1.8cqw;text-align:center;box-shadow:0 0 0 100vmax rgba(10,12,24,.68),0 .8cqw 0 #1e1e2e;animation:pop .18s ease-out}
+.confirm-modal .cm-badge{align-self:center;background:var(--bad);color:#fff;font:700 2.1cqw var(--f-ui);padding:.35cqw 1.6cqw;border-radius:5cqw}
+.confirm-modal .cm-title{font:400 3.7cqw/1.25 var(--f-title);color:var(--ink);word-break:keep-all}
+.confirm-modal .cm-desc{font:700 2.35cqw/1.45 var(--f-ui);color:#495057;word-break:keep-all;white-space:pre-line}
+.confirm-modal .cm-btns{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:.4cqw}
+.confirm-modal .cm-btn{padding:1.3cqw 1.2cqw!important;border-radius:1.1cqw!important;border:.38cqw solid #c9c4ac!important;background:#fffef6!important;font:700 2.5cqw var(--f-ui)!important;text-align:center!important;color:var(--ink)!important;transition:transform .08s}
+.confirm-modal .cm-btn.on{border-color:var(--ink)!important;background:#ffd84a!important;box-shadow:0 .4cqw 0 #b8860b;transform:translateY(-.2cqw)}
+
+/* 회복실 미니게임 전용 UI */
+.mg-visual{display:flex;align-items:center;justify-content:center;gap:1.4cqw;background:#eef6ff;border:.35cqw solid #91c2f7;border-radius:1.2cqw;padding:1cqw 1.6cqw;min-height:13cqw;text-align:center}
+.mg-emoji{font-size:8.2cqw;line-height:1.1}
+.mg-flag{width:16cqw;height:10.5cqw;border:.35cqw solid #333;border-radius:.6cqw;box-shadow:0 .3cqw 0 #0003;flex-shrink:0;overflow:hidden}
+.mg-prompt{font:400 3.6cqw/1.25 var(--f-title);color:#183b66;word-break:keep-all}
+.mg-sub{font:700 2.1cqw var(--f-ui);color:#4a5568;margin-top:.3cqw}
+.mg-prog{display:flex;gap:.7cqw;align-items:center}
+.mg-dot{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#d8d5c5;border:.3cqw solid #8d8db0}
+.mg-dot.on{background:#2e9a4a;border-color:#1b5e2a;box-shadow:0 0 .5cqw #2e9a4a}
+
 /* 1. 첫 화면: 학번/이름 입력 */
 #loginScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;color:#fff;background:radial-gradient(circle at 50% 35%,#2a6e4c,#142b22 82%);padding:2.5cqw}
 #loginScreen .badge{background:#244c39;color:#9cf2c2;font:700 2.2cqw var(--f-ui);padding:.35cqw 1.6cqw;border-radius:5cqw;margin-bottom:.8cqw}
@@ -128,7 +148,7 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .hof .cert-pics{display:flex;align-items:flex-end;gap:.4cqw}
 .hof .cert-info{flex:1;text-align:left;font-size:2.1cqw;line-height:1.45}
 .hof .cert-info b{font:400 3.2cqw var(--f-title);color:#1f3a6e;display:block;margin-bottom:.2cqw}
-.hof .score-box{background:#fff3c4;border:.3cqw solid #e0a800;border-radius:.9cqw;padding:.9cqw 1.2cqw;text-align:left;font-size:2cqw;line-height:1.5}
+.hof .score-box{background:#fff3c4;border:.3cqw solid #e0a800;border-radius:.9cqw;padding:.9cqw 1.2cqw;text-align:left;font-size:1.85cqw;line-height:1.45}
 .hof .score-total{font:400 3.1cqw var(--f-title);color:#b32400;margin-bottom:.2cqw}
 /* 오른쪽 랭킹 확인 버튼 영역 */
 .hof .rank-action-card{flex:0.85;background:rgba(255,255,255,.08);border:.4cqw dashed #74c0fc;border-radius:1.4cqw;padding:1.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
@@ -153,27 +173,55 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8cqw 2.4cqw;border-radius:5cqw;font-weight:700;font-size:2.4cqw;z-index:15;pointer-events:none;animation:pop .2s;white-space:nowrap}
 
 /* 컨트롤 패드: 가운데 십자키 + 우측 '선택 또는 말걸기' 버튼 */
-#pad{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 10px;gap:8px}
-.dpad{grid-column:2;justify-self:center;position:relative;width:138px;height:138px}
-.dpad button{position:absolute;width:46px;height:46px;background:var(--pad);border:0;color:#c9c6e0;font-size:18px;box-shadow:0 4px 0 #0007;cursor:pointer;touch-action:none}
+#pad{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:2px 10px;gap:8px;flex-shrink:0}
+.dpad{grid-column:2;justify-self:center;position:relative;width:132px;height:132px}
+.dpad button{position:absolute;width:44px;height:44px;background:var(--pad);border:0;color:#c9c6e0;font-size:18px;box-shadow:0 4px 0 #0007;cursor:pointer;touch-action:none}
 .dpad button:active,.dpad button.press{transform:translateY(2px);box-shadow:0 2px 0 #0007;color:#ffd84a;background:#3a3a4a}
-.dpad .u{left:46px;top:0;border-radius:8px 8px 0 0}.dpad .d{left:46px;bottom:0;border-radius:0 0 8px 8px}
-.dpad .l{left:0;top:46px;border-radius:8px 0 0 8px}.dpad .r{right:0;top:46px;border-radius:0 8px 8px 0}
-.dpad .c{position:absolute;left:46px;top:46px;width:46px;height:46px;background:var(--pad)}
+.dpad .u{left:44px;top:0;border-radius:8px 8px 0 0}.dpad .d{left:44px;bottom:0;border-radius:0 0 8px 8px}
+.dpad .l{left:0;top:44px;border-radius:8px 0 0 8px}.dpad .r{right:0;top:44px;border-radius:8px 8px 8px 0}
+.dpad .c{position:absolute;left:44px;top:44px;width:44px;height:44px;background:var(--pad)}
 .ab{grid-column:3;justify-self:center;display:flex;align-items:center;justify-content:center}
-.ab button{min-width:128px;height:78px;padding:0 16px;border-radius:24px;background:radial-gradient(circle at 35% 30%,#ff6b9d,var(--btn) 58%,var(--btn-dark));border:3px solid #fff5;color:#fff;font:400 18px/1.25 var(--f-title);text-align:center;box-shadow:0 6px 0 #5a1530,0 10px 18px #0006;cursor:pointer;touch-action:none;transition:transform .08s;word-break:keep-all}
+.ab button{min-width:124px;height:74px;padding:0 16px;border-radius:24px;background:radial-gradient(circle at 35% 30%,#ff6b9d,var(--btn) 58%,var(--btn-dark));border:3px solid #fff5;color:#fff;font:400 18px/1.25 var(--f-title);text-align:center;box-shadow:0 6px 0 #5a1530,0 10px 18px #0006;cursor:pointer;touch-action:none;transition:transform .08s;word-break:keep-all}
 .ab button:active,.ab button.press{transform:translateY(4px);box-shadow:0 2px 0 #5a1530}
 
-.hint{font-size:12px;line-height:1.4;color:#9c99b8;text-align:center;margin:0}
+.hint{font-size:12px;line-height:1.35;color:#9c99b8;text-align:center;margin:0;flex-shrink:0}
 .hint kbd{font:700 11px var(--f-ui);background:#2c2e44;border:1px solid #44466a;border-bottom-width:2px;border-radius:4px;padding:0 5px;color:#e5e2f6}
+
+/* 태블릿(iPad/갤럭시탭) 반응형 최적화 */
+@media (min-width:601px) and (max-width:1024px){
+  #app{max-width:94vw}
+  #screen{max-width:min(100%,calc((100dvh - 245px) * 1.5))}
+  .dpad{width:144px;height:144px}
+  .dpad button,.dpad .c{width:48px;height:48px}
+  .dpad .u,.dpad .d,.dpad .c{left:48px}.dpad .l,.dpad .r,.dpad .c{top:48px}
+  .ab button{min-width:138px;height:82px;font-size:19px}
+}
+
+/* 스마트폰 세로 모드 반응형 최적화 */
 @media (max-width:600px){
   .hint{display:none}
-  #console{padding:10px 10px 14px;gap:10px}
-  .dpad{width:126px;height:126px}
-  .dpad button,.dpad .c{width:42px;height:42px}
-  .dpad .u,.dpad .d,.dpad .c{left:42px}.dpad .l,.dpad .r,.dpad .c{top:42px}
-  .ab button{min-width:104px;height:70px;font-size:15px;padding:0 10px;border-radius:20px}
-  .lang-btn{padding:4px 8px;font-size:11px}
+  #console{padding:8px 10px 12px;gap:8px;max-height:100dvh;border-radius:14px 14px 32px 14px}
+  #bezel{padding:6px 8px}
+  #screen{max-width:min(100%,calc((100dvh - 205px) * 1.5))}
+  .dpad{width:120px;height:120px}
+  .dpad button,.dpad .c{width:40px;height:40px;font-size:16px}
+  .dpad .u,.dpad .d,.dpad .c{left:40px}.dpad .l,.dpad .r,.dpad .c{top:40px}
+  .ab button{min-width:102px;height:68px;font-size:15px;padding:0 10px;border-radius:20px}
+  .lang-btn{padding:3px 8px;font-size:11px}
+}
+
+/* 태블릿·스마트폰 가로(Landscape) 모드 및 낮은 화면 높이 대응 */
+@media (orientation:landscape) and (max-height:620px){
+  .hint{display:none}
+  #app{max-width:100vw}
+  #console{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 12px;gap:10px;max-height:calc(100dvh - 12px);border-radius:16px}
+  #bezel{flex:1 1 auto;height:100%;padding:6px 10px;gap:4px}
+  #screen{width:auto;height:calc(100dvh - 76px);max-width:100%;aspect-ratio:3/2}
+  #pad{display:flex;flex-direction:column-reverse;justify-content:center;align-items:center;gap:14px;padding:4px 6px;width:auto}
+  .dpad{width:114px;height:114px}
+  .dpad button,.dpad .c{width:38px;height:38px;font-size:15px}
+  .dpad .u,.dpad .d,.dpad .c{left:38px}.dpad .l,.dpad .r,.dpad .c{top:38px}
+  .ab button{min-width:104px;height:62px;font-size:14px;padding:0 10px;border-radius:18px}
 }
 </style>
 </head>
@@ -214,7 +262,7 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
           <div id="tb" class="box" hidden><span id="tbt"></span><span id="tbn" hidden>▼</span></div>
         </div>
       </div>
-      <div class="brand"><span><span class="led"></span>CLEAN POWER</span><span>LEGO CLEAN VILLAGE · 1336</span></div>
+      <div class="brand"><span><span class="led"></span>CLEAN POWER</span><span>GWANSAN CLEAN VILLAGE · 1336</span></div>
     </div>
     <!-- 컨트롤 패드: 가운데 상하좌우 + 우측 '선택 또는 말걸기' 버튼 -->
     <div id="pad">
@@ -230,7 +278,7 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
       </div>
     </div>
   </div>
-  <p class="hint" id="uiHint"><kbd>방향키</kbd> 이동/선택 · <kbd>선택 또는 말걸기</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd> 대화·결정 · 퀴즈는 <kbd>1</kbd>~<kbd>4</kbd> 키나 터치로도 선택 가능</p>
+  <p class="hint" id="uiHint">PC <kbd>방향키</kbd>·<kbd>Enter</kbd>/<kbd>Space</kbd> · 태블릿·스마트폰 터치 패드 지원 · 퀴즈 <kbd>1</kbd>~<kbd>4</kbd> 및 직접 터치 선택 가능</p>
 </div>
 
 <script>
@@ -258,16 +306,22 @@ const I18N = {
     tops: ['파란 교복 셔츠', '분홍 카디건', '초록 후드티', '주황 점퍼', '보라 셔츠'],
     bottoms: ['남색 슬랙스', '청바지', '검정 바지', '베이지 면바지', '회색 바지'],
     customDone: '이 아바타로 결정하기 ✔',
-    welcome: (id, nm) => `환영합니다, ${id} ${nm} 학생!\n여기는 레고 브릭으로 지어진 클린 마을입니다. 두 채의 집에 먼저 들어가 보세요!`,
-    sign1: '① 안내소 (거실)', sign2: '② 연구소 (휴게실)',
+    welcome: (id, nm) => `환영합니다, ${id} ${nm} 학생!\n여기는 관산 클린 마을입니다. 안내소, 연구소, 그리고 [회복실] 집이 있어요!`,
+    sign1: '① 안내소', sign2: '② 연구소', sign3: '③ 회복실',
     maps: {
-      village: '레고 클린 마을', house1: '첫 번째 집 (벽난로 거실 · 안내소)', house2: '두 번째 집 (체스 휴게실 · 클린몬 연구소)',
-      forest: '1단계: 유혹의 숲', cave: '2단계: 거짓말의 동굴', ruins: '3단계: 빚더미 폐허', tower: '4단계: 헬프라인 타워'
+      village: '관산 클린 마을',
+      house1: '① 안내소 (벽난로 거실)',
+      house2: '② 클린몬 연구소',
+      healhouse: '③ 관산 회복실 (게임방)',
+      forest: '1단계: 유혹의 숲',
+      cave: '2단계: 거짓말의 동굴',
+      ruins: '3단계: 빚더미 폐허',
+      tower: '4단계: 헬프라인 타워'
     },
     guideLines: [
       '【안내원의 모험 규칙 설명】\n이 모험은 총 4단계로 구성되어 있어요!\n① 유혹의 숲 → ② 거짓말의 동굴 → ③ 빚더미 폐허 → ④ 헬프라인 타워',
-      '각 단계의 몬스터에게 기술을 쓰면 4지선다 퀴즈가 나와요!\n8초 안에 빠르게 정답을 맞히면 [급소 공격(1.5배 피해)]과 스피드 점수를 얻어요!',
-      '또한 각 단계 클리어 시 남은 HP, 미사용 회복약, 입힌 데미지를 합산해\n명예의 전당 랭킹이 결정되니 신중하고 빠르게 도전해 보세요!'
+      '클린몬의 HP는 100점으로 시작해요! 문제를 맞히면 보스의 반격으로 -30, 틀리면 -40의 피해를 입으며, HP가 10점 이하가 되거나 회복약(0)을 누르면 [회복실로 이동하시겠습니까?] 창이 나타나요!',
+      '※ 각 단계에서 얻은 회복약은 다음 단계로 넘어가면 0개로 초기화돼요!\n1단계: 구구단(5) | 2단계: 그림 영어단어(4) | 3단계: 세계국기(3) | 4단계: 숫자규칙(3)'
     ],
     starterTitle: '함께할 파트너 클린몬을 선택하세요!',
     starterFoot: '클린몬을 선택해야 유혹의 숲으로 갈 수 있어요',
@@ -289,40 +343,54 @@ const I18N = {
       }
     ],
     researcherAsk: '클린몬 연구원: 어서 와! 도박의 유혹에 맞서 싸울 파트너 클린몬을 골라 보렴!',
-    researcherGot: nm => `든든한 파트너 【${nm}】을(를) 얻었다!\n마을 경비원이 길을 열어 주었으니 북쪽 [1단계: 유혹의 숲]으로 출발하자!`,
-    researcherHeal: nm => `연구원: ${nm}의 체력을 모두 회복하고 회복약도 5개로 채워 주었어! 힘내!`,
-    guardBlock: '마을 경비원: 잠깐! 클린몬 없이 숲에 들어가면 위험해!\n오른쪽 하얀 아치문 집(연구소)에 들어가서 먼저 클린몬을 선택하고 오렴!',
+    researcherGot: nm => `든든한 파트너 【${nm}】을(를) 얻었다!\n회복약은 마을 아래쪽 [③ 회복실]에서 미니게임을 풀어야 얻을 수 있어! (최대 2개)\n북쪽 [1단계: 유혹의 숲]으로 출발하자!`,
+    researcherHeal: nm => `연구원: ${nm}의 상태를 확인했어! 체력 회복용 회복약은 아래쪽 [③ 회복실] 집에서 게임을 풀어야 얻을 수 있어!`,
+    healerNeedMon: '회복실 간호사: 먼저 위쪽 [② 연구소]에서 파트너 클린몬을 선택한 뒤에 찾아오렴!',
+    healerMaxPotion: '회복실 간호사: 이미 회복약을 최대 개수(2개)만큼 가지고 있구나!\n보유한 회복약을 사용한 뒤에 다시 찾아오렴!',
+    healerMenuAsk: (stNum, req, pot) => `회복실 간호사: 어서 와! 현재 【${stNum}단계】 도전 중이구나!\n미니게임 ${req}문제를 맞히면 회복약 1개를 줄게! (보유 회복약: ${pot}/2개)`,
+    healerPlayBtn: (gameName, req) => `🎮 ${gameName} 도전 (${req}문제 맞히기)`,
+    healerExitBtn: '나중에 도전하기',
+    healerWin: (pot) => `축하해! 미니게임 미션을 성공해서 【회복약 1개】를 받았어!\n(현재 보유 회복약: ${pot}/2개 · 전투 중 사용 시 HP +50 회복!)`,
+    healerLose: '아쉽지만 틀렸어! 다시 말을 걸어 도전하면 회복약을 얻을 수 있어!',
+    guardBlock: '마을 경비원: 잠깐! 클린몬 없이 숲에 들어가면 위험해!\n오른쪽 [② 연구소]에 들어가서 먼저 클린몬을 선택하고 오렴!',
     guardPass: '마을 경비원: 오! 든든한 클린몬과 함께구나!\n길을 비켜 줄 테니 북쪽 [1단계: 유혹의 숲]으로 들어가렴!',
-    exitNeedMon: '잠깐! 먼저 오른쪽 하얀 집(연구소)에서 클린몬을 선택해야 숲에 들어갈 수 있어!',
+    exitNeedMon: '잠깐! 먼저 오른쪽 [② 연구소]에서 클린몬을 선택해야 숲에 들어갈 수 있어!',
     exitNeedClear: st => `아직 ${st}의 문제를 모두 맞히지 못했어!\n수호 몬스터에게 다가가 모든 문제를 해결하자!`,
     alreadyClear: st => `이미 ${st}의 모든 문제를 해결했다!\n북쪽 길로 이동해 다음 단계로 나아가자!`,
     remLabel: n => `남은문제:${n}개`,
     scoreHud: s => `점수:${s.toLocaleString()}점`,
-    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (${unit} 5문제를 모두 맞혀야 승리한다!)`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (정답 시 반격 -30, 오답 시 공격 -40 피해!)`,
     whatToDo: nm => `${nm}은(는) 무엇을 할까?`,
     actFight: '기술 공격 (퀴즈)',
-    actHeal: n => `회복약 (${n}개)`,
-    noPotion: '회복약이 남아있지 않다!',
-    usedPotion: nm => `회복약을 사용했다! ${nm}의 HP가 40 회복되었다!`,
+    actHeal: n => `회복약 (${n}/2개)`,
+    noPotion: '회복약이 없다! 마을의 [③ 회복실]에서 게임을 풀어야 얻을 수 있어!',
+    usedPotion: nm => `회복약을 사용했다! ${nm}의 HP가 +50 회복되었다!`,
     quizRem: n => `남은 문제: ${n}개`,
     quizSkill: mv => `기술: ${mv}`,
-    quizTimer: '8초 이내 정답 시 급소 공격(1.5배) + 스피드 보너스!',
-    quizCrit: '정답! 급소 공격 (1.5배)!',
-    quizOk: '정답입니다!',
-    quizNg: '오답! 이 문제는 단계 뒷부분에 다시 출제됩니다!',
+    quizTimer: '8초 이내 정답 시 급소 공격(1.5배) + 75점! (일반 정답 +50점 / 오답 -50점)',
+    quizCrit: '정답! 8초 이내 급소 공격! (+75점)',
+    quizOk: '정답입니다! (+50점)',
+    quizNg: '오답! (-50점) 보스의 공격이 온다!',
     quizNext: '계속 ▶',
     quizAnsLabel: '정답:',
-    atkMsg: (nm, mv, crit, pts) => `${nm}의 ${mv}! ${crit ? '급소 공격(1.5배)! ' : ''}(+${pts}점 획득!)`,
-    missMsg: '퀴즈를 틀려 공격이 빗나갔다! 틀린 문제는 이 단계의 뒷부분에 다시 출제된다!',
-    enemyAtk: (enm, skill, dmg, pnm) => `${enm}의 「${skill}」 공격!\n${pnm}은(는) ${dmg}의 피해를 입었다!`,
-    faintMsg: nm => `${nm}의 체력이 다 떨어졌다! 잠시 휴식 후 체력을 회복했다. 다시 도전하자!`,
-    stageWin: (st, enm, lv, hpBonus) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n남은 HP 보너스 +${hpBonus}점 획득! (레벨 Lv.${lv} 상승!)`,
-    bossMove: enm => `${enm}이(가) 길 옆으로 비켜섰다! 북쪽 통로를 따라 다음 단계로 이동하자!`,
+    atkMsg: (nm, mv, crit, pts) => `${nm}의 ${mv}! ${crit ? '8초 이내 급소 공격(1.5배)! ' : ''}(+${pts}점 획득!)`,
+    missMsg: '퀴즈를 틀려 공격이 빗나갔다! (-50점) 보스의 공격이 온다!',
+    enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm}의 반격 「${skill}」!\n${pnm}은(는) -${dmg}의 타격을 입었다!`,
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm}의 「${skill}」 공격!\n${pnm}은(는) -${dmg}의 피해를 입었다!`,
+    healConfirmBadge: '⚠️ 회복실 이동 안내',
+    healConfirmTitle: '회복실로 이동하시겠습니까?',
+    healConfirmDesc: (nm, hp, maxhp) => `${nm}의 현재 HP는 ${hp}/${maxhp}이며 보유 회복약은 ${GAME.potions}/2개입니다.\n마을 [③ 회복실]로 이동해 미니게임을 풀고 회복약을 얻으시겠습니까?`,
+    healConfirmYes: '예 (회복실로 이동)',
+    healConfirmNo: '아니오 (계속 싸우기)',
+    moveToHealMsg: nm => `${nm}과(와) 함께 마을 [③ 회복실]로 이동했다!\n간호사에게 말을 걸어 회복약(최대 2개)을 얻은 뒤 전투에서 사용하자!`,
+    faintMsg: nm => `${nm}의 체력이 모두 떨어져 기절했다!\n마을 [③ 회복실]로 이동했다. 회복약을 얻어 전투에서 체력을 회복하자!`,
+    stageWin: (st, enm, lv) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n(레벨 Lv.${lv} 상승! ※ 다음 단계 진입 시 회복약 개수는 0개로 초기화됩니다.)`,
+    bossMove: enm => `${enm}이(가) 길 옆으로 비켜섰다! 회복약은 0개로 초기화되었으니 북쪽 통로로 이동하자!`,
     hofTitle: '★ 명예의 전당 ★',
     hofSub: '관산중학교 도박예방 대모험 최종 결과',
     hofPartner: (nm, lv) => `파트너: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `총점: ${s.toLocaleString()}점`,
-    hofBreakdown: (dmg, spd, hp, pot) => `• 데미지 점수: +${dmg}점 | 스피드: +${spd}점\n• 4단계 HP 합산: +${hp}점 | 미사용 회복약: +${pot}점`,
+    hofBreakdown: (base, quiz, timeBonus, sec) => `• 기본 점수: ${base}점 | 퀴즈 점수: ${quiz >= 0 ? '+' + quiz : quiz}점\n• 풀이 시간(${sec}초) 보너스: +${timeBonus}점`,
     rankBtnTitle: '랭킹 확인',
     rankBtnSub: '실시간 순위 (TOP 50)',
     rankModalTitle: '🏆 관산중 학생 실시간 랭킹 (상위 50위)',
@@ -331,6 +399,18 @@ const I18N = {
     rankLoading: '구글 스프레드시트에서 실시간 순위를 불러오는 중...',
     rankNotice: '※ 구글 스프레드시트 실시간 순위이므로 다른 학생의 참여에 따라 순위가 변경될 수 있습니다.',
     replay: '처음부터 다시 하기 ↻',
+    mgTitles: [
+      '1단계 회복실: 구구단 게임방',
+      '2단계 회복실: 그림 보고 영어단어 맞추기',
+      '3단계 회복실: 세계 국기 맞히기 (관산중 14개국)',
+      '4단계 회복실: 숫자 규칙 찾기 게임'
+    ],
+    mgPrompts: [
+      (a, b) => `다음 구구단의 정답은 무엇일까요?\n${a} × ${b} = ?`,
+      () => `그림을 보고 알맞은 영어단어를 고르세요!`,
+      () => `이 국기는 어느 나라의 국기일까요? (관산중 14개국)`,
+      (seq) => `다음 숫자의 규칙을 찾아 [ ? ]에 들어갈 수를 고르세요!\n${seq}`
+    ],
     bosses: [
       { name: '붉은 화염 드래곤', title: '1단계 유혹의 숲 보스', skills: ['붉은 화염', '돌풍의 날개짓', '꼬리 후려치기'] },
       { name: '용암 골렘', title: '2단계 거짓말의 동굴 보스', skills: ['돌주먹 내려치기', '용암 투척', '열기 장막'] },
@@ -358,79 +438,99 @@ const I18N = {
     tops: ['Blue Uniform', 'Pink Cardigan', 'Green Hoodie', 'Orange Jumper', 'Purple Shirt'],
     bottoms: ['Navy Slacks', 'Blue Jeans', 'Black Pants', 'Beige Chinos', 'Gray Pants'],
     customDone: 'Confirm Avatar ✔',
-    welcome: (id, nm) => `Welcome, ${id} ${nm}!\nThis is the LEGO Clean Village. Visit the two brick houses first!`,
-    sign1: '① Info House', sign2: '② Cleanmon Lab',
+    welcome: (id, nm) => `Welcome, ${id} ${nm}!\nThis is Gwansan Clean Village. Visit the Info House, Lab, and [Healing House]!`,
+    sign1: '① Info', sign2: '② Lab', sign3: '③ Healing',
     maps: {
-      village: 'LEGO Clean Village', house1: 'House 1 (Fireplace Living Room · Info)', house2: 'House 2 (Chess Lounge · Cleanmon Lab)',
-      forest: 'Stage 1: Forest of Temptation', cave: 'Stage 2: Cave of Lies', ruins: 'Stage 3: Ruins of Debt', tower: 'Stage 4: Helpline Tower'
+      village: 'Gwansan Clean Village',
+      house1: '① Info House',
+      house2: '② Cleanmon Lab',
+      healhouse: '③ Gwansan Healing House',
+      forest: 'Stage 1: Forest of Temptation',
+      cave: 'Stage 2: Cave of Lies',
+      ruins: 'Stage 3: Ruins of Debt',
+      tower: 'Stage 4: Helpline Tower'
     },
     guideLines: [
-      '【Guide\'s Adventure Rules】\nThis adventure consists of 4 stages!\n① Forest of Temptation → ② Cave of Lies → ③ Ruins of Debt → ④ Helpline Tower',
-      'When you use a skill in battle, a 4-choice quiz appears!\nAnswer within 8s for [Critical Hit (1.5x)] + Speed Bonus!',
-      'Your total score combines Damage Dealt, Speed Bonus, Remaining HP across all 4 stages, and Unused Potions!'
+      '【Guide\'s Rules】\n4 Stages: ① Forest → ② Cave → ③ Ruins → ④ Helpline Tower!',
+      'Cleanmon starts with 100 HP! Correct answers take -30 counter damage, wrong answers take -40 damage. At ≤10 HP or clicking Potion(0), you can move to the [Healing House]!',
+      '※ Potions reset to 0 when moving to the next stage!\nStage 1: Multiplication (5) | Stage 2: Picture English (4) | Stage 3: Flags (3) | Stage 4: Patterns (3)'
     ],
     starterTitle: 'Choose Your Partner Cleanmon!',
     starterFoot: 'You need a Cleanmon to enter the Forest',
     cleanmons: [
-      {
-        name: 'ShieldCat', type: 'Knight·Defense',
-        desc: 'Deflects gambling temptations with a knight helmet and heart shield',
-        moves: ['Heart Shield Block', 'Firm Refusal', 'Knight Helm Charge']
-      },
-      {
-        name: 'ClearBird', type: 'Luck·Reason',
-        desc: 'Sees through fake odds holding a four-leaf clover in the sky',
-        moves: ['Clover Wind', 'Wings of Reason', 'Pierce the Odds']
-      },
-      {
-        name: 'GuardDragon', type: 'Gold Key·Courage',
-        desc: 'Unlocks hope with a golden key and spreads 1336 support',
-        moves: ['Golden Key Light', '1336 Guardian Beam', 'Breath of Courage']
-      }
+      { name: 'ShieldCat', type: 'Knight·Defense', desc: 'Deflects gambling temptations with a knight helmet and heart shield', moves: ['Heart Shield Block', 'Firm Refusal', 'Knight Helm Charge'] },
+      { name: 'ClearBird', type: 'Luck·Reason', desc: 'Sees through fake odds holding a four-leaf clover in the sky', moves: ['Clover Wind', 'Wings of Reason', 'Pierce the Odds'] },
+      { name: 'GuardDragon', type: 'Gold Key·Courage', desc: 'Unlocks hope with a golden key and spreads 1336 support', moves: ['Golden Key Light', '1336 Guardian Beam', 'Breath of Courage'] }
     ],
     researcherAsk: 'Researcher: Welcome! Choose a partner Cleanmon to fight gambling temptations!',
-    researcherGot: nm => `You got partner 【${nm}】!\nThe village guard stepped aside. Head north to [Stage 1: Forest of Temptation]!`,
-    researcherHeal: nm => `Researcher: Restored ${nm}'s HP and refilled 5 Potions! Good luck!`,
-    guardBlock: 'Guard: Stop! Entering the forest without a Cleanmon is dangerous!\nGo to the right white house (Lab) and choose your Cleanmon first!',
-    guardPass: 'Guard: Great! You have a reliable Cleanmon!\nThe north path to [Stage 1: Forest of Temptation] is open!',
-    exitNeedMon: 'Wait! Visit the right house (Lab) to pick a Cleanmon first!',
-    exitNeedClear: st => `You haven't solved all questions in ${st} yet!\nChallenge the guardian monster!`,
-    alreadyClear: st => `You already cleared ${st}!\nHead north to the next stage!`,
+    researcherGot: nm => `You got partner 【${nm}】!\nEarn Potions (max 2) at the bottom [③ Healing House] by solving mini-games!\nHead north to [Stage 1: Forest of Temptation]!`,
+    researcherHeal: nm => `Researcher: Checked on ${nm}! Visit [③ Healing House] to win Potions (heal +50 HP each)!`,
+    healerNeedMon: 'Nurse: Choose your partner Cleanmon at [② Lab] first!',
+    healerMaxPotion: 'Nurse: You already carry the maximum of 2 Potions!\nUse them in battle before getting more!',
+    healerMenuAsk: (stNum, req, pot) => `Nurse: Welcome! You are on 【Stage ${stNum}】!\nSolve ${req} mini-game questions to earn 1 Potion! (Potions: ${pot}/2)`,
+    healerPlayBtn: (gameName, req) => `🎮 Play ${gameName} (${req} Qs)`,
+    healerExitBtn: 'Maybe Later',
+    healerWin: (pot) => `Awesome! You cleared the mini-game and got 【1 Potion】! (Potions: ${pot}/2 · +50 HP each)`,
+    healerLose: 'Oops, wrong answer! Talk to me again to try for a Potion!',
+    guardBlock: 'Guard: Stop! Visit [② Lab] on the right and choose your Cleanmon first!',
+    guardPass: 'Guard: Great! The north path to [Stage 1: Forest of Temptation] is open!',
+    exitNeedMon: 'Wait! Visit [② Lab] to pick a Cleanmon first!',
+    exitNeedClear: st => `You haven't solved all questions in ${st} yet!`,
+    alreadyClear: st => `You already cleared ${st}! Head north to the next stage!`,
     remLabel: n => `Left:${n}`,
     scoreHud: s => `Score:${s.toLocaleString()}`,
-    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss} appeared! (Answer all 5 questions in ${unit} to win!)`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss} appeared! (Correct = -30 counter, Wrong = -40 damage!)`,
     whatToDo: nm => `What will ${nm} do?`,
     actFight: 'Attack (Quiz)',
-    actHeal: n => `Potion (${n})`,
-    noPotion: 'No potions left!',
-    usedPotion: nm => `Used a Potion! ${nm} recovered 40 HP!`,
+    actHeal: n => `Potion (${n}/2)`,
+    noPotion: 'No potions! Win one at the village [③ Healing House]!',
+    usedPotion: nm => `Used a Potion! ${nm} recovered +50 HP!`,
     quizRem: n => `Remaining: ${n}`,
     quizSkill: mv => `Skill: ${mv}`,
-    quizTimer: 'Answer within 8s for Critical Hit (1.5x) + Speed Bonus!',
-    quizCrit: 'Correct! Critical Hit (1.5x)!',
-    quizOk: 'Correct!',
-    quizNg: 'Wrong! This question will return later in this stage!',
+    quizTimer: 'Answer within 8s for Critical Hit (1.5x) + 75 pts! (+50 / -50 pts)',
+    quizCrit: 'Correct! Within 8s Critical Hit! (+75 pts)',
+    quizOk: 'Correct! (+50 pts)',
+    quizNg: 'Wrong! (-50 pts) The boss attacks!',
     quizNext: 'Next ▶',
     quizAnsLabel: 'Answer:',
-    atkMsg: (nm, mv, crit, pts) => `${nm} used ${mv}! ${crit ? 'Critical Hit (1.5x)! ' : ''}(+${pts} pts!)`,
-    missMsg: 'Wrong answer! The attack missed, and the question moved to the back!',
-    enemyAtk: (enm, skill, dmg, pnm) => `${enm} used "${skill}"!\n${pnm} took ${dmg} damage!`,
-    faintMsg: nm => `${nm} fainted! Rested and recovered full HP. Try again!`,
-    stageWin: (st, enm, lv, hpBonus) => `Cleared 【${st}】 and defeated ${enm}!\nRemaining HP Bonus: +${hpBonus} pts! (Lv.${lv})`,
-    bossMove: enm => `${enm} stepped aside! Go north to the next stage!`,
+    atkMsg: (nm, mv, crit, pts) => `${nm} used ${mv}! ${crit ? '8s Critical Hit (1.5x)! ' : ''}(+${pts} pts!)`,
+    missMsg: 'Wrong answer! (-50 pts) The boss attacks!',
+    enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} counterattacked with "${skill}"!\n${pnm} took -${dmg} damage!`,
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} used "${skill}"!\n${pnm} took -${dmg} damage!`,
+    healConfirmBadge: '⚠️ Healing Room Confirmation',
+    healConfirmTitle: 'Move to the Healing Room?',
+    healConfirmDesc: (nm, hp, maxhp) => `${nm}'s HP is ${hp}/${maxhp} (Potions: ${GAME.potions}/2).\nWould you like to move to [③ Healing House]?`,
+    healConfirmYes: 'Yes (Go to Healing Room)',
+    healConfirmNo: 'No (Keep Fighting)',
+    moveToHealMsg: nm => `Moved to [③ Healing House] with ${nm}!\nWin Potions (max 2) from the nurse and use them in battle!`,
+    faintMsg: nm => `${nm} fainted!\nReturned to [③ Healing House]. Win Potions to restore HP in battle!`,
+    stageWin: (st, enm, lv) => `Cleared 【${st}】 and defeated ${enm}!\n(Lv.${lv} · Potions reset to 0 for the next stage!)`,
+    bossMove: enm => `${enm} stepped aside! Potions reset to 0 — go north to the next stage!`,
     hofTitle: '★ HALL OF FAME ★',
     hofSub: 'Gwansan Middle School Final Result',
     hofPartner: (nm, lv) => `Partner: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Total: ${s.toLocaleString()} pts`,
-    hofBreakdown: (dmg, spd, hp, pot) => `• Damage: +${dmg} | Speed: +${spd}\n• 4-Stage HP: +${hp} | Potions: +${pot}`,
+    hofBreakdown: (base, quiz, timeBonus, sec) => `• Base: ${base} | Quiz: ${quiz >= 0 ? '+' + quiz : quiz}\n• Time(${sec}s) Bonus: +${timeBonus}`,
     rankBtnTitle: 'Check Ranking',
     rankBtnSub: 'Live Ranking (TOP 50)',
     rankModalTitle: '🏆 LIVE STUDENT RANKING (TOP 50)',
     rankCols: ['Rank', 'Student ID', 'Name', 'Score'],
     rankClose: 'Close ✕',
     rankLoading: 'Loading real-time ranking from Google Sheets...',
-    rankNotice: '※ Since this is a real-time ranking, ranks may change as other students play.',
+    rankNotice: '※ Real-time ranking updates as other students complete the game.',
     replay: 'Play Again ↻',
+    mgTitles: [
+      'Stage 1 Healing Room: Multiplication',
+      'Stage 2 Healing Room: Picture English Word',
+      'Stage 3 Healing Room: 14 World Flags',
+      'Stage 4 Healing Room: Number Sequence'
+    ],
+    mgPrompts: [
+      (a, b) => `What is ${a} × ${b}?`,
+      () => `Choose the correct English word for the picture!`,
+      () => `Which country does this flag belong to?`,
+      (seq) => `Find the missing number in the pattern!\n${seq}`
+    ],
     bosses: [
       { name: 'Red Flame Dragon', title: 'Stage 1 Forest Boss', skills: ['Crimson Flame', 'Gust Wingbeat', 'Tail Slam'] },
       { name: 'Lava Golem', title: 'Stage 2 Cave Boss', skills: ['Stone Fist Smash', 'Lava Toss', 'Heat Veil'] },
@@ -458,71 +558,79 @@ const I18N = {
     tops: ['蓝色校服衬衫', '粉色开衫', '绿色卫衣', '橙色夹克', '紫色衬衫'],
     bottoms: ['藏青西裤', '牛仔裤', '黑色长裤', '米色休闲裤', '灰色长裤'],
     customDone: '确认使用此形象 ✔',
-    welcome: (id, nm) => `欢迎你，${id} ${nm} 同学！\n这里是乐高积木建成的洁净村，请先进入两座房子看看吧！`,
-    sign1: '① 指南屋', sign2: '② 研究所',
+    welcome: (id, nm) => `欢迎你，${id} ${nm} 同学！\n冠山洁净村里有指南屋、研究所和【恢复室】！`,
+    sign1: '① 指南屋', sign2: '② 研究所', sign3: '③ 恢复室',
     maps: {
-      village: '乐高洁净村', house1: '第一座屋 (壁炉客厅 · 指南屋)', house2: '第二座屋 (棋牌休息室 · 研究所)',
-      forest: '第1阶段：诱惑之森', cave: '第2阶段：谎言洞窟', ruins: '第3阶段：债务废墟', tower: '第4阶段：求助热线塔'
+      village: '冠山洁净村',
+      house1: '① 指南屋',
+      house2: '② 洁净怪兽研究所',
+      healhouse: '③ 冠山恢复室 (小游戏房)',
+      forest: '第1阶段：诱惑之森',
+      cave: '第2阶段：谎言洞窟',
+      ruins: '第3阶段：债务废墟',
+      tower: '第4阶段：求助热线塔'
     },
     guideLines: [
-      '【引导员的冒险规则说明】\n本次冒险共分为4个阶段！\n① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔',
-      '对战中使用技能时会弹出4选1问答！\n8秒内快速答对将触发【暴击攻击（1.5倍伤害）】和速度奖励分！',
-      '此外，4个阶段通关时的剩余HP、未使用的恢复药、造成的伤害将合计为总分，\n登上名人堂排行榜，快来挑战高分吧！'
+      '【引导员的冒险规则】\n共4个阶段：① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔！',
+      '洁净怪兽初始HP为100点！答对受首领反击-30点，答错受-40点伤害；当HP≤10点或点击恢复药(0)时，会弹出【要前往恢复室吗？】提示窗！',
+      '※ 进入下一阶段时恢复药数量会清零！\n第1阶段：乘法(5) | 第2阶段：看图猜英语(4) | 第3阶段：国旗(3) | 第4阶段：数字规律(3)'
     ],
     starterTitle: '请选择你的伙伴洁净怪兽！',
     starterFoot: '选择伙伴后才能前往诱惑之森',
     cleanmons: [
-      {
-        name: '护盾猫', type: '骑士·防御',
-        desc: '戴着骑士头盔手持爱心盾牌，抵挡赌博诱惑的防御型伙伴',
-        moves: ['爱心盾牌格挡', '果断拒绝', '骑士头盔冲撞']
-      },
-      {
-        name: '晴空鸟', type: '幸运·理性',
-        desc: '衔着四叶草翱翔天际，看穿虚假概率的蓝鸟伙伴',
-        moves: ['四叶草之风', '理性振翅', '看穿概率']
-      },
-      {
-        name: '守护龙', type: '金钥匙·勇气',
-        desc: '手持黄金钥匙开启希望之门，传递1336援助的绿龙伙伴',
-        moves: ['黄金钥匙之光', '1336守护光线', '勇气吐息']
-      }
+      { name: '护盾猫', type: '骑士·防御', desc: '戴着骑士头盔手持爱心盾牌，抵挡赌博诱惑的防御型伙伴', moves: ['爱心盾牌格挡', '果断拒绝', '骑士头盔冲撞'] },
+      { name: '晴空鸟', type: '幸运·理性', desc: '衔着四叶草翱翔天际，看穿虚假概率的蓝鸟伙伴', moves: ['四叶草之风', '理性振翅', '看穿概率'] },
+      { name: '守护龙', type: '金钥匙·勇气', desc: '手持黄金钥匙开启希望之门，传递1336援助的绿龙伙伴', moves: ['黄金钥匙之光', '1336守护光线', '勇气吐息'] }
     ],
     researcherAsk: '研究员：欢迎！请选择一位陪你对抗赌博诱惑的洁净怪兽伙伴吧！',
-    researcherGot: nm => `获得了可靠的伙伴【${nm}】！\n村口警卫已经让开道路，向北前往【第1阶段：诱惑之森】吧！`,
-    researcherHeal: nm => `研究员：已为 ${nm} 恢复全部体力，并补充了5瓶恢复药！加油！`,
-    guardBlock: '警卫：等一下！没有洁净怪兽进入森林太危险了！\n请先去右边房子（研究所）选择你的伙伴吧！',
-    guardPass: '警卫：太好了！有可靠的伙伴陪着你！\n道路已畅通，向北进入【第1阶段：诱惑之森】吧！',
-    exitNeedMon: '请先进入右侧的研究所选择洁净怪兽伙伴！',
-    exitNeedClear: st => `你还没有答完 ${st} 的所有题目！\n请走近守护怪兽完成挑战！`,
-    alreadyClear: st => `你已经通关了 ${st}！\n沿着北侧道路前往下一阶段吧！`,
+    researcherGot: nm => `获得了伙伴【${nm}】！\n恢复药需要去下方【③ 恢复室】玩小游戏才能获得（最多2瓶）！向北出发吧！`,
+    researcherHeal: nm => `研究员：已查看 ${nm} 的状态！恢复药需要去【③ 恢复室】挑战小游戏获得（每瓶+50HP）！`,
+    healerNeedMon: '恢复室护士：请先去上方【② 研究所】选择洁净怪兽伙伴！',
+    healerMaxPotion: '恢复室护士：你已经拥有上限数量（2瓶）的恢复药啦！\n请先在战斗中使用后再来领取吧！',
+    healerMenuAsk: (stNum, req, pot) => `恢复室护士：欢迎！当前正在挑战【第${stNum}阶段】！\n答对 ${req} 道小游戏题目即可获得1瓶恢复药！（当前药水：${pot}/2瓶）`,
+    healerPlayBtn: (gameName, req) => `🎮 挑战 ${gameName} (答对${req}题)`,
+    healerExitBtn: '稍后再来',
+    healerWin: (pot) => `恭喜通关小游戏！获得了【1瓶恢复药】！（当前药水：${pot}/2瓶 · 使用恢复+50HP）`,
+    healerLose: '真遗憾答错了！再次对话即可重新挑战恢复药！',
+    guardBlock: '警卫：请先去右边【② 研究所】选择你的伙伴吧！',
+    guardPass: '警卫：太好了！向北进入【第1阶段：诱惑之森】吧！',
+    exitNeedMon: '请先进入右侧的【② 研究所】选择洁净怪兽伙伴！',
+    exitNeedClear: st => `你还没有答完 ${st} 的所有题目！`,
+    alreadyClear: st => `你已经通关了 ${st}！沿着北侧道路前往下一阶段吧！`,
     remLabel: n => `剩余:${n}题`,
     scoreHud: s => `得分:${s.toLocaleString()}分`,
-    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\n${boss}出现了！（答对${unit}全部5道题即可获胜！）`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}出现了！（答对受反击 -30，答错受攻击 -40 伤害！）`,
     whatToDo: nm => `${nm} 要做什么？`,
     actFight: '技能攻击 (答题)',
-    actHeal: n => `恢复药 (${n}瓶)`,
-    noPotion: '没有剩余的恢复药了！',
-    usedPotion: nm => `使用了恢复药！${nm} 恢复了 40 点体力！`,
+    actHeal: n => `恢复药 (${n}/2瓶)`,
+    noPotion: '没有恢复药！请去村里的【③ 恢复室】通过小游戏获取！',
+    usedPotion: nm => `使用了恢复药！${nm} 恢复了 +50 点体力！`,
     quizRem: n => `剩余题目: ${n}道`,
     quizSkill: mv => `技能: ${mv}`,
-    quizTimer: '8秒内答对触发暴击(1.5倍) + 速度加分！',
-    quizCrit: '回答正确！触发暴击（1.5倍）！',
-    quizOk: '回答正确！',
-    quizNg: '答错了！该题将在本阶段后半部分再次出现！',
+    quizTimer: '8秒内答对触发暴击(1.5倍)并得75分！（普通答对+50分 / 答错-50分）',
+    quizCrit: '回答正确！8秒内暴击（1.5倍）！（+75分）',
+    quizOk: '回答正确！（+50分）',
+    quizNg: '答错了！（-50分）首领发起了攻击！',
     quizNext: '继续 ▶',
     quizAnsLabel: '正确答案：',
-    atkMsg: (nm, mv, crit, pts) => `${nm} 使出了 ${mv}！${crit ? '触发暴击(1.5倍)！' : ''}(+${pts}分！)`,
-    missMsg: '答题错误，攻击落空了！错题已移至本阶段最后重新挑战！',
-    enemyAtk: (enm, skill, dmg, pnm) => `${enm} 使出了「${skill}」！\n${pnm} 受到了 ${dmg} 点伤害！`,
-    faintMsg: nm => `${nm} 体力耗尽了！休息后已恢复全部体力，再次挑战吧！`,
-    stageWin: (st, enm, lv, hpBonus) => `恭喜！通关【${st}】击败了 ${enm}！\n剩余HP奖励 +${hpBonus}分！（等级 Lv.${lv}）`,
-    bossMove: enm => `${enm} 让开了道路！沿着北侧通道前往下一阶段吧！`,
+    atkMsg: (nm, mv, crit, pts) => `${nm} 使出了 ${mv}！${crit ? '8秒内暴击(1.5倍)！' : ''}(+${pts}分！)`,
+    missMsg: '答题错误，攻击落空了！（-50分）首领发起了攻击！',
+    enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} 发动反击「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} 使出了「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
+    healConfirmBadge: '⚠️ 前往恢复室确认',
+    healConfirmTitle: '要前往恢复室吗？',
+    healConfirmDesc: (nm, hp, maxhp) => `${nm} 当前体力为 ${hp}/${maxhp}（恢复药：${GAME.potions}/2瓶）。\n是否前往村里的【③ 恢复室】玩小游戏获取恢复药？`,
+    healConfirmYes: '是 (前往恢复室)',
+    healConfirmNo: '否 (继续战斗)',
+    moveToHealMsg: nm => `已和 ${nm} 一起前往【③ 恢复室】！\n快向护士对话获取恢复药（最多2瓶），并在战斗中使用吧！`,
+    faintMsg: nm => `${nm} 体力耗尽晕倒了！\n已回到【③ 恢复室】，快获取恢复药并在战斗中恢复体力吧！`,
+    stageWin: (st, enm, lv) => `恭喜！通关【${st}】击败了 ${enm}！\n（等级 Lv.${lv} ※ 进入下一阶段恢复药将重置为0瓶！）`,
+    bossMove: enm => `${enm} 让开了道路！恢复药已清零，沿着北侧通道前往下一阶段吧！`,
     hofTitle: '★ 名人堂 ★',
     hofSub: '冠山中学预防赌博大冒险最终成绩',
     hofPartner: (nm, lv) => `伙伴: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `总分: ${s.toLocaleString()}分`,
-    hofBreakdown: (dmg, spd, hp, pot) => `• 伤害得分: +${dmg} | 速度奖励: +${spd}\n• 4阶段HP合计: +${hp} | 剩余药水: +${pot}`,
+    hofBreakdown: (base, quiz, timeBonus, sec) => `• 基础分: ${base}分 | 答题分: ${quiz >= 0 ? '+' + quiz : quiz}分\n• 用时(${sec}秒)奖励: +${timeBonus}分`,
     rankBtnTitle: '查看排名',
     rankBtnSub: '实时排行榜 (前50名)',
     rankModalTitle: '🏆 冠山中学学生实时排行榜 (前50名)',
@@ -531,6 +639,18 @@ const I18N = {
     rankLoading: '正在从 Google 表格加载实时排名...',
     rankNotice: '※ 此为实时排行榜，随着其他同学的参与，排名可能会发生变化。',
     replay: '重新开始游戏 ↻',
+    mgTitles: [
+      '第1阶段恢复室：九九乘法游戏',
+      '第2阶段恢复室：看图猜英语单词',
+      '第3阶段恢复室：世界国旗问答(14国)',
+      '第4阶段恢复室：寻找数字规律'
+    ],
+    mgPrompts: [
+      (a, b) => `请计算乘法结果：\n${a} × ${b} = ?`,
+      () => `请根据图片选择正确的英语单词！`,
+      () => `这面国旗属于哪个国家？`,
+      (seq) => `找出数字规律并选择 [ ? ] 中的数字！\n${seq}`
+    ],
     bosses: [
       { name: '红色火焰巨龙', title: '第1阶段 诱惑之森首领', skills: ['红色火焰', '狂风振翅', '巨尾横扫'] },
       { name: '熔岩傀儡', title: '第2阶段 谎言洞窟首领', skills: ['石拳重击', '熔岩投掷', '热浪屏障'] },
@@ -558,79 +678,99 @@ const I18N = {
     tops: ['Синяя форма', 'Розовый кардиган', 'Зеленое худи', 'Оранжевая куртка', 'Фиолетовая рубашка'],
     bottoms: ['Темно-синие брюки', 'Джинсы', 'Черные брюки', 'Бежевые брюки', 'Серые брюки'],
     customDone: 'Выбрать этот аватар ✔',
-    welcome: (id, nm) => `Добро пожаловать, ${id} ${nm}!\nЭто LEGO-деревня. Сначала зайдите в два дома!`,
-    sign1: '① Инфо', sign2: '② Лаборатория',
+    welcome: (id, nm) => `Добро пожаловать, ${id} ${nm}!\nВ деревне Квансан есть Инфо-дом, Лаборатория и [Медпункт]!`,
+    sign1: '① Инфо', sign2: '② Лаб', sign3: '③ Медпункт',
     maps: {
-      village: 'LEGO-Деревня', house1: 'Дом 1 (Гостиная с камином)', house2: 'Дом 2 (Шахматный зал · Лаборатория)',
-      forest: 'Этап 1: Лес Соблазнов', cave: 'Этап 2: Пещера Лжи', ruins: 'Этап 3: Руины Долгов', tower: 'Этап 4: Башня 1336'
+      village: 'Деревня Квансан',
+      house1: '① Инфо-дом',
+      house2: '② Лаборатория',
+      healhouse: '③ Медпункт Квансан',
+      forest: 'Этап 1: Лес Соблазнов',
+      cave: 'Этап 2: Пещера Лжи',
+      ruins: 'Этап 3: Руины Долгов',
+      tower: 'Этап 4: Башня 1336'
     },
     guideLines: [
-      '【Правила приключения от Гида】\nПриключение состоит из 4 этапов!\n① Лес Соблазнов → ② Пещера Лжи → ③ Руины Долгов → ④ Башня 1336',
-      'Ответьте на викторину за 8 секунд для [Крит. удара (1.5x)] и бонуса скорости!',
-      'Итоговый счет складывается из урона, скорости, оставшегося HP за 4 этапа и неиспользованных зелий!'
+      '【Правила от Гида】\n4 этапа: ① Лес → ② Пещера → ③ Руины → ④ Башня 1336!',
+      'Начальное HP Клинмона — 100! За верный ответ босс наносит -30 урона, за ошибку — -40. При HP ≤ 10 или нажатии Зелье(0) можно перейти в [Медпункт]!',
+      '※ При переходе на следующий этап зелья сбрасываются до 0!\nЭтап 1: Умножение(5) | Этап 2: Англ. слова(4) | Этап 3: Флаги(3) | Этап 4: Ряды(3)'
     ],
     starterTitle: 'Выберите партнера Клинмона!',
     starterFoot: 'Без Клинмона нельзя войти в Лес Соблазнов',
     cleanmons: [
-      {
-        name: 'Кот-Щит', type: 'Рыцарь·Защита',
-        desc: 'Отражает соблазны рыцарским шлемом и щитом с сердцем',
-        moves: ['Блок щитом сердца', 'Твердый отказ', 'Рыцарский таран']
-      },
-      {
-        name: 'Ясная Птица', type: 'Удача·Разум',
-        desc: 'Синяя птица с клевером, видящая ложные шансы казино',
-        moves: ['Ветер клевера', 'Взмах разума', 'Прозрение шансов']
-      },
-      {
-        name: 'Дракон-Страж', type: 'Золотой ключ·Смелость',
-        desc: 'Открывает дверь надежды золотым ключом и линией 1336',
-        moves: ['Свет золотого ключа', 'Луч защиты 1336', 'Дыхание смелости']
-      }
+      { name: 'Кот-Щит', type: 'Рыцарь·Защита', desc: 'Отражает соблазны рыцарским шлемом и щитом с сердцем', moves: ['Блок щитом сердца', 'Твердый отказ', 'Рыцарский таран'] },
+      { name: 'Ясная Птица', type: 'Удача·Разум', desc: 'Синяя птица с клевером, видящая ложные шансы казино', moves: ['Ветер клевера', 'Взмах разума', 'Прозрение шансов'] },
+      { name: 'Дракон-Страж', type: 'Золотой ключ·Смелость', desc: 'Открывает дверь надежды золотым ключом и линией 1336', moves: ['Свет золотого ключа', 'Луч защиты 1336', 'Дыхание смелости'] }
     ],
-    researcherAsk: 'Ученый: Привет! Выбери партнера Клинмона для борьбы с азартными играми!',
-    researcherGot: nm => `Вы получили партнера 【${nm}】!\nСтражник отошел в сторону. Идите на север в [Этап 1: Лес Соблазнов]!`,
-    researcherHeal: nm => `Ученый: Здоровье ${nm} восстановлено, добавлено 5 зелий! Удачи!`,
-    guardBlock: 'Стражник: Стой! Входить в лес без Клинмона опасно!\nЗайди в правый дом (Лабораторию) и выбери партнера!',
-    guardPass: 'Стражник: Отлично! С Клинмоном ты в безопасности!\nПуть на север в [Этап 1: Лес Соблазнов] открыт!',
-    exitNeedMon: 'Сначала зайдите в правый дом (Лабораторию) и выберите Клинмона!',
-    exitNeedClear: st => `Вы еще не решили все задачи в ${st}!\nПодойдите к боссу этапа!`,
-    alreadyClear: st => `Этап ${st} уже пройден!\nИдите на север к следующему этапу!`,
+    researcherAsk: 'Ученый: Выбери партнера Клинмона для борьбы с азартными играми!',
+    researcherGot: nm => `Вы получили партнера 【${nm}】!\nЗелья (макс. 2) можно заработать в нижнем доме [③ Медпункт]! Идите на север!`,
+    researcherHeal: nm => `Ученый: Осмотрел ${nm}! Зелья (+50 HP) добываются в [③ Медпункт]!`,
+    healerNeedMon: 'Медсестра: Сначала выберите Клинмона в [② Лаборатории]!',
+    healerMaxPotion: 'Медсестра: У вас уже максимум зелий (2 шт.)!\nИспользуйте их в бою, прежде чем брать новые!',
+    healerMenuAsk: (stNum, req, pot) => `Медсестра: Вы на 【Этапе ${stNum}】!\nРешите ${req} задач мини-игры, чтобы получить 1 Зелье! (Зелий: ${pot}/2)`,
+    healerPlayBtn: (gameName, req) => `🎮 Играть: ${gameName} (${req} зад.)`,
+    healerExitBtn: 'Позже',
+    healerWin: (pot) => `Отлично! Вы прошли мини-игру и получили 【1 Зелье】! (Зелий: ${pot}/2 · +50 HP)`,
+    healerLose: 'Ошибка! Поговорите со мной снова, чтобы попробовать еще раз!',
+    guardBlock: 'Стражник: Сначала зайди в [② Лабораторию] справа и выбери Клинмона!',
+    guardPass: 'Стражник: Отлично! Путь на север в [Этап 1: Лес Соблазнов] открыт!',
+    exitNeedMon: 'Сначала зайдите в [② Лабораторию] и выберите Клинмона!',
+    exitNeedClear: st => `Вы еще не решили все задачи в ${st}!`,
+    alreadyClear: st => `Этап ${st} уже пройден! Идите на север!`,
     remLabel: n => `Осталось:${n}`,
     scoreHud: s => `Счет:${s.toLocaleString()}`,
-    battleIntro: (st, title, boss, unit) => `【${st} - ${title}】\nПоявился ${boss}! (Решите все 5 задач по теме: ${unit}!)`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\nПоявился ${boss}! (Верно = -30 контрудар, Ошибка = -40 урон!)`,
     whatToDo: nm => `Что сделает ${nm}?`,
     actFight: 'Атака (Викторина)',
-    actHeal: n => `Зелье (${n} шт.)`,
-    noPotion: 'Зелья закончились!',
-    usedPotion: nm => `Использовано зелье! ${nm} восстановил 40 HP!`,
+    actHeal: n => `Зелье (${n}/2 шт.)`,
+    noPotion: 'Зелий нет! Выиграйте их в [③ Медпункт]!',
+    usedPotion: nm => `Использовано зелье! ${nm} восстановил +50 HP!`,
     quizRem: n => `Осталось вопросов: ${n}`,
     quizSkill: mv => `Навык: ${mv}`,
-    quizTimer: 'Ответ за 8 сек. = Крит. удар (1.5x) + бонус скорости!',
-    quizCrit: 'Верно! Критический удар (1.5x)!',
-    quizOk: 'Правильно!',
-    quizNg: 'Неверно! Вопрос появится снова в конце этого этапа!',
+    quizTimer: 'Ответ за 8 сек. = Крит. удар + 75 очк.! (+50 / -50 очк.)',
+    quizCrit: 'Верно! Ответ за 8 сек. — Крит. удар! (+75 очк.)',
+    quizOk: 'Правильно! (+50 очк.)',
+    quizNg: 'Неверно! (-50 очк.) Босс атакует!',
     quizNext: 'Далее ▶',
     quizAnsLabel: 'Ответ:',
-    atkMsg: (nm, mv, crit, pts) => `${nm} использует ${mv}! ${crit ? 'Крит. удар (1.5x)! ' : ''}(+${pts} очков!)`,
-    missMsg: 'Ошибка! Атака промахнулась, вопрос перенесен в конец этапа!',
-    enemyAtk: (enm, skill, dmg, pnm) => `${enm} использует «${skill}»!\n${pnm} получает ${dmg} урона!`,
-    faintMsg: nm => `${nm} без сил! После отдыха здоровье восстановлено. Попробуйте снова!`,
-    stageWin: (st, enm, lv, hpBonus) => `Пройдено 【${st}】! Побежден ${enm}!\nБонус HP: +${hpBonus} очков! (Lv.${lv})`,
-    bossMove: enm => `${enm} уступил дорогу! Идите на север к следующему этапу!`,
+    atkMsg: (nm, mv, crit, pts) => `${nm} использует ${mv}! ${crit ? 'Крит. удар за 8 сек.! ' : ''}(+${pts} очков!)`,
+    missMsg: 'Ошибка! (-50 очков) Босс атакует!',
+    enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} контратакует «${skill}»!\n${pnm} получает -${dmg} урона!`,
+    enemyAtk: (enm, skill, dmg, pnm) => `${enm} использует «${skill}»!\n${pnm} получает -${dmg} урона!`,
+    healConfirmBadge: '⚠️ Переход в Медпункт',
+    healConfirmTitle: 'Перейти в Медпункт?',
+    healConfirmDesc: (nm, hp, maxhp) => `Текущее HP ${nm}: ${hp}/${maxhp} (Зелий: ${GAME.potions}/2).\nПерейти в [③ Медпункт] за зельем?`,
+    healConfirmYes: 'Да (В Медпункт)',
+    healConfirmNo: 'Нет (Продолжить бой)',
+    moveToHealMsg: nm => `Вы перешли в [③ Медпункт] с ${nm}!\nПолучите зелья (макс. 2) и используйте их в бою!`,
+    faintMsg: nm => `${nm} без сил!\nВы вернулись в [③ Медпункт] — получите зелья для восстановления HP в бою!`,
+    stageWin: (st, enm, lv) => `Пройдено 【${st}】! Побежден ${enm}!\n(Lv.${lv} · На новом этапе зелья сбрасываются до 0!)`,
+    bossMove: enm => `${enm} уступил дорогу! Зелья сброшены до 0 — идите на север!`,
     hofTitle: '★ ЗАЛ СЛАВЫ ★',
     hofSub: 'Итоговый результат ученика',
     hofPartner: (nm, lv) => `Партнер: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Итого: ${s.toLocaleString()} очк.`,
-    hofBreakdown: (dmg, spd, hp, pot) => `• Урон: +${dmg} | Скорость: +${spd}\n• HP 4 этапов: +${hp} | Зелья: +${pot}`,
+    hofBreakdown: (base, quiz, timeBonus, sec) => `• База: ${base} | Викторина: ${quiz >= 0 ? '+' + quiz : quiz}\n• Бонус времени(${sec}с): +${timeBonus}`,
     rankBtnTitle: 'Рейтинг',
     rankBtnSub: 'Онлайн-таблица (ТОП-50)',
     rankModalTitle: '🏆 РЕЙТИНГ УЧЕНИКОВ В РЕАЛЬНОМ ВРЕМЕНИ (ТОП-50)',
     rankCols: ['Место', '№ уч.', 'Имя', 'Очки'],
     rankClose: 'Закрыть ✕',
     rankLoading: 'Загрузка рейтинга из Google Таблиц...',
-    rankNotice: '※ Так как это рейтинг в реальном времени, места могут меняться по мере участия других учеников.',
+    rankNotice: '※ Рейтинг обновляется в реальном времени по мере участия других учеников.',
     replay: 'Играть снова ↻',
+    mgTitles: [
+      'Медпункт 1 этапа: Таблица умножения',
+      'Медпункт 2 этапа: Английские слова по картинке',
+      'Медпункт 3 этапа: 14 флагов мира',
+      'Медпункт 4 этапа: Числовые последовательности'
+    ],
+    mgPrompts: [
+      (a, b) => `Сколько будет ${a} × ${b}?`,
+      () => `Выберите правильное английское слово для картинки!`,
+      () => `Какой стране принадлежит этот флаг?`,
+      (seq) => `Найдите закономерность и выберите число для [ ? ]!\n${seq}`
+    ],
     bosses: [
       { name: 'Красный Огненный Дракон', title: 'Босс 1 этапа: Лес Соблазнов', skills: ['Красное пламя', 'Шквальный взмах крыльев', 'Удар хвостом'] },
       { name: 'Лавовый Голем', title: 'Босс 2 этапа: Пещера Лжи', skills: ['Удар каменным кулаком', 'Бросок лавы', 'Тепловой барьер'] },
@@ -641,7 +781,7 @@ const I18N = {
   }
 };
 
-// ================== 2. 4개 국어 퀴즈 데이터 (4단계 × 5문제 = 20문제) ==================
+// ================== 2. 4개 국어 도박예방 퀴즈 데이터 (4단계 × 5문제 = 20문제) ==================
 const QUIZ_TRANSLATIONS = {
   ko: [
     [
@@ -765,7 +905,207 @@ const QUIZ_TRANSLATIONS = {
   ]
 };
 
-// ================== 3. 아바타 커스터마이징 데이터 (5부위 × 5옵션) ==================
+// 관산중 14개국 국기 데이터
+const GWANSAN_14_COUNTRIES = [
+  { id: 'kr', names: { ko: '한국', en: 'South Korea', zh: '韩国', ru: 'Южная Корея' } },
+  { id: 'ua', names: { ko: '우크라이나', en: 'Ukraine', zh: '乌克兰', ru: 'Украина' } },
+  { id: 'bd', names: { ko: '방글라데시', en: 'Bangladesh', zh: '孟加拉国', ru: 'Бангладеш' } },
+  { id: 'id', names: { ko: '인도네시아', en: 'Indonesia', zh: '印度尼西亚', ru: 'Индонезия' } },
+  { id: 'kh', names: { ko: '캄보디아', en: 'Cambodia', zh: '柬埔寨', ru: 'Камбоджа' } },
+  { id: 'ru', names: { ko: '러시아', en: 'Russia', zh: '俄罗斯', ru: 'Россия' } },
+  { id: 'vn', names: { ko: '베트남', en: 'Vietnam', zh: '越南', ru: 'Вьетнам' } },
+  { id: 'ph', names: { ko: '필리핀', en: 'Philippines', zh: '菲律宾', ru: 'Филиппины' } },
+  { id: 'mn', names: { ko: '몽골', en: 'Mongolia', zh: '蒙古', ru: 'Монголия' } },
+  { id: 'cn', names: { ko: '중국', en: 'China', zh: '中国', ru: 'Китай' } },
+  { id: 'tj', names: { ko: '타지키스탄', en: 'Tajikistan', zh: '塔吉克斯坦', ru: 'Таджикистан' } },
+  { id: 'uz', names: { ko: '우즈베키스탄', en: 'Uzbekistan', zh: '乌兹别克斯坦', ru: 'Узбекистан' } },
+  { id: 'kz', names: { ko: '카자흐스탄', en: 'Kazakhstan', zh: '哈萨克斯坦', ru: 'Казахстан' } },
+  { id: 'kg', names: { ko: '키르기스스탄', en: 'Kyrgyzstan', zh: '吉尔吉斯斯坦', ru: 'Кыргызстан' } }
+];
+
+function drawCountryFlagCanvas(code) {
+  const cvs = document.createElement('canvas');
+  cvs.width = 120; cvs.height = 80;
+  const c = cvs.getContext('2d');
+  const W = 120, H = 80;
+
+  if (code === 'ua') {
+    c.fillStyle = '#0057b7'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#ffd700'; c.fillRect(0, H / 2, W, H / 2);
+  } else if (code === 'bd') {
+    c.fillStyle = '#006a4e'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#f42a41'; c.beginPath(); c.arc(54, 40, 22, 0, Math.PI * 2); c.fill();
+  } else if (code === 'id') {
+    c.fillStyle = '#ce1126'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#ffffff'; c.fillRect(0, H / 2, W, H / 2);
+  } else if (code === 'kh') {
+    c.fillStyle = '#032ea1'; c.fillRect(0, 0, W, 20); c.fillRect(0, 60, W, 20);
+    c.fillStyle = '#e00025'; c.fillRect(0, 20, W, 40);
+    c.fillStyle = '#ffffff';
+    c.fillRect(42, 44, 36, 10);
+    c.fillRect(46, 36, 6, 8); c.fillRect(57, 30, 6, 14); c.fillRect(68, 36, 6, 8);
+  } else if (code === 'ru') {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H / 3);
+    c.fillStyle = '#0039a6'; c.fillRect(0, H / 3, W, H / 3);
+    c.fillStyle = '#d52b1e'; c.fillRect(0, (H / 3) * 2, W, H / 3);
+  } else if (code === 'kr') {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(60, 40); c.rotate(-0.55);
+    c.fillStyle = '#cd2e3a'; c.beginPath(); c.arc(0, 0, 18, Math.PI, 0); c.fill();
+    c.fillStyle = '#0047a0'; c.beginPath(); c.arc(0, 0, 18, 0, Math.PI); c.fill();
+    c.fillStyle = '#cd2e3a'; c.beginPath(); c.arc(-9, 0, 9, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0047a0'; c.beginPath(); c.arc(9, 0, 9, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.fillStyle = '#111';
+    [[24, 18, -0.6], [96, 18, 0.6], [24, 62, 0.6], [96, 62, -0.6]].forEach(([gx, gy, ang]) => {
+      c.save(); c.translate(gx, gy); c.rotate(ang);
+      c.fillRect(-10, -6, 20, 2.5); c.fillRect(-10, -1.2, 20, 2.5); c.fillRect(-10, 3.5, 20, 2.5);
+      c.restore();
+    });
+  } else if (code === 'vn') {
+    c.fillStyle = '#da251d'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffff00';
+    drawStar(c, 60, 40, 5, 20, 8);
+  } else if (code === 'ph') {
+    c.fillStyle = '#0038a8'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#ce1126'; c.fillRect(0, H / 2, W, H / 2);
+    c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(0, 0); c.lineTo(52, 40); c.lineTo(0, 80); c.closePath(); c.fill();
+    c.fillStyle = '#fcd116'; c.beginPath(); c.arc(18, 40, 8, 0, Math.PI * 2); c.fill();
+    drawStar(c, 7, 14, 5, 4, 1.8); drawStar(c, 7, 66, 5, 4, 1.8); drawStar(c, 40, 40, 5, 4, 1.8);
+  } else if (code === 'mn') {
+    c.fillStyle = '#c4272f'; c.fillRect(0, 0, 40, H); c.fillRect(80, 0, 40, H);
+    c.fillStyle = '#015197'; c.fillRect(40, 0, 40, H);
+    c.fillStyle = '#f9cf02';
+    c.beginPath(); c.arc(20, 44, 7, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(20, 29, 4.5, 0, Math.PI * 2); c.fill();
+    c.fillRect(10, 32, 3, 24); c.fillRect(27, 32, 3, 24);
+  } else if (code === 'cn') {
+    c.fillStyle = '#de2910'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffde00';
+    drawStar(c, 22, 22, 5, 11, 4.5);
+    [[40, 10], [46, 18], [46, 28], [40, 36]].forEach(([sx, sy]) => drawStar(c, sx, sy, 5, 4, 1.6));
+  } else if (code === 'tj') {
+    c.fillStyle = '#cc0000'; c.fillRect(0, 0, W, 22);
+    c.fillStyle = '#ffffff'; c.fillRect(0, 22, W, 36);
+    c.fillStyle = '#006600'; c.fillRect(0, 58, W, 22);
+    c.fillStyle = '#f8c300';
+    c.fillRect(51, 41, 18, 5);
+    c.beginPath(); c.arc(60, 32, 11, Math.PI, 0); c.strokeStyle = '#f8c300'; c.lineWidth = 2.5; c.stroke();
+  } else if (code === 'uz') {
+    c.fillStyle = '#0099b5'; c.fillRect(0, 0, W, 25);
+    c.fillStyle = '#ce1126'; c.fillRect(0, 25, W, 3);
+    c.fillStyle = '#ffffff'; c.fillRect(0, 28, W, 24);
+    c.fillStyle = '#ce1126'; c.fillRect(0, 52, W, 3);
+    c.fillStyle = '#1eb53a'; c.fillRect(0, 55, W, 25);
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.arc(16, 13, 7, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0099b5';
+    c.beginPath(); c.arc(19, 13, 6, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff';
+    for (let i = 0; i < 4; i++) drawStar(c, 32 + i * 7, 16, 5, 2.3, 1);
+  } else if (code === 'kz') {
+    c.fillStyle = '#00afca'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#fec50c';
+    c.fillRect(6, 6, 6, H - 12);
+    c.beginPath(); c.arc(64, 38, 13, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(64, 56, 18, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = '#fec50c'; c.lineWidth = 3; c.stroke();
+  } else if (code === 'kg') {
+    c.fillStyle = '#e8112d'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffef00';
+    c.beginPath(); c.arc(60, 40, 18, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#e8112d'; c.lineWidth = 2.2;
+    c.beginPath(); c.arc(60, 40, 12, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(51, 33); c.lineTo(69, 47); c.moveTo(69, 33); c.lineTo(51, 47); c.stroke();
+  }
+  return cvs;
+}
+
+// ================== 2-2. 회복실 미니게임 데이터 (그림-영어단어 33종 & 관산중 14개국 국기) ==================
+const MIDDLE_SCHOOL_ENGLISH_WORDS = [
+  { emoji: '👓', word: 'glasses', ds: ['hat', 'bag', 'scissors'] },
+  { emoji: '✏️', word: 'pencil', ds: ['eraser', 'book', 'desk'] },
+  { emoji: '✂️', word: 'scissors', ds: ['pencil', 'eraser', 'glasses'] },
+  { icon: 'eraser', word: 'eraser', ds: ['pencil', 'book', 'toothpaste'] },
+  { emoji: '🍎', word: 'apple', ds: ['strawberry', 'grape', 'candy'] },
+  { emoji: '🍓', word: 'strawberry', ds: ['apple', 'grape', 'candy'] },
+  { emoji: '🍇', word: 'grape', ds: ['apple', 'strawberry', 'candy'] },
+  { emoji: '🍬', word: 'candy', ds: ['apple', 'grape', 'strawberry'] },
+  { emoji: '🎒', word: 'bag', ds: ['hat', 'book', 'chair'] },
+  { emoji: '📖', word: 'book', ds: ['desk', 'pencil', 'bag'] },
+  { emoji: '🧢', word: 'hat', ds: ['glasses', 'bag', 'chair'] },
+  { icon: 'toothpaste', word: 'toothpaste', ds: ['eraser', 'candy', 'book'] },
+  { emoji: '🎹', word: 'piano', ds: ['guitar', 'bicycle', 'chair'] },
+  { emoji: '🎸', word: 'guitar', ds: ['piano', 'bicycle', 'desk'] },
+  { emoji: '🚲', word: 'bicycle', ds: ['piano', 'guitar', 'chair'] },
+  { emoji: '🪑', word: 'chair', ds: ['desk', 'bag', 'hat'] },
+  { icon: 'desk', word: 'desk', ds: ['chair', 'book', 'pencil'] },
+  { emoji: '🏫', word: 'school', ds: ['hospital', 'museum', 'teacher'] },
+  { emoji: '🏥', word: 'hospital', ds: ['school', 'museum', 'doctor'] },
+  { emoji: '🏛️', word: 'museum', ds: ['school', 'hospital', 'chair'] },
+  { emoji: '👨‍⚕️', word: 'doctor', ds: ['nurse', 'teacher', 'hospital'] },
+  { emoji: '👩‍⚕️', word: 'nurse', ds: ['doctor', 'teacher', 'hospital'] },
+  { emoji: '👩‍🏫', word: 'teacher', ds: ['doctor', 'nurse', 'school'] },
+  { emoji: '⚽', word: 'soccer ball', ds: ['basketball', 'volleyball', 'bicycle'] },
+  { emoji: '🏀', word: 'basketball', ds: ['soccer ball', 'volleyball', 'apple'] },
+  { emoji: '🏐', word: 'volleyball', ds: ['soccer ball', 'basketball', 'candy'] },
+  { emoji: '🦒', word: 'giraffe', ds: ['lion', 'zebra', 'rabbit'] },
+  { emoji: '🦁', word: 'lion', ds: ['giraffe', 'cat', 'dog'] },
+  { emoji: '🐰', word: 'rabbit', ds: ['cat', 'mouse', 'dog'] },
+  { emoji: '🐱', word: 'cat', ds: ['dog', 'rabbit', 'mouse'] },
+  { emoji: '🐶', word: 'dog', ds: ['cat', 'lion', 'zebra'] },
+  { emoji: '🦓', word: 'zebra', ds: ['giraffe', 'lion', 'dog'] },
+  { emoji: '🐭', word: 'mouse', ds: ['rabbit', 'cat', 'dog'] }
+];
+
+function drawEnglishItemCanvas(kind) {
+  const cvs = document.createElement('canvas');
+  cvs.width = 96; cvs.height = 72;
+  const c = cvs.getContext('2d');
+  c.lineJoin = 'round'; c.lineCap = 'round';
+
+  if (kind === 'eraser') {
+    c.save(); c.translate(48, 36); c.rotate(-0.35);
+    c.fillStyle = '#fff'; c.strokeStyle = '#1e1e28'; c.lineWidth = 2.5;
+    c.beginPath(); c.roundRect(-30, -14, 60, 28, 5); c.fill(); c.stroke();
+    c.fillStyle = '#339af0';
+    c.beginPath(); c.roundRect(-8, -14, 38, 28, [0, 5, 5, 0]); c.fill(); c.stroke();
+    c.fillStyle = '#fff'; c.font = 'bold 9px sans-serif'; c.textAlign = 'center';
+    c.fillText('ERASER', 11, 3);
+    c.restore();
+  } else if (kind === 'toothpaste') {
+    c.save(); c.translate(48, 38); c.rotate(-0.3);
+    c.fillStyle = '#fff'; c.strokeStyle = '#1e1e28'; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(-26, -13); c.lineTo(18, -9); c.lineTo(18, 9); c.lineTo(-26, 13); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#339af0'; c.fillRect(-16, -6, 26, 5);
+    c.fillStyle = '#fa5252'; c.fillRect(-16, 1, 26, 5);
+    c.fillStyle = '#e03131'; c.fillRect(18, -6, 10, 12); c.strokeRect(18, -6, 10, 12);
+    c.fillStyle = '#74c0fc';
+    c.beginPath(); c.quadraticCurveTo(36, -6, 42, 0); c.quadraticCurveTo(36, 6, 28, 2); c.fill();
+    c.restore();
+  } else if (kind === 'desk') {
+    c.fillStyle = '#b87d4b'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 2.5;
+    c.fillRect(14, 22, 68, 9); c.strokeRect(14, 22, 68, 9);
+    c.fillStyle = '#8c5a32';
+    c.fillRect(18, 31, 7, 31); c.strokeRect(18, 31, 7, 31);
+    c.fillRect(71, 31, 7, 31); c.strokeRect(71, 31, 7, 31);
+    c.fillStyle = '#d4a373';
+    c.fillRect(50, 31, 21, 18); c.strokeRect(50, 31, 21, 18);
+    c.fillStyle = '#ffd43b'; c.beginPath(); c.arc(60, 40, 2.5, 0, Math.PI * 2); c.fill();
+  }
+  return cvs;
+}
+
+function drawStar(c, cx, cy, spikes, outerR, innerR) {
+  let rot = Math.PI / 2 * 3, x = cx, y = cy, step = Math.PI / spikes;
+  c.beginPath(); c.moveTo(cx, cy - outerR);
+  for (let i = 0; i < spikes; i++) {
+    x = cx + Math.cos(rot) * outerR; y = cy + Math.sin(rot) * outerR; c.lineTo(x, y); rot += step;
+    x = cx + Math.cos(rot) * innerR; y = cy + Math.sin(rot) * innerR; c.lineTo(x, y); rot += step;
+  }
+  c.closePath(); c.fill();
+}
+
+// ================== 3. 아바타 커스터마이징 데이터 ==================
 const CUSTOM_DATA = {
   faces: ['smile', 'laugh', 'wink', 'glasses', 'smirk'],
   hairs: [
@@ -780,10 +1120,11 @@ const CUSTOM_DATA = {
   bottoms: ['#2c3545', '#3b5bdb', '#212529', '#a68a64', '#495057']
 };
 
+// 클린몬은 모두 처음 HP 점수를 100점에서 시작
 const CLEANMON_BASE = [
-  { id: 'cat', hp: 70, atk: 24 },
-  { id: 'bird', hp: 65, atk: 26 },
-  { id: 'dragon', hp: 68, atk: 25 }
+  { id: 'cat', hp: 100, atk: 24 },
+  { id: 'bird', hp: 100, atk: 26 },
+  { id: 'dragon', hp: 100, atk: 25 }
 ];
 
 const STAGE_META = [
@@ -792,6 +1133,8 @@ const STAGE_META = [
   { id: 2, mapKey: 'ruins', sp: 'sandworm', lvl: 14 },
   { id: 3, mapKey: 'tower', sp: 'icegolem', lvl: 18 }
 ];
+
+const HEAL_STAGE_REQ = [5, 4, 3, 3];
 
 // ================== 4. 레고 미니피규어 & 레고 몬스터 스프라이트 렌더러 ==================
 const legoCache = {};
@@ -1256,6 +1599,13 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 
 const KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyZ: 'a', Enter: 'a', Space: 'a', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4' };
 const handlers = [], heldKeys = [];
+function clearHeldKeys() {
+  heldKeys.length = 0;
+  document.querySelectorAll('#pad [data-k]').forEach(b => b.classList.remove('press'));
+}
+window.addEventListener('blur', clearHeldKeys);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearHeldKeys(); });
+
 function pushHandler(fn) { handlers.push(fn); return () => { const i = handlers.indexOf(fn); if (i >= 0) handlers.splice(i, 1); }; }
 function press(act) {
   if (handlers.length) { handlers[handlers.length - 1](act); return; }
@@ -1286,7 +1636,7 @@ document.querySelectorAll('#pad [data-k]').forEach(b => {
   }));
 });
 
-// ================== 6. 게임 상태 & 구글 스프레드시트 랭킹 연동 ==================
+// ================== 6. 게임 상태 & 총점 계산식 ==================
 const GAME = {
   lang: 'ko',
   phase: 'login',
@@ -1295,14 +1645,13 @@ const GAME = {
   avatar: { face: 0, hair: 0, hat: 0, top: 0, bottom: 0 },
   monIdx: -1,
   mon: null,
-  potions: 5,
-  scoreDamage: 0,
-  scoreSpeed: 0,
-  stageHpScores: [0, 0, 0, 0],
-  scorePotion: 0,
+  potions: 0,
+  quizScore: 0,
+  totalQuizTimeSec: 0,
   stageQueues: [[0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4]],
   stageCleared: [false, false, false, false],
   totalAttempts: 0,
+  correctCount: 0,
   mapId: 'village',
   px: 7, py: 8, dir: 'up',
   moving: false, moveProg: 0, sx: 7, sy: 8, tx: 7, ty: 8,
@@ -1312,6 +1661,13 @@ const GAME = {
   skillFx: null,
   activeLangRefresh: null
 };
+
+function getCurrentStage() {
+  for (let i = 0; i < 4; i++) {
+    if (!GAME.stageCleared[i]) return i;
+  }
+  return 3;
+}
 
 function playSkillAnim(kind, fromPlayer, dur = 520) {
   return new Promise(res => {
@@ -1323,12 +1679,20 @@ function playSkillAnim(kind, fromPlayer, dur = 520) {
   });
 }
 
-function getTotalScore() {
-  const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
-  return GAME.scoreDamage + GAME.scoreSpeed + hpSum + GAME.scorePotion;
+// 총점 계산: 기본 1000점 + 퀴즈 점수(8초 이내 정답 +75, 일반 정답 +50, 오답 -50) + 300000 / (10 * 총 풀이 시간(초))
+function getTimeBonus() {
+  if (GAME.totalQuizTimeSec <= 0) return 0;
+  const effectiveSec = Math.max(1, GAME.totalQuizTimeSec);
+  return Math.round(300000 / (10 * effectiveSec));
 }
 
-const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v1';
+function getTotalScore() {
+  const baseScore = 1000;
+  const timeBonus = GAME.stageCleared.some(Boolean) ? getTimeBonus() : 0;
+  return Math.max(0, baseScore + GAME.quizScore + timeBonus);
+}
+
+const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v3';
 
 function saveLocalRanking(entry) {
   let list = [];
@@ -1378,6 +1742,7 @@ async function fetchRankingFromGoogleSheet(fallbackTop50) {
 
 const T = () => I18N[GAME.lang];
 
+// ================== 7. 맵 데이터 (안내소·연구소·회복실 크기 통일 & 인테리어 반영) ==================
 const MAPS = {
   village: {
     legoStyle: 'village',
@@ -1386,10 +1751,10 @@ const MAPS = {
       'A.C...Y=..C..AP',
       'A......=.....AP',
       '...............',
-      '.11111...22222.',
-      '.1D1D1...22222.',
-      '.......O.22P22.',
-      '==...=====..B..',
+      '.111.......222.',
+      '.1D1.......2D2.',
+      '......333......',
+      '==...=3H3=..B..',
       '.......=.......',
       'PPPPPPPPPPPPPPP'
     ],
@@ -1397,15 +1762,15 @@ const MAPS = {
       '0,0','1,0','2,0','3,0','4,0','5,0','6,0','8,0','9,0','10,0','11,0','12,0','13,0','14,0',
       '0,1','2,1','6,1','10,1','13,1','14,1',
       '0,2','13,2','14,2',
-      '1,4','2,4','3,4','4,4','5,4','9,4','10,4','11,4','12,4','13,4',
-      '1,5','3,5','5,5','9,5','10,5','11,5','12,5','13,5',
-      '7,6','9,6','10,6','12,6','13,6',
-      '12,7'
+      '1,4','2,4','3,4','11,4','12,4','13,4',
+      '1,5','3,5','11,5','13,5',
+      '6,6','7,6','8,6',
+      '6,7','8,7','12,7'
     ]),
     doors: {
       '2,5': { to: 'house1', tx: 7, ty: 8 },
-      '4,5': { to: 'house1', tx: 7, ty: 8 },
-      '11,6': { to: 'house2', tx: 7, ty: 8 }
+      '12,5': { to: 'house2', tx: 7, ty: 8 },
+      '7,7': { to: 'healhouse', tx: 7, ty: 8 }
     },
     exits: {
       '7,0': { to: 'forest', tx: 6, ty: 7, needMon: true }
@@ -1422,7 +1787,7 @@ const MAPS = {
       'W..FFF..TT..SSW',
       'W...........SSW',
       'W......N....SSW',
-      'W....RRRRR..SSW',
+      'W....RRRRR....W',
       'W....RRRRR....W',
       'W.............W',
       'WWWWWWW=WWWWWWW',
@@ -1431,8 +1796,8 @@ const MAPS = {
     solids: new Set([
       '1,1','2,1','3,1','4,1','5,1','8,1','9,1','12,1','13,1',
       '1,2','3,2','4,2','5,2','8,2','9,2','12,2','13,2',
-      '12,3','12,4','12,5',
-      '1,5','2,5','1,6','2,6','10,7','11,7'
+      '12,3','12,4','12,5','13,3','13,4','13,5',
+      '1,5','2,5','1,6','2,6','5,5','6,5','7,5','8,5','9,5','10,7','11,7'
     ]),
     exits: { '7,8': { to: 'village', tx: 2, ty: 6 } },
     npcs: [{ x: 7, y: 4, role: 'guide', cfg: { face: 3, hair: 0, hat: 0, top: 0, bottom: 2 } }]
@@ -1452,15 +1817,38 @@ const MAPS = {
       'WWWWWWWWWWWWWWW'
     ],
     solids: new Set([
-      '1,1','2,1','12,1','13,1',
-      '1,2','13,2',
+      '1,1','2,1','3,1','4,1','5,1','6,1','7,1','8,1','9,1','10,1','11,1','12,1','13,1',
+      '1,2','2,2','12,2','13,2',
       '6,2','7,2','8,2','6,3','7,3','8,3',
-      '1,5','2,5','12,5','13,5',
-      '10,6','11,6','12,6',
-      '10,7','11,7','12,7'
+      '1,5','2,5','1,6','2,6','12,5','13,5',
+      '10,6','11,6','12,6','13,6',
+      '10,7','11,7','12,7','13,7'
     ]),
-    exits: { '7,8': { to: 'village', tx: 11, ty: 7 } },
+    exits: { '7,8': { to: 'village', tx: 12, ty: 6 } },
     npcs: [{ x: 7, y: 4, role: 'starter', cfg: { face: 0, hair: 2, hat: 4, top: 4, bottom: 0 } }]
+  },
+  healhouse: {
+    legoStyle: 'healhouse',
+    grid: [
+      'WWWWWWWWWWWWWWW',
+      'W..BB.....BB..W',
+      'W..BB.....BB..W',
+      'W.............W',
+      'W......N......W',
+      'W..GG.....GG..W',
+      'W..GG.....GG..W',
+      'W.............W',
+      'WWWWWWW=WWWWWWW',
+      'WWWWWWWWWWWWWWW'
+    ],
+    solids: new Set([
+      '2,1','3,1','11,1','12,1',
+      '2,2','3,2','11,2','12,2',
+      '2,5','3,5','11,5','12,5',
+      '2,6','3,6','11,6','12,6'
+    ]),
+    exits: { '7,8': { to: 'village', tx: 7, ty: 8 } },
+    npcs: [{ x: 7, y: 4, role: 'healer', cfg: { face: 1, hair: 3, hat: 0, top: 1, bottom: 3 } }]
   },
   forest: {
     stageId: 0, bg: '#7bc96f', path: '#d8c690', wall: '#1e522d',
@@ -1562,7 +1950,7 @@ function syncPositions() {
   });
 }
 
-// ================== 7. 전 화면 상단 언어 변경 & 실시간 UI 갱신 ==================
+// ================== 8. 전 화면 상단 언어 변경 & 실시간 UI 갱신 ==================
 function applyLanguage(lang, showNotice = false) {
   GAME.lang = lang;
   document.documentElement.lang = lang;
@@ -1614,7 +2002,7 @@ $('#loginBtn').onclick = () => {
 };
 $('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#loginBtn').click(); });
 
-// ================== 8. 레고 아바타 커스터마이징 화면 (5부위 × 5옵션) ==================
+// ================== 9. 레고 아바타 커스터마이징 화면 ==================
 function openAvatarCustomizer() {
   GAME.phase = 'avatar';
   const partKeys = ['face', 'hair', 'hat', 'top', 'bottom'];
@@ -1714,7 +2102,7 @@ function openAvatarCustomizer() {
   renderCustom();
 }
 
-// ================== 9. 대화창 & 선택 UI ==================
+// ================== 10. 대화창 & 선택 UI ==================
 let tbClick = null;
 tb.addEventListener('click', () => tbClick && tbClick());
 
@@ -1781,13 +2169,290 @@ function choose(itemsOrGetter, { cls = '', cols = 1, start = 0 } = {}) {
   });
 }
 
+function askMoveToHealingRoom() {
+  return new Promise(res => {
+    const el = document.createElement('div');
+    el.className = 'confirm-modal box';
+    el.innerHTML = `
+      <span class="cm-badge" id="cmBadge"></span>
+      <div class="cm-title" id="cmTitle"></div>
+      <div class="cm-desc" id="cmDesc"></div>
+      <div class="cm-btns">
+        <button class="cm-btn on" id="cmYes"></button>
+        <button class="cm-btn" id="cmNo"></button>
+      </div>
+    `;
+    ui.appendChild(el);
+
+    let idx = 0;
+    const yesBtn = el.querySelector('#cmYes');
+    const noBtn = el.querySelector('#cmNo');
+
+    function renderConfirm() {
+      const t = T();
+      const monName = t.cleanmons[GAME.monIdx].name;
+      el.querySelector('#cmBadge').textContent = t.healConfirmBadge;
+      el.querySelector('#cmTitle').textContent = t.healConfirmTitle;
+      el.querySelector('#cmDesc').textContent = t.healConfirmDesc(monName, GAME.mon.hp, GAME.mon.maxhp);
+      yesBtn.textContent = t.healConfirmYes;
+      noBtn.textContent = t.healConfirmNo;
+      yesBtn.classList.toggle('on', idx === 0);
+      noBtn.classList.toggle('on', idx === 1);
+    }
+
+    const prevRefresh = GAME.activeLangRefresh;
+    GAME.activeLangRefresh = () => {
+      if (prevRefresh) prevRefresh();
+      renderConfirm();
+    };
+
+    function finish(goHeal) {
+      GAME.activeLangRefresh = prevRefresh;
+      off();
+      el.remove();
+      SFX.sel();
+      res(goHeal);
+    }
+
+    yesBtn.onclick = () => finish(true);
+    noBtn.onclick = () => finish(false);
+
+    const off = pushHandler(a => {
+      if (a === 'left' || a === 'right' || a === 'up' || a === 'down') {
+        idx = idx === 0 ? 1 : 0;
+        SFX.mv();
+        renderConfirm();
+      } else if (a === 'a') {
+        finish(idx === 0);
+      }
+    });
+
+    renderConfirm();
+  });
+}
+
 function toast(msg) {
   document.querySelectorAll('.toast').forEach(x => x.remove());
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   ui.appendChild(t); setTimeout(() => t.remove(), 1700);
 }
 
-// ================== 10. 두 채의 집 이벤트 (안내소 & 클린몬 선택) ==================
+// ================== 11. 회복실 4단계 미니게임 시스템 ==================
+function generateMiniGameQuestion(stageId) {
+  if (stageId === 0) {
+    const a = 2 + Math.floor(Math.random() * 8);
+    const b = 2 + Math.floor(Math.random() * 8);
+    const ans = a * b;
+    const wrongSet = new Set();
+    while (wrongSet.size < 3) {
+      const delta = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? 1 : -1);
+      const cand = ans + delta;
+      if (cand > 0 && cand !== ans) wrongSet.add(cand);
+    }
+    const opts = shuffle([ans, ...wrongSet]).map(String);
+    return {
+      type: 'mul',
+      a, b,
+      opts,
+      ansIdx: opts.indexOf(String(ans))
+    };
+  } else if (stageId === 1) {
+    const item = MIDDLE_SCHOOL_ENGLISH_WORDS[Math.floor(Math.random() * MIDDLE_SCHOOL_ENGLISH_WORDS.length)];
+    const opts = shuffle([item.word, ...item.ds]);
+    return {
+      type: 'eng',
+      emoji: item.emoji || '',
+      icon: item.icon || '',
+      opts,
+      ansIdx: opts.indexOf(item.word)
+    };
+  } else if (stageId === 2) {
+    const pool = shuffle([...GWANSAN_14_COUNTRIES]);
+    const target = pool[0];
+    const choices = shuffle([pool[0], pool[1], pool[2], pool[3]]);
+    return {
+      type: 'flag',
+      countryId: target.id,
+      choiceObjs: choices,
+      ansIdx: choices.findIndex(c => c.id === target.id)
+    };
+  } else {
+    const patterns = [
+      () => { const s = 2 + Math.floor(Math.random() * 5), d = 3 + Math.floor(Math.random() * 4); return { seq: [s, s+d, s+2*d, s+3*d], ans: s+4*d }; },
+      () => { const s = 1 + Math.floor(Math.random() * 3); return { seq: [s, s*2, s*4, s*8], ans: s*16 }; },
+      () => { const s = 1 + Math.floor(Math.random() * 4); return { seq: [s, s+1, s+3, s+6], ans: s+10 }; },
+      () => { const s = 30 + Math.floor(Math.random() * 15), d = 4 + Math.floor(Math.random() * 3); return { seq: [s, s-d, s-2*d, s-3*d], ans: s-4*d }; },
+      () => { const s = 1 + Math.floor(Math.random() * 3); return { seq: [s*s, (s+1)*(s+1), (s+2)*(s+2), (s+3)*(s+3)], ans: (s+4)*(s+4) }; }
+    ];
+    const p = patterns[Math.floor(Math.random() * patterns.length)]();
+    const seqStr = `${p.seq.join('  →  ')}  →  [ ? ]`;
+    const wrongSet = new Set();
+    while (wrongSet.size < 3) {
+      const cand = p.ans + (Math.floor(Math.random() * 6) + 1) * (Math.random() < 0.5 ? 1 : -1);
+      if (cand > 0 && cand !== p.ans) wrongSet.add(cand);
+    }
+    const opts = shuffle([p.ans, ...wrongSet]).map(String);
+    return {
+      type: 'seq',
+      seqStr,
+      opts,
+      ansIdx: opts.indexOf(String(p.ans))
+    };
+  }
+}
+
+function playHealingMiniGame(stageId) {
+  const reqCount = HEAL_STAGE_REQ[stageId];
+  let solved = 0;
+
+  return new Promise(res => {
+    const el = document.createElement('div');
+    el.className = 'quiz box';
+    el.innerHTML = `
+      <div class="qh">
+        <span class="qu" id="mgBadge"></span>
+        <div class="mg-prog" id="mgDots"></div>
+      </div>
+      <div class="mg-visual" id="mgVisual"></div>
+      <div class="qo" id="mgOpts"></div>
+    `;
+    ui.appendChild(el);
+
+    let curQ = generateMiniGameQuestion(stageId);
+    let idx = 0;
+    let locked = false;
+
+    function renderDots() {
+      const dotsEl = el.querySelector('#mgDots');
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < reqCount; i++) {
+        const d = document.createElement('span');
+        d.className = 'mg-dot' + (i < solved ? ' on' : '');
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function renderQuestion() {
+      const t = T();
+      el.querySelector('#mgBadge').textContent = `${t.mgTitles[stageId]} (${solved}/${reqCount})`;
+      renderDots();
+
+      const vis = el.querySelector('#mgVisual');
+      vis.innerHTML = '';
+
+      if (curQ.type === 'mul') {
+        const div = document.createElement('div');
+        div.className = 'mg-prompt';
+        div.style.whiteSpace = 'pre-line';
+        div.textContent = t.mgPrompts[0](curQ.a, curQ.b);
+        vis.appendChild(div);
+      } else if (curQ.type === 'eng') {
+        if (curQ.icon) {
+          const itemCvs = drawEnglishItemCanvas(curQ.icon);
+          itemCvs.className = 'mg-flag';
+          itemCvs.style.background = '#fff';
+          vis.appendChild(itemCvs);
+        } else {
+          const emo = document.createElement('div');
+          emo.className = 'mg-emoji';
+          emo.textContent = curQ.emoji;
+          vis.appendChild(emo);
+        }
+        const txt = document.createElement('div');
+        txt.className = 'mg-prompt';
+        txt.textContent = t.mgPrompts[1]();
+        vis.appendChild(txt);
+      } else if (curQ.type === 'flag') {
+        const flagCvs = drawCountryFlagCanvas(curQ.countryId);
+        flagCvs.className = 'mg-flag';
+        const txt = document.createElement('div');
+        txt.className = 'mg-prompt';
+        txt.textContent = t.mgPrompts[2]();
+        vis.appendChild(flagCvs);
+        vis.appendChild(txt);
+      } else if (curQ.type === 'seq') {
+        const div = document.createElement('div');
+        div.className = 'mg-prompt';
+        div.style.whiteSpace = 'pre-line';
+        div.textContent = t.mgPrompts[3](curQ.seqStr);
+        vis.appendChild(div);
+      }
+
+      const qo = el.querySelector('#mgOpts');
+      qo.innerHTML = '';
+      const optionTexts = curQ.type === 'flag'
+        ? curQ.choiceObjs.map(c => c.names[GAME.lang] || c.names.ko)
+        : curQ.opts;
+
+      optionTexts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt' + (i === idx ? ' on' : '');
+        b.innerHTML = `<b>${'①②③④'[i]}</b><span>${optText}</span>`;
+        b.onclick = () => {
+          if (locked) return;
+          idx = i;
+          updateSelect();
+          checkAnswer(i);
+        };
+        qo.appendChild(b);
+      });
+    }
+
+    function updateSelect() {
+      el.querySelectorAll('.opt').forEach((b, i) => b.classList.toggle('on', i === idx));
+    }
+
+    async function checkAnswer(choiceIdx) {
+      locked = true;
+      const btns = [...el.querySelectorAll('.opt')];
+      if (choiceIdx === curQ.ansIdx) {
+        btns[choiceIdx].classList.add('ok');
+        SFX.ok();
+        solved++;
+        renderDots();
+        await sleep(360);
+        if (solved >= reqCount) {
+          cleanup();
+          res(true);
+        } else {
+          curQ = generateMiniGameQuestion(stageId);
+          idx = 0;
+          locked = false;
+          renderQuestion();
+        }
+      } else {
+        btns[choiceIdx].classList.add('ng');
+        btns[curQ.ansIdx].classList.add('ok');
+        SFX.no();
+        await sleep(650);
+        cleanup();
+        res(false);
+      }
+    }
+
+    function cleanup() {
+      GAME.activeLangRefresh = null;
+      off();
+      el.remove();
+    }
+
+    GAME.activeLangRefresh = renderQuestion;
+
+    const off = pushHandler(a => {
+      if (locked) return;
+      if (a === 'up' && idx >= 2) { idx -= 2; updateSelect(); SFX.mv(); }
+      else if (a === 'down' && idx < 2) { idx += 2; updateSelect(); SFX.mv(); }
+      else if (a === 'left' && idx % 2 === 1) { idx--; updateSelect(); SFX.mv(); }
+      else if (a === 'right' && idx % 2 === 0) { idx++; updateSelect(); SFX.mv(); }
+      else if (['1', '2', '3', '4'].includes(a)) { idx = Number(a) - 1; updateSelect(); checkAnswer(idx); }
+      else if (a === 'a') checkAnswer(idx);
+    });
+
+    renderQuestion();
+  });
+}
+
+// ================== 12. 세 채의 집 이벤트 (안내소 / 연구소 / 회복실) ==================
 function selectCleanmon() {
   return new Promise(res => {
     const el = document.createElement('div'); el.className = 'panel box';
@@ -1826,7 +2491,7 @@ function selectCleanmon() {
       off(); el.remove(); SFX.sel();
       const base = CLEANMON_BASE[idx];
       GAME.monIdx = idx;
-      GAME.mon = { id: base.id, lvl: 5, maxhp: base.hp, hp: base.hp, atk: base.atk };
+      GAME.mon = { id: base.id, lvl: 5, maxhp: 100, hp: 100, atk: base.atk };
       syncPositions();
       res();
     }
@@ -1852,11 +2517,40 @@ async function interactNPC(npc) {
       SFX.ok();
       await say(T().researcherGot(T().cleanmons[GAME.monIdx].name));
     } else {
-      GAME.mon.hp = GAME.mon.maxhp;
-      GAME.potions = 5;
       syncPositions();
-      SFX.heal();
       await say(T().researcherHeal(T().cleanmons[GAME.monIdx].name));
+    }
+    hideTb();
+  } else if (npc.role === 'healer') {
+    if (!GAME.mon) {
+      await say(T().healerNeedMon);
+      hideTb();
+      return;
+    }
+    // 회복실에 와도 자동으로 HP를 100점으로 채우지 않고, 최대 2개까지 회복약을 획득해 직접 사용하도록 제한
+    if (GAME.potions >= 2) {
+      await say(T().healerMaxPotion);
+      hideTb();
+      return;
+    }
+    const curStage = getCurrentStage();
+    const req = HEAL_STAGE_REQ[curStage];
+    await say(T().healerMenuAsk(curStage + 1, req, GAME.potions), { wait: false, half: true });
+    const choice = await choose(() => [
+      T().healerPlayBtn(T().mgTitles[curStage], req),
+      T().healerExitBtn
+    ], { cls: 'battle' });
+
+    if (choice === 0) {
+      hideTb();
+      const won = await playHealingMiniGame(curStage);
+      if (won) {
+        GAME.potions = Math.min(2, GAME.potions + 1);
+        SFX.lvl();
+        await say(T().healerWin(GAME.potions));
+      } else {
+        await say(T().healerLose);
+      }
     }
     hideTb();
   } else if (npc.role === 'guard') {
@@ -1870,11 +2564,11 @@ async function interactNPC(npc) {
   }
 }
 
-// ================== 11. 배틀 퀴즈 시스템 ==================
+// ================== 13. 배틀 퀴즈 시스템 ==================
 function askStageQuiz(stageId, moveIdx) {
   const queue = GAME.stageQueues[stageId];
   const qIdx = queue[0];
-  const order = shuffle([0, 1, 2, 3]); // 0: 정답, 1~3: 오답
+  const order = shuffle([0, 1, 2, 3]);
 
   return new Promise(res => {
     const el = document.createElement('div'); el.className = 'quiz box';
@@ -1950,6 +2644,7 @@ function askStageQuiz(stageId, moveIdx) {
       answered = true; cancelAnimationFrame(raf);
       GAME.totalAttempts++;
       savedElapsed = (performance.now() - t0) / 1000;
+      GAME.totalQuizTimeSec += savedElapsed;
       savedOk = order[choiceIdx] === 0;
       savedCrit = savedOk && savedElapsed <= 8;
 
@@ -1961,8 +2656,11 @@ function askStageQuiz(stageId, moveIdx) {
 
       const currentIdx = queue.shift();
       if (savedOk) {
+        GAME.correctCount++;
+        GAME.quizScore += savedCrit ? 75 : 50;
         SFX.ok();
       } else {
+        GAME.quizScore -= 50;
         SFX.no();
         queue.push(currentIdx);
       }
@@ -2034,14 +2732,17 @@ async function startStageBattle(stageId) {
   GAME.battleStage = stageId;
   const meta = STAGE_META[stageId];
 
-  GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 10 + stageId * 3 };
+  // 전투 시작 시 기존 HP를 유지하여 회복실에 다녀온 후에도 직접 회복약을 사용해 HP를 채우도록 함
+  GAME.mon.maxhp = 100;
+  if (GAME.mon.hp <= 0) GAME.mon.hp = 10;
+
+  GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 40 };
   createHUD(); updateHUD();
 
   await say(T().battleIntro(
     T().maps[meta.mapKey],
     T().bosses[stageId].title,
-    T().bosses[stageId].name,
-    T().units[stageId]
+    T().bosses[stageId].name
   ));
 
   while (GAME.mon.hp > 0 && GAME.stageQueues[stageId].length > 0) {
@@ -2049,9 +2750,23 @@ async function startStageBattle(stageId) {
     const act = await choose(() => [T().actFight, T().actHeal(GAME.potions)], { cls: 'battle' });
 
     if (act === 1) {
-      if (GAME.potions <= 0) { await say(T().noPotion); continue; }
+      if (GAME.potions <= 0) {
+        hideTb();
+        const goHealRoom = await askMoveToHealingRoom();
+        if (goHealRoom) {
+          document.querySelectorAll('.stat').forEach(e => e.remove());
+          GAME.phase = 'world';
+          GAME.mapId = 'healhouse';
+          GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
+          await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+          hideTb();
+          toast(T().maps.healhouse);
+          return;
+        }
+        continue;
+      }
       GAME.potions--;
-      GAME.mon.hp = Math.min(GAME.mon.maxhp, GAME.mon.hp + 40);
+      GAME.mon.hp = Math.min(GAME.mon.maxhp, GAME.mon.hp + 50);
       SFX.heal(); updateHUD();
       await say(T().usedPotion(T().cleanmons[GAME.monIdx].name));
       continue;
@@ -2065,58 +2780,87 @@ async function startStageBattle(stageId) {
     if (qRes.ok) {
       await playSkillAnim(`${GAME.mon.id}_${mIdx}`, true, 540);
 
-      const baseDmg = qRes.crit ? 30 : 20;
-      const dmgPts = baseDmg * 10;
-      const spdPts = qRes.crit ? Math.max(20, Math.round((8 - qRes.elapsed) * 20)) : 0;
-      GAME.scoreDamage += dmgPts;
-      GAME.scoreSpeed += spdPts;
-
-      GAME.enemy.hp = remCount === 0 ? 0 : Math.max(remCount * 15, GAME.enemy.hp - baseDmg);
+      const earnedPts = qRes.crit ? 75 : 50;
+      GAME.enemy.hp = remCount * 20;
       GAME.fx = 'ehit'; qRes.crit ? SFX.crit() : SFX.hit();
       updateHUD();
       await sleep(320); GAME.fx = null;
-      await say(T().atkMsg(T().cleanmons[GAME.monIdx].name, T().cleanmons[GAME.monIdx].moves[mIdx], qRes.crit, dmgPts + spdPts));
+      await say(T().atkMsg(T().cleanmons[GAME.monIdx].name, T().cleanmons[GAME.monIdx].moves[mIdx], qRes.crit, earnedPts));
+      if (remCount === 0) break;
+
+      const cSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
+      await playSkillAnim(`${meta.sp}_${cSkillIdx}`, false, 540);
+      const counterDmg = 30;
+      GAME.mon.hp = Math.max(0, GAME.mon.hp - counterDmg);
+      GAME.fx = 'phit'; SFX.hit(); updateHUD();
+      await sleep(320); GAME.fx = null;
+      await say(T().enemyCounterAtk(
+        T().bosses[stageId].name,
+        T().bosses[stageId].skills[cSkillIdx],
+        counterDmg,
+        T().cleanmons[GAME.monIdx].name
+      ));
     } else {
       await say(T().missMsg);
+
+      const eSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
+      await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
+
+      const wrongDmg = 40;
+      GAME.mon.hp = Math.max(0, GAME.mon.hp - wrongDmg);
+      GAME.fx = 'phit'; SFX.hit(); updateHUD();
+      await sleep(320); GAME.fx = null;
+
+      await say(T().enemyAtk(
+        T().bosses[stageId].name,
+        T().bosses[stageId].skills[eSkillIdx],
+        wrongDmg,
+        T().cleanmons[GAME.monIdx].name
+      ));
     }
 
-    if (remCount === 0) break;
-
-    const eSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
-    await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
-
-    const eDmg = GAME.enemy.atk;
-    GAME.mon.hp = Math.max(0, GAME.mon.hp - eDmg);
-    GAME.fx = 'phit'; SFX.hit(); updateHUD();
-    await sleep(320); GAME.fx = null;
-    await say(T().enemyAtk(T().bosses[stageId].name, T().bosses[stageId].skills[eSkillIdx], eDmg, T().cleanmons[GAME.monIdx].name));
+    // 클린몬의 HP점수가 10점 이하(1~10점)가 되면 회복실로 이동하겠냐고 묻는 창 띄우기
+    if (GAME.mon.hp > 0 && GAME.mon.hp <= 10) {
+      hideTb();
+      const goHealRoom = await askMoveToHealingRoom();
+      if (goHealRoom) {
+        document.querySelectorAll('.stat').forEach(e => e.remove());
+        GAME.phase = 'world';
+        GAME.mapId = 'healhouse';
+        GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
+        await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+        hideTb();
+        toast(T().maps.healhouse);
+        return;
+      }
+    }
   }
 
   document.querySelectorAll('.stat').forEach(e => e.remove());
 
   if (GAME.mon.hp <= 0) {
     SFX.no();
-    GAME.mon.hp = GAME.mon.maxhp;
+    GAME.mon.hp = 10;
     GAME.phase = 'world';
+    GAME.mapId = 'healhouse';
+    GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
     await say(T().faintMsg(T().cleanmons[GAME.monIdx].name));
     hideTb();
+    toast(T().maps.healhouse);
     return;
   }
 
-  const stageHpBonus = GAME.mon.hp * 10;
-  GAME.stageHpScores[stageId] = stageHpBonus;
   GAME.stageCleared[stageId] = true;
+  GAME.potions = 0;
   syncPositions();
 
   GAME.mon.lvl += 3;
-  GAME.mon.maxhp += 15;
-  GAME.mon.hp = GAME.mon.maxhp;
-  GAME.potions += 2;
+  GAME.mon.maxhp = 100;
+  GAME.mon.hp = 100;
   SFX.lvl();
-  await say(T().stageWin(T().maps[meta.mapKey], T().bosses[stageId].name, GAME.mon.lvl, stageHpBonus));
+  await say(T().stageWin(T().maps[meta.mapKey], T().bosses[stageId].name, GAME.mon.lvl));
 
   if (stageId === 3) {
-    GAME.scorePotion = GAME.potions * 300;
     showHallOfFame();
   } else {
     GAME.phase = 'world';
@@ -2125,7 +2869,7 @@ async function startStageBattle(stageId) {
   }
 }
 
-// ================== 12. 명예의 전당 & 구글 스프레드시트 랭킹(TOP 50 모달) 화면 ==================
+// ================== 14. 명예의 전당 & 구글 스프레드시트 랭킹(TOP 50 모달) 화면 ==================
 async function openRankingModal(fallbackTop50, myEntry) {
   if (document.querySelector('.rank-modal')) return;
   SFX.sel();
@@ -2223,7 +2967,9 @@ async function openRankingModal(fallbackTop50, myEntry) {
 function showHallOfFame() {
   GAME.phase = 'hof';
   SFX.lvl();
-  const hpSum = GAME.stageHpScores.reduce((a, b) => a + b, 0);
+  const baseScore = 1000;
+  const timeBonus = getTimeBonus();
+  const totalSec = Math.max(1, Math.round(GAME.totalQuizTimeSec));
   const total = getTotalScore();
 
   const myEntry = {
@@ -2275,7 +3021,12 @@ function showHallOfFame() {
     el.querySelector('#hofSub').textContent = t.hofSub;
     el.querySelector('#hofPartner').textContent = t.hofPartner(monInfo.name, GAME.mon.lvl);
     el.querySelector('#hofTotal').textContent = t.hofTotalScore(total);
-    el.querySelector('#hofBreak').textContent = t.hofBreakdown(GAME.scoreDamage, GAME.scoreSpeed, hpSum, GAME.scorePotion);
+    el.querySelector('#hofBreak').textContent = t.hofBreakdown(
+      baseScore,
+      GAME.quizScore,
+      timeBonus,
+      totalSec
+    );
     el.querySelector('#rkBtnTitle').textContent = t.rankBtnTitle;
     el.querySelector('#rkBtnSub').textContent = t.rankBtnSub;
     el.querySelector('#replayBtn').textContent = t.replay;
@@ -2292,7 +3043,7 @@ function showHallOfFame() {
   el.querySelector('#replayBtn').onclick = () => location.reload();
 }
 
-// ================== 13. 월드 이동 & 상호작용 ==================
+// ================== 15. 월드 이동 & 상호작용 ==================
 function isWalkable(mapId, x, y) {
   const m = MAPS[mapId];
   if (x < 0 || y < 0 || x >= 15 || y >= 10) return false;
@@ -2381,7 +3132,7 @@ function stepWorld(dt) {
   }
 }
 
-// ================== 14. 레고 브릭 전용 그래픽 렌더러 ==================
+// ================== 16. 관산 클린 마을 & 실내 인테리어 렌더러 ==================
 function drawLegoStuds(x, y, w, h, baseCol, studCol) {
   ctx.fillStyle = baseCol;
   ctx.fillRect(x, y, w, h);
@@ -2405,8 +3156,12 @@ function drawLegoVillage(W, H, TS) {
   }
 
   drawLegoStuds(0, 64, W, H - 64, '#5ec258', '#49a844');
-  drawLegoStuds(0, 7 * TS, 10 * TS, TS, '#d8b778', '#bfa062');
-  drawLegoStuds(7 * TS, 0, TS, 9 * TS, '#d8b778', '#bfa062');
+  drawLegoStuds(0, 7 * TS, 6 * TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(9 * TS, 7 * TS, 6 * TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(7 * TS, 0, TS, 6 * TS, '#d8b778', '#bfa062');
+  drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(2 * TS, 6 * TS, TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(12 * TS, 6 * TS, TS, TS, '#d8b778', '#bfa062');
 
   const drawConifer = (tx, ty) => {
     const px = tx * TS, py = ty * TS;
@@ -2440,39 +3195,48 @@ function drawLegoVillage(W, H, TS) {
   ctx.fillStyle = '#6b4226'; ctx.fillRect(tx + 42, ty + 32, 14, 5);
   ctx.fillStyle = '#ff6b35'; ctx.beginPath(); ctx.arc(tx + 49, ty + 28, 5, 0, Math.PI * 2); ctx.fill();
 
-  const h1x = 1 * TS, h1y = 4 * TS, h1w = 5 * TS, h1h = 2 * TS;
+  // 1번 집: ① 안내소 (회복실과 동일한 3×2 타일 규격: x=1..3, y=4..5)
+  const h1x = 1 * TS, h1y = 4 * TS, h1w = 3 * TS, h1h = 2 * TS;
   ctx.fillStyle = '#ead8b1'; ctx.fillRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
   ctx.strokeStyle = '#5c4a2e'; ctx.lineWidth = 2; ctx.strokeRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
-  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(h1x + 2, h1y, h1w - 4, 20);
-  ctx.strokeRect(h1x + 2, h1y, h1w - 4, 20);
-  ctx.fillStyle = '#fff'; ctx.fillRect(h1x + 84, h1y + 4, 68, 12);
-  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(h1x + 118, h1y + 10, 4, 0, Math.PI * 2); ctx.fill();
-  for (let i = 0; i < 14; i++) {
-    ctx.fillStyle = i % 2 === 0 ? '#f76707' : '#fff9db';
-    ctx.fillRect(h1x + 6 + i * 16, h1y + 20, 16, 10);
-  }
-  [2 * TS + 8, 4 * TS + 8].forEach(dx => {
-    ctx.fillStyle = '#c92a2a'; ctx.fillRect(dx, h1y + 46, 32, 50);
-    ctx.strokeStyle = '#3b1010'; ctx.strokeRect(dx, h1y + 46, 32, 50);
-    ctx.fillStyle = '#a5d8ff'; ctx.fillRect(dx + 6, h1y + 52, 20, 18);
-  });
+  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(h1x + 2, h1y + 2, h1w - 4, 18);
+  ctx.strokeRect(h1x + 2, h1y + 2, h1w - 4, 18);
+  ctx.fillStyle = '#a5d8ff';
+  ctx.fillRect(h1x + 12, h1y + 30, 22, 18); ctx.strokeRect(h1x + 12, h1y + 30, 22, 18);
+  ctx.fillRect(h1x + h1w - 34, h1y + 30, 22, 18); ctx.strokeRect(h1x + h1w - 34, h1y + 30, 22, 18);
+  const d1x = 2 * TS + 8, d1y = 5 * TS + 2;
+  ctx.fillStyle = '#c92a2a'; ctx.fillRect(d1x, d1y, 32, 44);
+  ctx.strokeStyle = '#3b1010'; ctx.strokeRect(d1x, d1y, 32, 44);
+  ctx.fillStyle = '#a5d8ff'; ctx.fillRect(d1x + 6, d1y + 6, 20, 16);
 
-  const h2x = 9 * TS, h2y = 4 * TS, h2w = 5 * TS, h2h = 3 * TS;
-  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(h2x + 6, h2y + 24, h2w - 12, h2h - 24);
-  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(h2x + 6, h2y + 24, h2w - 12, h2h - 24);
-  ctx.fillStyle = '#d4b483'; ctx.fillRect(h2x + 4, h2y + 2, h2w - 8, 24);
-  for (let rx = h2x + 8; rx < h2x + h2w - 14; rx += 18) {
-    ctx.fillStyle = '#b08954'; ctx.beginPath(); ctx.arc(rx + 8, h2y + 24, 7, 0, Math.PI); ctx.fill();
-  }
-  const d2x = 11 * TS + 6, d2y = 6 * TS - 6;
-  ctx.fillStyle = '#e9ecef'; ctx.beginPath(); ctx.roundRect(d2x - 6, d2y - 6, 48, 60, [22, 22, 0, 0]); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e64980'; ctx.beginPath(); ctx.roundRect(d2x, d2y, 36, 54, [16, 16, 0, 0]); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffd8e8'; ctx.fillRect(d2x + 8, d2y + 10, 20, 16);
+  // 2번 집: ② 연구소 (회복실과 동일한 3×2 타일 규격: x=11..13, y=4..5)
+  const h2x = 11 * TS, h2y = 4 * TS, h2w = 3 * TS, h2h = 2 * TS;
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
+  ctx.fillStyle = '#7048e8'; ctx.fillRect(h2x + 2, h2y + 2, h2w - 4, 18);
+  ctx.strokeRect(h2x + 2, h2y + 2, h2w - 4, 18);
+  ctx.fillStyle = '#d0ebff';
+  ctx.fillRect(h2x + 12, h2y + 30, 22, 18); ctx.strokeRect(h2x + 12, h2y + 30, 22, 18);
+  ctx.fillRect(h2x + h2w - 34, h2y + 30, 22, 18); ctx.strokeRect(h2x + h2w - 34, h2y + 30, 22, 18);
+  const d2x = 12 * TS + 8, d2y = 5 * TS + 2;
+  ctx.fillStyle = '#e64980'; ctx.fillRect(d2x, d2y, 32, 44);
+  ctx.strokeStyle = '#6b1032'; ctx.strokeRect(d2x, d2y, 32, 44);
+  ctx.fillStyle = '#ffd8e8'; ctx.fillRect(d2x + 6, d2y + 6, 20, 16);
 
-  const px7 = 7 * TS + 24, py6 = 6 * TS + 28;
-  ctx.fillStyle = '#fff'; ctx.fillRect(px7 - 2, py6 - 20, 4, 24);
-  ctx.fillStyle = '#f06595'; ctx.beginPath(); ctx.arc(px7, py6 - 18, 18, Math.PI, 0); ctx.fill();
-  ctx.strokeStyle = '#a61e4d'; ctx.stroke();
+  // 3번 집: ③ 회복실 (3×2 타일 규격: x=6..8, y=6..7)
+  const h3x = 6 * TS, h3y = 6 * TS, h3w = 3 * TS, h3h = 2 * TS;
+  ctx.fillStyle = '#fff5f5'; ctx.fillRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
+  ctx.strokeStyle = '#c92a2a'; ctx.lineWidth = 2; ctx.strokeRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
+  ctx.fillStyle = '#fa5252'; ctx.fillRect(h3x + 2, h3y + 2, h3w - 4, 18);
+  ctx.strokeRect(h3x + 2, h3y + 2, h3w - 4, 18);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(h3x + h3w / 2 - 3, h3y + 4, 6, 14);
+  ctx.fillRect(h3x + h3w / 2 - 7, h3y + 8, 14, 6);
+  const d3x = 7 * TS + 8, d3y = 7 * TS + 2;
+  ctx.fillStyle = '#2f9e44'; ctx.fillRect(d3x, d3y, 32, 44);
+  ctx.strokeStyle = '#1b5e2a'; ctx.strokeRect(d3x, d3y, 32, 44);
+  ctx.fillStyle = '#d3f9d8'; ctx.fillRect(d3x + 6, d3y + 6, 20, 16);
+
   const bx = 12 * TS + 8, by = 7 * TS + 28;
   ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.arc(bx + 6, by + 10, 7, 0, Math.PI * 2); ctx.stroke();
@@ -2487,6 +3251,10 @@ function drawLegoHouse1(W, H, TS) {
   ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
   drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#fcc419', '#e0a800');
 
+  ctx.fillStyle = '#c92a2a';
+  ctx.beginPath(); ctx.roundRect(4.5 * TS, 4.3 * TS, 6 * TS, 3.2 * TS, 14); ctx.fill();
+  ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 3; ctx.stroke();
+
   ctx.fillStyle = '#8c5327'; ctx.fillRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
   ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
   ['#e03131','#1c7ed6','#2f9e44','#fcc419','#7048e8','#f76707'].forEach((col, i) => {
@@ -2496,117 +3264,97 @@ function drawLegoHouse1(W, H, TS) {
   const fx = 3 * TS, fy = 1 * TS;
   ctx.fillStyle = '#f8f9fa'; ctx.fillRect(fx + 6, fy + 4, 3 * TS - 12, 2 * TS - 8);
   ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(fx + 6, fy + 4, 3 * TS - 12, 2 * TS - 8);
-  ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(fx + 72, fy + 22, 11, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = '#e03131'; ctx.fillRect(fx + 68, fy + 30, 8, 6);
   ctx.fillStyle = '#343a40'; ctx.fillRect(fx + 32, fy + 48, 80, 36);
   ctx.fillStyle = '#ff922b'; ctx.beginPath(); ctx.arc(fx + 72, fy + 70, 14, Math.PI, 0); ctx.fill();
 
-  const tx = 8 * TS + 48, ty = 1 * TS + 8;
-  ctx.fillStyle = '#2f9e44';
-  ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 34, ty + 74); ctx.lineTo(tx + 34, ty + 74); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#1b5e2a'; ctx.lineWidth = 2; ctx.stroke();
-  [[tx - 10, ty + 26, '#ffd43b'], [tx + 12, ty + 34, '#e03131'], [tx - 14, ty + 54, '#339af0'], [tx + 10, ty + 58, '#ffd43b']].forEach(([ox, oy, col]) => {
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
-  });
-  ctx.fillStyle = '#e03131'; ctx.fillRect(8 * TS + 8, 2 * TS + 24, 20, 18);
-  ctx.fillStyle = '#fcc419'; ctx.fillRect(8 * TS + 16, 2 * TS + 24, 4, 18);
-  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(9 * TS + 66, 2 * TS + 24, 20, 18);
-  ctx.fillStyle = '#fff'; ctx.fillRect(9 * TS + 74, 2 * TS + 24, 4, 18);
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(8.3 * TS, 0.35 * TS, 1.4 * TS, 0.65 * TS);
+  ctx.strokeStyle = '#d79a18'; ctx.lineWidth = 2.5; ctx.strokeRect(8.3 * TS, 0.35 * TS, 1.4 * TS, 0.65 * TS);
+  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(9 * TS, 0.68 * TS, 9, 0, Math.PI * 2); ctx.fill();
 
-  const sx1 = 1 * TS + 6, sy1 = 5 * TS + 6;
-  ctx.fillStyle = '#1c7ed6'; ctx.fillRect(sx1, sy1, 34, 84);
-  ctx.fillStyle = '#1864ab'; ctx.fillRect(sx1, sy1, 10, 84);
-  ctx.strokeStyle = '#0b2e59'; ctx.strokeRect(sx1, sy1, 34, 84);
-  ctx.fillStyle = '#f8f9fa'; ctx.beginPath(); ctx.arc(2 * TS + 22, 6 * TS, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(2 * TS + 22, 6 * TS, 5, 0, Math.PI * 2); ctx.fill();
-
-  const cx = 6.5 * TS, cy = 6 * TS;
-  ctx.strokeStyle = '#495057'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#dee2e6'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
-  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = '#e03131'; ctx.fillRect(cx - 48, cy - 12, 16, 22);
-  ctx.fillStyle = '#2f9e44'; ctx.fillRect(cx + 32, cy - 10, 16, 20);
-
-  const px = 10 * TS + 6, py = 7 * TS + 6;
-  ctx.fillStyle = '#d9480f'; ctx.fillRect(px + 6, py + 18, 24, 18);
-  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(px + 18, py + 12, 12, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f06595'; ctx.beginPath(); ctx.arc(px + 14, py + 8, 4, 0, Math.PI * 2); ctx.arc(px + 23, py + 10, 4, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fcc419'; ctx.fillRect(11 * TS + 4, py + 6, 38, 30);
-  ctx.strokeStyle = '#5c3a21'; ctx.strokeRect(11 * TS + 4, py + 6, 38, 30);
-
-  const sx = 12 * TS + 4, sy = 1 * TS;
-  for (let step = 0; step < 8; step++) {
-    ctx.fillStyle = step % 2 === 0 ? '#e03131' : '#c92a2a';
-    ctx.fillRect(sx, sy + step * 28, 2 * TS - 8, 28);
-    ctx.strokeStyle = '#5c1414'; ctx.lineWidth = 1.5;
-    ctx.strokeRect(sx, sy + step * 28, 2 * TS - 8, 28);
+  ctx.fillStyle = '#8c5327'; ctx.fillRect(12 * TS + 4, 1 * TS + 4, 2 * TS - 8, 5 * TS - 8);
+  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(12 * TS + 4, 1 * TS + 4, 2 * TS - 8, 5 * TS - 8);
+  for (let row = 0; row < 4; row++) {
+    ['#e03131','#1c7ed6','#fcc419','#2f9e44','#7048e8'].forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(12 * TS + 12 + i * 14, 1 * TS + 14 + row * 54, 11, 34);
+    });
   }
+
+  ctx.fillStyle = '#1c7ed6';
+  ctx.beginPath(); ctx.roundRect(1 * TS + 6, 5 * TS + 6, 2 * TS - 12, 2 * TS - 12, 10); ctx.fill();
+  ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#4dabf7'; ctx.fillRect(1 * TS + 12, 5 * TS + 12, 14, 2 * TS - 24);
+
+  const tblX = 5 * TS + 8, tblY = 5 * TS + 6, tblW = 5 * TS - 16, tblH = TS - 10;
+  ctx.fillStyle = '#a66e3e'; ctx.beginPath(); ctx.roundRect(tblX, tblY, tblW, tblH, 8); ctx.fill();
+  ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(tblX + 26, tblY + 8, 32, 22); ctx.strokeRect(tblX + 26, tblY + 8, 32, 22);
+  ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(tblX + 115, tblY + 19, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(tblX + 165, tblY + 19, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#495057'; ctx.fillRect(10 * TS + 16, 7 * TS + 24, 16, 16);
+  ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(10 * TS + 24, 7 * TS + 16, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c92a2a'; ctx.fillRect(11 * TS + 10, 7 * TS + 20, 26, 22);
+  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(11 * TS + 23, 7 * TS + 14, 14, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawLegoHouse2(W, H, TS) {
-  drawLegoStuds(0, 0, W, H, '#9c5a2b', '#82481f');
-  ctx.fillStyle = '#e6d3a7';
+  drawLegoStuds(0, 0, W, H, '#e9ecef', '#ced4da');
+  ctx.fillStyle = '#3b5bdb';
   ctx.fillRect(0, 0, W, TS); ctx.fillRect(0, 0, TS, H); ctx.fillRect(W - TS, 0, TS, H);
   ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
   drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#339af0', '#1c7ed6');
 
-  ctx.fillStyle = '#5c3a21';
-  ctx.beginPath(); ctx.roundRect(7 * TS + 4, 8, TS - 8, TS + 20, [20, 20, 0, 0]); ctx.fill();
-  ctx.fillStyle = '#ffe8a3';
-  ctx.beginPath(); ctx.roundRect(7 * TS + 9, 13, TS - 18, TS + 10, [16, 16, 0, 0]); ctx.fill();
-
-  [3 * TS + 16, 10 * TS + 8].forEach(tx => {
-    ctx.fillStyle = '#c92a2a'; ctx.fillRect(tx, 16, 54, 58);
-    ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 2; ctx.strokeRect(tx + 4, 20, 46, 50);
-    ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(tx + 27, 45, 9, 0, Math.PI * 2); ctx.fill();
+  [1.5 * TS, 6.5 * TS, 11.5 * TS].forEach((cx, idx) => {
+    const colors = ['#f7931e', '#339af0', '#2f9e44'];
+    ctx.fillStyle = '#343a40'; ctx.fillRect(cx, 1 * TS + 4, 2 * TS, TS - 6);
+    ctx.fillStyle = '#a5d8ff'; ctx.fillRect(cx + 8, 1 * TS + 10, 2 * TS - 16, TS - 18);
+    ctx.fillStyle = colors[idx];
+    ctx.beginPath(); ctx.arc(cx + TS, 1 * TS + 26, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1e1e28'; ctx.lineWidth = 1.5; ctx.stroke();
   });
 
-  ctx.fillStyle = '#5c3a21'; ctx.fillRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 4);
-  ['#339af0','#fcc419','#e03131','#51cf66','#cc5de8'].forEach((col, i) => {
-    ctx.fillStyle = col; ctx.fillRect(1 * TS + 10 + i * 15, 1 * TS + 10, 11, 28);
+  const tblX = 6 * TS + 6, tblY = 2 * TS + 8, tblW = 3 * TS - 12, tblH = 2 * TS - 16;
+  ctx.fillStyle = '#f8f9fa'; ctx.beginPath(); ctx.roundRect(tblX, tblY, tblW, tblH, 8); ctx.fill();
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#d0ebff'; ctx.fillRect(tblX + 16, tblY + 14, 38, 26); ctx.strokeRect(tblX + 16, tblY + 14, 38, 26);
+  ctx.fillStyle = '#ff6b6b'; ctx.fillRect(tblX + 74, tblY + 16, 14, 24);
+  ctx.fillStyle = '#51cf66'; ctx.fillRect(tblX + 96, tblY + 16, 14, 24);
+
+  const compX = 10 * TS + 6, compY = 6 * TS + 6, compW = 4 * TS - 12, compH = 2 * TS - 12;
+  ctx.fillStyle = '#495057'; ctx.fillRect(compX, compY, compW, compH);
+  ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.strokeRect(compX, compY, compW, compH);
+  ctx.fillStyle = '#1864ab'; ctx.fillRect(compX + 12, compY + 10, 68, 42);
+  ctx.fillStyle = '#6ee0a1'; ctx.fillRect(compX + 18, compY + 18, 54, 6);
+  ctx.fillStyle = '#ffd43b'; ctx.fillRect(compX + 18, compY + 30, 38, 6);
+  ctx.fillStyle = '#1864ab'; ctx.fillRect(compX + 94, compY + 10, 68, 42);
+  ctx.fillStyle = '#ff8787'; ctx.beginPath(); ctx.arc(compX + 128, compY + 31, 12, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#8c5327'; ctx.fillRect(1 * TS + 4, 5 * TS + 4, 2 * TS - 8, 2 * TS - 8);
+  ctx.strokeStyle = '#3b1f0b'; ctx.strokeRect(1 * TS + 4, 5 * TS + 4, 2 * TS - 8, 2 * TS - 8);
+  ['#e03131','#fcc419','#339af0','#2f9e44'].forEach((col, i) => {
+    ctx.fillStyle = col; ctx.fillRect(1 * TS + 12 + i * 18, 5 * TS + 16, 12, 24);
   });
-  ctx.fillStyle = '#495057'; ctx.fillRect(1 * TS + 20, 2 * TS + 18, 8, 22);
-  ctx.fillStyle = '#fcc419'; ctx.beginPath(); ctx.moveTo(1 * TS + 10, 2 * TS + 20); ctx.lineTo(1 * TS + 38, 2 * TS + 20); ctx.lineTo(1 * TS + 32, 2 * TS + 4); ctx.lineTo(1 * TS + 16, 2 * TS + 4); ctx.closePath(); ctx.fill();
-
-  ctx.fillStyle = '#343a40'; ctx.fillRect(12 * TS + 4, 1 * TS + 6, 2 * TS - 8, TS - 4);
-  ctx.fillStyle = '#4dabf7'; ctx.fillRect(12 * TS + 10, 1 * TS + 10, 32, 22);
-  ctx.fillStyle = '#69db7c'; ctx.fillRect(12 * TS + 48, 1 * TS + 10, 32, 22);
-  ctx.fillStyle = '#a5d8ff'; ctx.fillRect(13 * TS + 10, 2 * TS + 4, 28, 38);
-  ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.strokeRect(13 * TS + 10, 2 * TS + 4, 28, 38);
-  ctx.fillStyle = '#38d9a9'; ctx.beginPath(); ctx.arc(13 * TS + 24, 2 * TS + 24, 8, 0, Math.PI * 2); ctx.fill();
-
-  const tblX = 6 * TS + 10, tblY = 2 * TS + 10, tblW = 3 * TS - 20, tblH = 2 * TS - 20;
-  ctx.fillStyle = '#6b3e1d'; ctx.fillRect(tblX, tblY, tblW, tblH);
-  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(tblX, tblY, tblW, tblH);
-  ctx.fillStyle = '#fcc419'; ctx.beginPath(); ctx.arc(tblX + 36, tblY + 26, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(tblX + 68, tblY + 22, 14, 16);
-
-  ctx.fillStyle = '#5c3a21'; ctx.fillRect(1 * TS + 4, 5 * TS + 8, 2 * TS - 8, TS - 14);
-  ctx.fillStyle = '#fcc419'; ctx.fillRect(1 * TS + 14, 5 * TS + 12, 16, 16);
-  ctx.fillStyle = '#e03131'; ctx.fillRect(1 * TS + 44, 5 * TS + 12, 16, 16);
-
-  ctx.fillStyle = '#5c3a21'; ctx.fillRect(12 * TS + 4, 5 * TS + 8, 2 * TS - 8, TS - 14);
-  ctx.fillStyle = '#37b24d'; ctx.beginPath(); ctx.arc(12 * TS + 24, 5 * TS + 18, 12, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#339af0'; ctx.fillRect(13 * TS + 10, 5 * TS + 12, 20, 18);
-
-  const chX = 10 * TS + 16, chY = 6 * TS + 10, chS = 80;
-  ctx.fillStyle = '#e03131';
-  ctx.fillRect(chX - 16, chY + 10, 14, 60);
-  ctx.fillRect(chX + chS + 2, chY + 10, 14, 60);
-  ctx.fillRect(chX + 12, chY - 12, 56, 10);
-  for (let r = 0; r < 4; r++) {
-    for (let c = 0; c < 4; c++) {
-      ctx.fillStyle = (r + c) % 2 === 0 ? '#f8f9fa' : '#212529';
-      ctx.fillRect(chX + c * 20, chY + r * 20, 20, 20);
-    }
-  }
-  ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.strokeRect(chX, chY, chS, chS);
 }
 
-// ================== 15. 메인 렌더링 루프 ==================
+function drawLegoHealHouse(W, H, TS) {
+  drawLegoStuds(0, 0, W, H, '#fff5f5', '#ffe3e3');
+  ctx.fillStyle = '#e03131';
+  ctx.fillRect(0, 0, W, TS); ctx.fillRect(0, 0, TS, H); ctx.fillRect(W - TS, 0, TS, H);
+  ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
+  drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#51cf66', '#2f9e44');
+
+  [[2 * TS, 1 * TS], [11 * TS, 1 * TS], [2 * TS, 5 * TS], [11 * TS, 5 * TS]].forEach(([bx, by]) => {
+    ctx.fillStyle = '#4dabf7'; ctx.fillRect(bx + 6, by + 6, 2 * TS - 12, 2 * TS - 12);
+    ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.strokeRect(bx + 6, by + 6, 2 * TS - 12, 2 * TS - 12);
+    ctx.fillStyle = '#fff'; ctx.fillRect(bx + 14, by + 12, 2 * TS - 28, 18);
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(bx + TS - 3, by + 40, 6, 18);
+    ctx.fillRect(bx + TS - 9, by + 46, 18, 6);
+  });
+}
+
+// ================== 17. 메인 렌더링 루프 ==================
 let lastTime = performance.now();
 function render(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -2623,14 +3371,21 @@ function render(now) {
 
     if (m.legoStyle === 'village') {
       drawLegoVillage(W, H, TS);
-      ctx.fillStyle = 'rgba(30,30,45,0.85)';
-      ctx.fillRect(96, 164, 112, 22); ctx.fillRect(468, 164, 112, 22);
+      ctx.fillStyle = 'rgba(30,30,45,0.88)';
+      ctx.fillRect(64, 164, 112, 22);
+      ctx.fillRect(544, 164, 112, 22);
+      ctx.fillRect(304, 260, 112, 22);
       ctx.fillStyle = '#ffd84a'; ctx.font = 'bold 12px "Nanum Gothic Coding", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(t.sign1, 152, 179); ctx.fillText(t.sign2, 524, 179);
+      ctx.fillText(t.sign1, 120, 179);
+      ctx.fillText(t.sign2, 600, 179);
+      ctx.fillStyle = '#ff8787';
+      ctx.fillText(t.sign3, 360, 275);
     } else if (m.legoStyle === 'house1') {
       drawLegoHouse1(W, H, TS);
     } else if (m.legoStyle === 'house2') {
       drawLegoHouse2(W, H, TS);
+    } else if (m.legoStyle === 'healhouse') {
+      drawLegoHealHouse(W, H, TS);
     } else {
       for (let y = 0; y < 10; y++) {
         for (let x = 0; x < 15; x++) {
@@ -2676,7 +3431,9 @@ function render(now) {
     ctx.fillText(`🏆 ${t.scoreHud(totalScore)}`, W - 14, 21);
 
     ctx.fillStyle = '#fff';
-    const infoTxt = GAME.mon ? `${GAME.studentId} ${GAME.studentName} | ${t.cleanmons[GAME.monIdx].name} HP:${GAME.mon.hp}/${GAME.mon.maxhp}` : `${GAME.studentId} ${GAME.studentName}`;
+    const infoTxt = GAME.mon
+      ? `${GAME.studentId} ${GAME.studentName} | ${t.cleanmons[GAME.monIdx].name} HP:${GAME.mon.hp}/${GAME.mon.maxhp} 🧪${GAME.potions}`
+      : `${GAME.studentId} ${GAME.studentName}`;
     ctx.fillText(infoTxt, W - 150, 21);
 
   } else if (GAME.phase === 'battle' && GAME.enemy && GAME.mon) {
