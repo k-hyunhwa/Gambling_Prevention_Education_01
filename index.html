@@ -2732,10 +2732,17 @@ async function startStageBattle(stageId) {
   GAME.battleStage = stageId;
   const meta = STAGE_META[stageId];
 
+  // 회복실 다녀오기 전에 이미 정답을 맞힌 문제는 제외하고 남은 문제 큐(GAME.stageQueues[stageId])를 그대로 유지
+  if (!GAME.stageQueues[stageId] || GAME.stageQueues[stageId].length === 0) {
+    GAME.stageQueues[stageId] = [0, 1, 2, 3, 4];
+  }
+  const initialRemCount = GAME.stageQueues[stageId].length;
+
   // 전투 시작 시 기존 HP를 유지하여 회복실에 다녀온 후에도 직접 회복약을 사용해 HP를 채우도록 함
   GAME.mon.maxhp = 100;
   if (GAME.mon.hp <= 0) GAME.mon.hp = 10;
 
+  // 보스 몬스터 HP는 전투를 다시 시작할 때마다 100점으로 초기화
   GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 40 };
   createHUD(); updateHUD();
 
@@ -2781,7 +2788,7 @@ async function startStageBattle(stageId) {
       await playSkillAnim(`${GAME.mon.id}_${mIdx}`, true, 540);
 
       const earnedPts = qRes.crit ? 75 : 50;
-      GAME.enemy.hp = remCount * 20;
+      GAME.enemy.hp = Math.round((remCount / initialRemCount) * 100);
       GAME.fx = 'ehit'; qRes.crit ? SFX.crit() : SFX.hit();
       updateHUD();
       await sleep(320); GAME.fx = null;
