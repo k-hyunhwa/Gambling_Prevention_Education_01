@@ -321,8 +321,18 @@ const I18N = {
     guideLines: [
       '【안내원의 모험 규칙 설명】\n이 모험은 총 4단계로 구성되어 있어요!\n① 유혹의 숲 → ② 거짓말의 동굴 → ③ 빚더미 폐허 → ④ 헬프라인 타워',
       '클린몬의 HP는 100점으로 시작해요! 문제를 맞히면 보스의 반격으로 -30, 틀리면 -40의 피해를 입으며, HP가 10점 이하가 되거나 회복약(0)을 누르면 [회복실로 이동하시겠습니까?] 창이 나타나요!',
-      '※ 각 단계에서 얻은 회복약은 다음 단계로 넘어가면 0개로 초기화돼요!\n1단계: 구구단(5) | 2단계: 그림 영어단어(4) | 3단계: 세계국기(3) | 4단계: 숫자규칙(3)'
+      '※ 각 단계에서 얻은 회복약은 다음 단계로 넘어가면 0개로 초기화돼요!\n1단계: 구구단(5) | 2단계: 그림 영어단어(4) | 3단계: 세계국기(3) | 4단계: 숫자규칙(3)',
+      '【숨은 동물 찾기 보너스!】\n관산 클린 마을(5), 유혹의 숲(3), 거짓말의 동굴(3), 빚더미 폐허(3), 헬프라인 타워(햄스터, 판다, 독수리)에 숨어 있는 총 17마리 동물들을 찾아 말을 걸면 마리당 보너스 +30점을 획득할 수 있답니다!'
     ],
+    animals: ['토끼', '다람쥐', '여우', '참새', '너구리', '두더지', '사슴', '개구리', '박쥐', '미어캣', '원숭이', '카피바라', '앵무새', '백조', '햄스터', '판다', '독수리'],
+    animalPlaces: [
+      '마을 나무 뒤', '마을 텐트 옆', '① 안내소 내부', '② 연구소 내부', '③ 회복실 내부',
+      '유혹의 숲 왼쪽 오두막 근처', '유혹의 숲 오른쪽 위 오두막 근처', '유혹의 숲 오른쪽 아래 오두막 근처',
+      '거짓말의 동굴 보물상자 근처', '거짓말의 동굴 작은 연못 근처', '거짓말의 동굴 나무토막 근처',
+      '빚더미 폐허 무너진 집 근처', '빚더미 폐허 무너진 고층빌딩 근처', '빚더미 폐허 무너진 다리 근처',
+      '헬프라인 타워 나무 오두막집 근처', '헬프라인 타워 헬기 착륙장 근처', '헬프라인 타워 케이블카 근처'
+    ],
+    animalFound: (nm, place, cnt) => `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n보너스 점수 +30점 획득! (발견한 동물: ${cnt}/17마리)`,
     starterTitle: '함께할 파트너 클린몬을 선택하세요!',
     starterFoot: '클린몬을 선택해야 유혹의 숲으로 갈 수 있어요',
     cleanmons: [
@@ -390,7 +400,7 @@ const I18N = {
     hofSub: '관산중학교 도박예방 대모험 최종 결과',
     hofPartner: (nm, lv) => `파트너: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `총점: ${s.toLocaleString()}점`,
-    hofBreakdown: (base, quiz, timeBonus, sec) => `• 기본 점수: ${base}점 | 퀴즈 점수: ${quiz >= 0 ? '+' + quiz : quiz}점\n• 풀이 시간(${sec}초) 보너스: +${timeBonus}점`,
+    hofBreakdown: (base, quiz, bonus, timeBonus, sec) => `• 기본: ${base}점 | 퀴즈: ${quiz >= 0 ? '+' + quiz : quiz}점 | 숨은동물: +${bonus}점\n• 풀이 시간(${sec}초) 보너스: +${timeBonus}점`,
     rankBtnTitle: '랭킹 확인',
     rankBtnSub: '실시간 순위 (TOP 50)',
     rankModalTitle: '🏆 관산중 학생 실시간 랭킹 (상위 50위)',
@@ -453,8 +463,18 @@ const I18N = {
     guideLines: [
       '【Guide\'s Rules】\n4 Stages: ① Forest → ② Cave → ③ Ruins → ④ Helpline Tower!',
       'Cleanmon starts with 100 HP! Correct answers take -30 counter damage, wrong answers take -40 damage. At ≤10 HP or clicking Potion(0), you can move to the [Healing House]!',
-      '※ Potions reset to 0 when moving to the next stage!\nStage 1: Multiplication (5) | Stage 2: Picture English (4) | Stage 3: Flags (3) | Stage 4: Patterns (3)'
+      '※ Potions reset to 0 when moving to the next stage!\nStage 1: Multiplication (5) | Stage 2: Picture English (4) | Stage 3: Flags (3) | Stage 4: Patterns (3)',
+      '【Hidden Animals Bonus!】\nFind 17 hidden animals across Gwansan Village (5), Forest (3), Cave (3), Ruins (3), and Helpline Tower (Hamster, Panda, Eagle) for +30 bonus points each!'
     ],
+    animals: ['Rabbit', 'Squirrel', 'Fox', 'Sparrow', 'Raccoon', 'Mole', 'Deer', 'Frog', 'Bat', 'Meerkat', 'Monkey', 'Capybara', 'Parrot', 'Swan', 'Hamster', 'Panda', 'Eagle'],
+    animalPlaces: [
+      'behind the Village Tree', 'beside the Village Tent', 'inside ① Info House', 'inside ② Lab', 'inside ③ Healing House',
+      'near the left cabin in Forest of Temptation', 'near the upper-right cabin in Forest of Temptation', 'near the lower-right cabin in Forest of Temptation',
+      'near the Treasure Chest in Cave of Lies', 'near the Small Pond in Cave of Lies', 'near the Stacked Logs in Cave of Lies',
+      'near the Collapsed House in Ruins of Debt', 'near the Ruined Skyscraper in Ruins of Debt', 'near the Broken Bridge in Ruins of Debt',
+      'near the Wooden Cabin at Helpline Tower', 'near the Helipad at Helpline Tower', 'near the Cable Car at Helpline Tower'
+    ],
+    animalFound: (nm, place, cnt) => `Awesome! You found a cute 【${nm}】 ${place}!\n+30 Bonus Points! (Found: ${cnt}/17)`,
     starterTitle: 'Choose Your Partner Cleanmon!',
     starterFoot: 'You need a Cleanmon to enter the Forest',
     cleanmons: [
@@ -510,7 +530,7 @@ const I18N = {
     hofSub: 'Gwansan Middle School Final Result',
     hofPartner: (nm, lv) => `Partner: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Total: ${s.toLocaleString()} pts`,
-    hofBreakdown: (base, quiz, timeBonus, sec) => `• Base: ${base} | Quiz: ${quiz >= 0 ? '+' + quiz : quiz}\n• Time(${sec}s) Bonus: +${timeBonus}`,
+    hofBreakdown: (base, quiz, bonus, timeBonus, sec) => `• Base: ${base} | Quiz: ${quiz >= 0 ? '+' + quiz : quiz} | Animals: +${bonus}\n• Time(${sec}s) Bonus: +${timeBonus}`,
     rankBtnTitle: 'Check Ranking',
     rankBtnSub: 'Live Ranking (TOP 50)',
     rankModalTitle: '🏆 LIVE STUDENT RANKING (TOP 50)',
@@ -573,8 +593,18 @@ const I18N = {
     guideLines: [
       '【引导员的冒险规则】\n共4个阶段：① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔！',
       '洁净怪兽初始HP为100点！答对受首领反击-30点，答错受-40点伤害；当HP≤10点或点击恢复药(0)时，会弹出【要前往恢复室吗？】提示窗！',
-      '※ 进入下一阶段时恢复药数量会清零！\n第1阶段：乘法(5) | 第2阶段：看图猜英语(4) | 第3阶段：国旗(3) | 第4阶段：数字规律(3)'
+      '※ 进入下一阶段时恢复药数量会清零！\n第1阶段：乘法(5) | 第2阶段：看图猜英语(4) | 第3阶段：国旗(3) | 第4阶段：数字规律(3)',
+      '【寻找隐藏小动物奖励！】\n冠山洁净村(5)、诱惑之森(3)、谎言洞窟(3)、债务废墟(3)和求助热线塔(仓鼠、熊猫、老鹰)共藏着17只小动物！靠近并对话每只可获得+30奖励分！'
     ],
+    animals: ['兔子', '松鼠', '狐狸', '麻雀', '浣熊', '鼹鼠', '小鹿', '青蛙', '蝙蝠', '狐獴', '猴子', '水豚', '鹦鹉', '天鹅', '仓鼠', '熊猫', '老鹰'],
+    animalPlaces: [
+      '村里的树后', '村里的帐篷旁', '① 指南屋内部', '② 研究所内部', '③ 恢复室内部',
+      '诱惑之森左侧木屋旁', '诱惑之森右上木屋旁', '诱惑之森右下木屋旁',
+      '谎言洞窟宝箱旁', '谎言洞窟小池塘旁', '谎言洞窟木头堆旁',
+      '债务废墟倒塌房屋旁', '债务废墟倒塌摩天大楼旁', '债务废墟断桥旁',
+      '求助热线塔木屋旁', '求助热线塔直升机停机坪旁', '求助热线塔缆车旁'
+    ],
+    animalFound: (nm, place, cnt) => `哇！找到了藏在${place}的可爱【${nm}】！\n获得 +30 奖励分！（已找到：${cnt}/17只）`,
     starterTitle: '请选择你的伙伴洁净怪兽！',
     starterFoot: '选择伙伴后才能前往诱惑之森',
     cleanmons: [
@@ -630,7 +660,7 @@ const I18N = {
     hofSub: '冠山中学预防赌博大冒险最终成绩',
     hofPartner: (nm, lv) => `伙伴: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `总分: ${s.toLocaleString()}分`,
-    hofBreakdown: (base, quiz, timeBonus, sec) => `• 基础分: ${base}分 | 答题分: ${quiz >= 0 ? '+' + quiz : quiz}分\n• 用时(${sec}秒)奖励: +${timeBonus}分`,
+    hofBreakdown: (base, quiz, bonus, timeBonus, sec) => `• 基础: ${base} | 答题: ${quiz >= 0 ? '+' + quiz : quiz} | 动物: +${bonus}\n• 用时(${sec}秒)奖励: +${timeBonus}分`,
     rankBtnTitle: '查看排名',
     rankBtnSub: '实时排行榜 (前50名)',
     rankModalTitle: '🏆 冠山中学学生实时排行榜 (前50名)',
@@ -693,8 +723,18 @@ const I18N = {
     guideLines: [
       '【Правила от Гида】\n4 этапа: ① Лес → ② Пещера → ③ Руины → ④ Башня 1336!',
       'Начальное HP Клинмона — 100! За верный ответ босс наносит -30 урона, за ошибку — -40. При HP ≤ 10 или нажатии Зелье(0) можно перейти в [Медпункт]!',
-      '※ При переходе на следующий этап зелья сбрасываются до 0!\nЭтап 1: Умножение(5) | Этап 2: Англ. слова(4) | Этап 3: Флаги(3) | Этап 4: Ряды(3)'
+      '※ При переходе на следующий этап зелья сбрасываются до 0!\nЭтап 1: Умножение(5) | Этап 2: Англ. слова(4) | Этап 3: Флаги(3) | Этап 4: Ряды(3)',
+      '【Бонус за поиск животных!】\nВ деревне (5), Лесу (3), Пещере (3), Руинах (3) и Башне 1336 (Хомяк, Панда, Орел) спрятаны 17 зверьков! Найдите их и получите по +30 бонусных очков!'
     ],
+    animals: ['Кролик', 'Белка', 'Лиса', 'Воробей', 'Енот', 'Крот', 'Олененок', 'Лягушка', 'Летучая мышь', 'Сурикат', 'Обезьяна', 'Капибара', 'Попугай', 'Лебедь', 'Хомяк', 'Панда', 'Орел'],
+    animalPlaces: [
+      'за деревом в деревне', 'у палатки в деревне', 'внутри ① Инфо-дома', 'внутри ② Лаборатории', 'внутри ③ Медпункта',
+      'у левой хижины в Лесу Соблазнов', 'у верхней правой хижины в Лесу Соблазнов', 'у нижней правой хижины в Лесу Соблазнов',
+      'у сундука с сокровищами в Пещере Лжи', 'у маленького пруда в Пещере Лжи', 'у сложенных бревен в Пещере Лжи',
+      'у разрушенного дома в Руинах Долгов', 'у руин небоскреба в Руинах Долгов', 'у разрушенного моста в Руинах Долгов',
+      'у деревянной хижины у Башни 1336', 'у вертолетной площадки у Башни 1336', 'у канатной дороги у Башни 1336'
+    ],
+    animalFound: (nm, place, cnt) => `Ура! Вы нашли милого зверька 【${nm}】 (${place})!\n+30 бонусных очков! (Найдено: ${cnt}/17)`,
     starterTitle: 'Выберите партнера Клинмона!',
     starterFoot: 'Без Клинмона нельзя войти в Лес Соблазнов',
     cleanmons: [
@@ -750,7 +790,7 @@ const I18N = {
     hofSub: 'Итоговый результат ученика',
     hofPartner: (nm, lv) => `Партнер: ${nm} (Lv.${lv})`,
     hofTotalScore: s => `Итого: ${s.toLocaleString()} очк.`,
-    hofBreakdown: (base, quiz, timeBonus, sec) => `• База: ${base} | Викторина: ${quiz >= 0 ? '+' + quiz : quiz}\n• Бонус времени(${sec}с): +${timeBonus}`,
+    hofBreakdown: (base, quiz, bonus, timeBonus, sec) => `• База: ${base} | Викторина: ${quiz >= 0 ? '+' + quiz : quiz} | Зверьки: +${bonus}\n• Бонус времени(${sec}с): +${timeBonus}`,
     rankBtnTitle: 'Рейтинг',
     rankBtnSub: 'Онлайн-таблица (ТОП-50)',
     rankModalTitle: '🏆 РЕЙТИНГ УЧЕНИКОВ В РЕАЛЬНОМ ВРЕМЕНИ (ТОП-50)',
@@ -1356,6 +1396,195 @@ function drawMonsterSprite(sp, back = false) {
   return monCache[key] = cvs;
 }
 
+// ================== 4-1. 숨은 동물 5종 스프라이트 렌더러 (토끼, 다람쥐, 여우, 참새, 너구리) ==================
+const animalCache = {};
+function drawHiddenAnimalSprite(kind) {
+  if (animalCache[kind]) return animalCache[kind];
+  const cvs = document.createElement('canvas');
+  cvs.width = 40; cvs.height = 40;
+  const c = cvs.getContext('2d');
+  c.lineJoin = 'round'; c.lineCap = 'round';
+
+  if (kind === 'rabbit') { // 0: 토끼
+    c.fillStyle = '#fff'; c.strokeStyle = '#343a40'; c.lineWidth = 1.5;
+    c.beginPath(); c.ellipse(15, 11, 3.2, 8, -0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(25, 11, 3.2, 8, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#ffa8a8';
+    c.beginPath(); c.ellipse(15, 11, 1.5, 5, -0.15, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(25, 11, 1.5, 5, 0.15, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(20, 26, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#1e1e28';
+    c.beginPath(); c.arc(17, 24, 1.4, 0, Math.PI * 2); c.arc(23, 24, 1.4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ff6b6b'; c.beginPath(); c.arc(20, 27, 1.6, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'squirrel') { // 1: 다람쥐
+    c.fillStyle = '#b85d19'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
+    c.beginPath(); c.ellipse(28, 22, 7, 11, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#d97724';
+    c.beginPath(); c.arc(17, 25, 8.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(13, 17, 2.5, 0, Math.PI * 2); c.arc(21, 17, 2.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff3bf'; c.beginPath(); c.arc(14, 27, 3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1e1e28'; c.beginPath(); c.arc(14, 23, 1.4, 0, Math.PI * 2); c.arc(20, 23, 1.4, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'fox') { // 2: 여우
+    c.fillStyle = '#f76707'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(11, 18); c.lineTo(13, 8); c.lineTo(18, 15); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(29, 18); c.lineTo(27, 8); c.lineTo(22, 15); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 24, 10, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.moveTo(11, 24); c.quadraticCurveTo(20, 33, 29, 24); c.quadraticCurveTo(20, 28, 11, 24); c.fill();
+    c.fillStyle = '#1e1e28';
+    c.beginPath(); c.arc(16, 22, 1.4, 0, Math.PI * 2); c.arc(24, 22, 1.4, 0, Math.PI * 2); c.arc(20, 26, 1.6, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'sparrow') { // 3: 참새
+    c.fillStyle = '#8c5a32'; c.strokeStyle = '#2b180a'; c.lineWidth = 1.5;
+    c.beginPath(); c.ellipse(20, 24, 9.5, 8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#f8f9fa'; c.beginPath(); c.arc(17, 25, 4.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#2b180a'; c.beginPath(); c.arc(14, 24, 2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fcc419'; c.beginPath(); c.moveTo(10, 22); c.lineTo(5, 24); c.lineTo(10, 26); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#1e1e28'; c.beginPath(); c.arc(14, 21, 1.4, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'raccoon') { // 4: 너구리
+    c.fillStyle = '#868e96'; c.strokeStyle = '#212529'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(13, 15, 3, 0, Math.PI * 2); c.arc(27, 15, 3, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 24, 10.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#212529';
+    c.beginPath(); c.roundRect(12, 20, 7, 5, 2); c.roundRect(21, 20, 7, 5, 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(16, 22.5, 1.3, 0, Math.PI * 2); c.arc(24, 22.5, 1.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(20, 26.5, 1.6, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'mole') { // 5: 두더지
+    c.fillStyle = '#8c5a32'; c.beginPath(); c.ellipse(20, 33, 13, 4, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#495057'; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(20, 23, 9.5, Math.PI, 0); c.lineTo(29.5, 32); c.lineTo(10.5, 32); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#ffa8a8'; c.beginPath(); c.ellipse(20, 24, 4.2, 3, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(15.5, 19.5, 1.4, 0, Math.PI * 2); c.arc(24.5, 19.5, 1.4, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#212529'; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(11, 23); c.lineTo(15, 24); c.moveTo(29, 23); c.lineTo(25, 24); c.stroke();
+  } else if (kind === 'deer') { // 6: 사슴
+    c.strokeStyle = '#6b4226'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(15, 15); c.lineTo(13, 7); c.moveTo(14, 11); c.lineTo(11, 10); c.stroke();
+    c.beginPath(); c.moveTo(25, 15); c.lineTo(27, 7); c.moveTo(26, 11); c.lineTo(29, 10); c.stroke();
+    c.fillStyle = '#d9822b'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
+    c.beginPath(); c.ellipse(11, 16, 3.5, 2, -0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(29, 16, 3.5, 2, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 23, 9.5, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff3bf';
+    c.beginPath(); c.arc(16, 17, 1.4, 0, Math.PI * 2); c.arc(24, 17, 1.4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1e1e28';
+    c.beginPath(); c.arc(16.5, 22, 1.4, 0, Math.PI * 2); c.arc(23.5, 22, 1.4, 0, Math.PI * 2); c.arc(20, 26.5, 1.7, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'frog') { // 7: 개구리
+    c.fillStyle = '#37b24d'; c.strokeStyle = '#1b5e2a'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(14, 15, 4.2, 0, Math.PI * 2); c.arc(26, 15, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 24, 11.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(14, 15, 2.3, 0, Math.PI * 2); c.arc(26, 15, 2.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(14, 15, 1.2, 0, Math.PI * 2); c.arc(26, 15, 1.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffa8a8';
+    c.beginPath(); c.arc(12, 24, 1.8, 0, Math.PI * 2); c.arc(28, 24, 1.8, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#1b5e2a'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(20, 24.5, 4.5, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+  } else if (kind === 'bat') { // 8: 박쥐
+    c.fillStyle = '#495057'; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(14, 21); c.quadraticCurveTo(4, 13, 3, 25); c.quadraticCurveTo(8, 23, 11, 27); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(26, 21); c.quadraticCurveTo(36, 13, 37, 25); c.quadraticCurveTo(32, 23, 29, 27); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#5f3dc4';
+    c.beginPath(); c.moveTo(15, 16); c.lineTo(14, 9); c.lineTo(18, 14); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(25, 16); c.lineTo(26, 9); c.lineTo(22, 14); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.arc(20, 22, 7.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#ffd43b';
+    c.beginPath(); c.arc(17.5, 21, 1.5, 0, Math.PI * 2); c.arc(22.5, 21, 1.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.moveTo(18, 25); c.lineTo(19, 27.5); c.lineTo(20, 25); c.moveTo(20, 25); c.lineTo(21, 27.5); c.lineTo(22, 25); c.fill();
+  } else if (kind === 'meerkat') { // 9: 미어캣
+    c.fillStyle = '#d9a05b'; c.strokeStyle = '#4a2e1b'; c.lineWidth = 1.4;
+    c.beginPath(); c.roundRect(14, 21, 12, 14, 5); c.fill(); c.stroke();
+    c.fillStyle = '#f3d5a5';
+    c.beginPath(); c.ellipse(20, 28, 4, 5.5, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#d9a05b';
+    c.beginPath(); c.arc(20, 15, 7, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#4a2e1b';
+    c.beginPath(); c.arc(13, 14, 2.2, 0, Math.PI * 2); c.arc(27, 14, 2.2, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(17.5, 14.5, 2.3, 0, Math.PI * 2); c.arc(22.5, 14.5, 2.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(17.5, 14.5, 1, 0, Math.PI * 2); c.arc(22.5, 14.5, 1, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#212529'; c.beginPath(); c.arc(20, 17.5, 1.4, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'monkey') { // 10: 원숭이
+    c.fillStyle = '#8c5327'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(10, 21, 4, 0, Math.PI * 2); c.arc(30, 21, 4, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(20, 22, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#ffd8a8';
+    c.beginPath(); c.ellipse(20, 24.5, 7, 5.5, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(17.5, 19.5, 2.8, 0, Math.PI * 2); c.arc(22.5, 19.5, 2.8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1e1e28';
+    c.beginPath(); c.arc(17.5, 19.5, 1.3, 0, Math.PI * 2); c.arc(22.5, 19.5, 1.3, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(20, 24.5, 3.5, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+  } else if (kind === 'capybara') { // 11: 카피바라
+    c.fillStyle = '#a66e3e'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(13, 14, 2.6, 0, Math.PI * 2); c.arc(27, 14, 2.6, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(9, 15, 22, 16, 7); c.fill(); c.stroke();
+    c.fillStyle = '#7f4f24';
+    c.beginPath(); c.ellipse(20, 25, 7, 4.5, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#1e1e28'; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(13, 20); c.lineTo(17, 20); c.moveTo(23, 20); c.lineTo(27, 20); c.stroke();
+    c.fillStyle = '#1e1e28';
+    c.beginPath(); c.arc(18, 24, 1.2, 0, Math.PI * 2); c.arc(22, 24, 1.2, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'parrot') { // 12: 앵무새
+    c.fillStyle = '#e03131'; c.strokeStyle = '#3b1010'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(19, 11); c.lineTo(22, 5); c.lineTo(25, 11); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 22, 9.5, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#37b24d';
+    c.beginPath(); c.ellipse(28, 24, 3.5, 7, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(16, 19, 3.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(16, 19, 1.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fcc419';
+    c.beginPath(); c.moveTo(12, 21); c.quadraticCurveTo(6, 23, 11, 27); c.lineTo(14, 24); c.closePath(); c.fill(); c.stroke();
+  } else if (kind === 'swan') { // 13: 백조
+    c.fillStyle = '#fff'; c.strokeStyle = '#495057'; c.lineWidth = 1.4;
+    c.beginPath(); c.ellipse(22, 27, 11, 6.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(15, 25); c.quadraticCurveTo(11, 13, 18, 12); c.quadraticCurveTo(22, 13, 19, 25); c.fill(); c.stroke();
+    c.fillStyle = '#f76707';
+    c.beginPath(); c.moveTo(19, 13); c.lineTo(25, 14.5); c.lineTo(19, 16); c.closePath(); c.fill();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(17.5, 13.5, 1.2, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'hamster') { // 14: 햄스터
+    c.fillStyle = '#f59f00'; c.strokeStyle = '#4a2e1b'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(12, 15, 3, 0, Math.PI * 2); c.arc(28, 15, 3, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 23, 10.5, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff3bf';
+    c.beginPath(); c.ellipse(20, 26, 7.5, 5.5, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffa8a8';
+    c.beginPath(); c.arc(13, 24, 2.2, 0, Math.PI * 2); c.arc(27, 24, 2.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(16.5, 20.5, 1.4, 0, Math.PI * 2); c.arc(23.5, 20.5, 1.4, 0, Math.PI * 2); c.arc(20, 23.5, 1.3, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'panda') { // 15: 판다
+    c.fillStyle = '#212529'; c.strokeStyle = '#111'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(12, 13, 3.3, 0, Math.PI * 2); c.arc(28, 13, 3.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.ellipse(20, 23, 10.5, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#212529';
+    c.beginPath(); c.ellipse(15.5, 21, 3, 2.3, -0.3, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(24.5, 21, 3, 2.3, 0.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(16, 21, 1.1, 0, Math.PI * 2); c.arc(24, 21, 1.1, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(20, 25, 1.6, 0, Math.PI * 2); c.fill();
+  } else if (kind === 'eagle') { // 16: 독수리
+    c.fillStyle = '#6b4226'; c.strokeStyle = '#2b180a'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(12, 22); c.quadraticCurveTo(3, 16, 4, 27); c.lineTo(13, 27); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(28, 22); c.quadraticCurveTo(37, 16, 36, 27); c.lineTo(27, 27); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(20, 25, 8.5, 8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(20, 16, 7.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#fcc419';
+    c.beginPath(); c.moveTo(17, 17); c.quadraticCurveTo(20, 22, 23, 17); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#111';
+    c.beginPath(); c.arc(16.5, 15, 1.3, 0, Math.PI * 2); c.arc(23.5, 15, 1.3, 0, Math.PI * 2); c.fill();
+  }
+  return animalCache[kind] = cvs;
+}
+
 // ================== 4-2. 21종 전용 스킬 이펙트 애니메이션 렌더러 ==================
 function drawSkillEffect(fx, p) {
   const { kind, fromPlayer } = fx;
@@ -1647,6 +1876,8 @@ const GAME = {
   mon: null,
   potions: 0,
   quizScore: 0,
+  animalBonus: 0,
+  foundAnimals: [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
   totalQuizTimeSec: 0,
   stageQueues: [[0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4], [0,1,2,3,4]],
   stageCleared: [false, false, false, false],
@@ -1689,7 +1920,7 @@ function getTimeBonus() {
 function getTotalScore() {
   const baseScore = 1000;
   const timeBonus = GAME.stageCleared.some(Boolean) ? getTimeBonus() : 0;
-  return Math.max(0, baseScore + GAME.quizScore + timeBonus);
+  return Math.max(0, baseScore + GAME.quizScore + GAME.animalBonus + timeBonus);
 }
 
 const RANK_STORAGE_KEY = 'gwansan_cleanmon_ranking_v3';
@@ -1777,6 +2008,10 @@ const MAPS = {
     },
     npcs: [
       { x: 7, y: 1, role: 'guard', cfg: { face: 4, hair: 0, hat: 1, top: 2, bottom: 0 } }
+    ],
+    hiddenAnimals: [
+      { id: 0, kind: 'rabbit', x: 2, y: 2 },
+      { id: 1, kind: 'squirrel', x: 5, y: 2 }
     ]
   },
   house1: {
@@ -1800,7 +2035,10 @@ const MAPS = {
       '1,5','2,5','1,6','2,6','5,5','6,5','7,5','8,5','9,5','10,7','11,7'
     ]),
     exits: { '7,8': { to: 'village', tx: 2, ty: 6 } },
-    npcs: [{ x: 7, y: 4, role: 'guide', cfg: { face: 3, hair: 0, hat: 0, top: 0, bottom: 2 } }]
+    npcs: [{ x: 7, y: 4, role: 'guide', cfg: { face: 3, hair: 0, hat: 0, top: 0, bottom: 2 } }],
+    hiddenAnimals: [
+      { id: 2, kind: 'fox', x: 3, y: 3 }
+    ]
   },
   house2: {
     legoStyle: 'house2',
@@ -1825,7 +2063,10 @@ const MAPS = {
       '10,7','11,7','12,7','13,7'
     ]),
     exits: { '7,8': { to: 'village', tx: 12, ty: 6 } },
-    npcs: [{ x: 7, y: 4, role: 'starter', cfg: { face: 0, hair: 2, hat: 4, top: 4, bottom: 0 } }]
+    npcs: [{ x: 7, y: 4, role: 'starter', cfg: { face: 0, hair: 2, hat: 4, top: 4, bottom: 0 } }],
+    hiddenAnimals: [
+      { id: 3, kind: 'sparrow', x: 11, y: 3 }
+    ]
   },
   healhouse: {
     legoStyle: 'healhouse',
@@ -1848,86 +2089,125 @@ const MAPS = {
       '2,6','3,6','11,6','12,6'
     ]),
     exits: { '7,8': { to: 'village', tx: 7, ty: 8 } },
-    npcs: [{ x: 7, y: 4, role: 'healer', cfg: { face: 1, hair: 3, hat: 0, top: 1, bottom: 3 } }]
+    npcs: [{ x: 7, y: 4, role: 'healer', cfg: { face: 1, hair: 3, hat: 0, top: 1, bottom: 3 } }],
+    hiddenAnimals: [
+      { id: 4, kind: 'raccoon', x: 9, y: 3 }
+    ]
   },
   forest: {
-    stageId: 0, bg: '#7bc96f', path: '#d8c690', wall: '#1e522d',
+    stageId: 0, legoStyle: 'forest', bg: '#6ec95b', path: '#e0c68b', wall: '#237a3b',
     grid: [
       'TTTTTT=TTTTTTTT',
-      'TTTTTT=TTTTTTTT',
-      'TTTT..B..TTTTTT',
-      'TTTT..=..TTTTTT',
-      'TTT...=...TTTTT',
-      'TTT..===..TTTTT',
-      'TTTT..=..TTTTTT',
+      'TT.HH.=..HH..TT',
+      'TT.==.B..==..TT',
+      'TT.=====.==..TT',
+      'T......====..TT',
+      'T..HH..=.....TT',
+      'T..=====..TTTTT',
       'TTTTTT=TTTTTTTT',
       'TTTTTT=TTTTTTTT',
       'TTTTTTTTTTTTTTT'
     ],
+    solids: new Set([
+      '3,1','4,1','9,1','10,1',
+      '3,5','4,5'
+    ]),
     exits: {
       '6,8': { to: 'village', tx: 7, ty: 1 },
       '6,0': { to: 'cave', tx: 7, ty: 7, needClear: 0 }
     },
-    bossPos: { x: 6, y: 2, homeX: 6, homeY: 2 }
+    bossPos: { x: 6, y: 2, homeX: 6, homeY: 2 },
+    hiddenAnimals: [
+      { id: 5, kind: 'mole', x: 2, y: 5 },
+      { id: 6, kind: 'deer', x: 11, y: 1 },
+      { id: 7, kind: 'frog', x: 5, y: 5 }
+    ]
   },
   cave: {
-    stageId: 1, bg: '#9c8675', path: '#cbb8a8', wall: '#3d302a',
+    stageId: 1, legoStyle: 'cave', bg: '#7c6d63', path: '#b8a696', wall: '#493f39',
     grid: [
       'TTTTTTT=TTTTTTT',
-      'TTTTTTT=TTTTTTT',
-      'TTTTT..B..TTTTT',
-      'TTTTT..=..TTTTT',
-      'TTTT...=...TTTT',
-      'TTTT..===..TTTT',
-      'TTTTT..=..TTTTT',
+      'TT.CC..=..PP.TT',
+      'TT.==..B..==.TT',
+      'TT.=========..T',
+      'T......=......T',
+      'T..LL..=..TTTTT',
+      'T..=====..TTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTTTTTTTTTT'
     ],
+    solids: new Set([
+      '3,1','4,1','10,1','11,1',
+      '3,5','4,5'
+    ]),
     exits: {
       '7,8': { to: 'forest', tx: 6, ty: 1 },
       '7,0': { to: 'ruins', tx: 7, ty: 7, needClear: 1 }
     },
-    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 },
+    hiddenAnimals: [
+      { id: 8, kind: 'bat', x: 2, y: 1 },
+      { id: 9, kind: 'meerkat', x: 12, y: 1 },
+      { id: 10, kind: 'monkey', x: 2, y: 5 }
+    ]
   },
   ruins: {
-    stageId: 2, bg: '#9d96b8', path: '#cbc5de', wall: '#39334d',
+    stageId: 2, legoStyle: 'ruins', bg: '#8a8599', path: '#b8b2c7', wall: '#494557',
     grid: [
       'TTTTTTT=TTTTTTT',
-      'TTTTTTT=TTTTTTT',
-      'TTTTT..B..TTTTT',
-      'TTTTT..=..TTTTT',
-      'TTTT...=...TTTT',
-      'TTTT..===..TTTT',
-      'TTTTT..=..TTTTT',
+      'TT.HH..=..SS.TT',
+      'TT.==..B..==.TT',
+      'TT.=========..T',
+      'T......=......T',
+      'T..BB..=..TTTTT',
+      'T..=====..TTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTTTTTTTTTT'
     ],
+    solids: new Set([
+      '3,1','4,1','10,1','11,1',
+      '3,5','4,5'
+    ]),
     exits: {
       '7,8': { to: 'cave', tx: 7, ty: 1 },
       '7,0': { to: 'tower', tx: 7, ty: 7, needClear: 2 }
     },
-    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 },
+    hiddenAnimals: [
+      { id: 11, kind: 'capybara', x: 2, y: 1 },
+      { id: 12, kind: 'parrot', x: 12, y: 1 },
+      { id: 13, kind: 'swan', x: 2, y: 5 }
+    ]
   },
   tower: {
-    stageId: 3, bg: '#f2ce85', path: '#fff0c2', wall: '#784814',
+    stageId: 3, legoStyle: 'tower', bg: '#74a8d8', path: '#f8f9fa', wall: '#36587a',
     grid: [
       'TTTTTTTTTTTTTTT',
-      'TTTTT.....TTTTT',
-      'TTTTT..B..TTTTT',
-      'TTTTT..=..TTTTT',
-      'TTTT...=...TTTT',
-      'TTTT..===..TTTT',
-      'TTTTT..=..TTTTT',
+      'TT.CC..=..HH.TT',
+      'TT.==..B..==.TT',
+      'TT.=========..T',
+      'T......=......T',
+      'T..KK..=..TTTTT',
+      'T..=====..TTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTT=TTTTTTT',
       'TTTTTTTTTTTTTTT'
     ],
+    solids: new Set([
+      '3,1','4,1','10,1','11,1',
+      '3,5','4,5'
+    ]),
     exits: {
       '7,8': { to: 'ruins', tx: 7, ty: 1 }
     },
-    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 }
+    bossPos: { x: 7, y: 2, homeX: 7, homeY: 2 },
+    hiddenAnimals: [
+      { id: 14, kind: 'hamster', x: 2, y: 1 },
+      { id: 15, kind: 'panda', x: 12, y: 1 },
+      { id: 16, kind: 'eagle', x: 2, y: 5 }
+    ]
   }
 };
 
@@ -3031,6 +3311,7 @@ function showHallOfFame() {
     el.querySelector('#hofBreak').textContent = t.hofBreakdown(
       baseScore,
       GAME.quizScore,
+      GAME.animalBonus,
       timeBonus,
       totalSec
     );
@@ -3062,8 +3343,20 @@ function isWalkable(mapId, x, y) {
   const ch = m.grid[y][x];
   if (ch === 'T' || ch === 'W') return false;
   if (m.npcs && m.npcs.some(n => n.x === x && n.y === y)) return false;
+  if (m.hiddenAnimals && m.hiddenAnimals.some(a => !GAME.foundAnimals[a.id] && a.x === x && a.y === y)) return false;
   if (m.bossPos && m.bossPos.x === x && m.bossPos.y === y) return false;
   return true;
+}
+
+async function interactHiddenAnimal(animal) {
+  if (GAME.foundAnimals[animal.id]) return;
+  GAME.foundAnimals[animal.id] = true;
+  GAME.animalBonus += 30;
+  SFX.lvl();
+  const foundCnt = GAME.foundAnimals.filter(Boolean).length;
+  const t = T();
+  await say(t.animalFound(t.animals[animal.id], t.animalPlaces[animal.id], foundCnt));
+  hideTb();
 }
 
 async function checkTileEvent() {
@@ -3109,6 +3402,10 @@ async function worldPress(act) {
     if (m.npcs) {
       const npc = m.npcs.find(n => n.x === nx && n.y === ny);
       if (npc) { await interactNPC(npc); return; }
+    }
+    if (m.hiddenAnimals) {
+      const ani = m.hiddenAnimals.find(a => !GAME.foundAnimals[a.id] && a.x === nx && a.y === ny);
+      if (ani) { await interactHiddenAnimal(ani); return; }
     }
     if (m.bossPos && m.bossPos.x === nx && m.bossPos.y === ny) {
       await startStageBattle(m.stageId);
@@ -3361,6 +3658,318 @@ function drawLegoHealHouse(W, H, TS) {
   });
 }
 
+function drawLegoForest(W, H, TS, grid) {
+  // 1. 레고 초원 스터드 베이스판
+  drawLegoStuds(0, 0, W, H, '#68c456', '#52ad40');
+
+  // 2. 오솔길(모래색 레고 브릭 길) & 레고 나무 모형 렌더링
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 15; x++) {
+      const ch = grid[y][x];
+      const px = x * TS, py = y * TS;
+      if (ch === '=' || ch === 'B') {
+        drawLegoStuds(px, py, TS, TS, '#e3c888', '#cbb070');
+      } else if (ch === 'T') {
+        // 나무 그림자
+        ctx.fillStyle = '#4a9e39';
+        ctx.beginPath(); ctx.ellipse(px + 24, py + 41, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+        // 레고 갈색 나무 기둥 브릭
+        ctx.fillStyle = '#6b4226';
+        ctx.fillRect(px + 18, py + 27, 12, 14);
+        ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(px + 18, py + 27, 12, 14);
+
+        if ((x + y) % 2 === 0) {
+          // 레고 침엽수 트리 (2단 브릭 잎사귀)
+          ctx.fillStyle = '#237a3b';
+          ctx.beginPath(); ctx.moveTo(px + 24, py + 11); ctx.lineTo(px + 7, py + 31); ctx.lineTo(px + 41, py + 31); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#37b24d';
+          ctx.beginPath(); ctx.moveTo(px + 24, py + 2); ctx.lineTo(px + 11, py + 20); ctx.lineTo(px + 37, py + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else {
+          // 레고 활엽수 트리 (스터드 블록 수관)
+          ctx.fillStyle = '#2f9e44';
+          ctx.beginPath(); ctx.roundRect(px + 7, py + 6, 34, 23, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#51cf66';
+          ctx.fillRect(px + 14, py + 3, 8, 4); ctx.fillRect(px + 26, py + 3, 8, 4);
+        }
+      }
+    }
+  }
+
+  // 3. 오두막 집 3개 렌더링 (왼쪽 아래, 오른쪽 위, 왼쪽 위)
+  const drawLegoCabin = (tx, ty, roofCol, roofDark) => {
+    const cx = tx * TS, cy = ty * TS, cw = 2 * TS, ch = TS;
+    // 통나무 벽체
+    ctx.fillStyle = '#b87d4b';
+    ctx.fillRect(cx + 4, cy + 14, cw - 8, ch - 14);
+    ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2;
+    ctx.strokeRect(cx + 4, cy + 14, cw - 8, ch - 14);
+    // 통나무 가로 홈
+    ctx.beginPath();
+    ctx.moveTo(cx + 4, cy + 24); ctx.lineTo(cx + cw - 4, cy + 24);
+    ctx.moveTo(cx + 4, cy + 34); ctx.lineTo(cx + cw - 4, cy + 34);
+    ctx.stroke();
+    // 레고 지붕 브릭
+    ctx.fillStyle = roofCol;
+    ctx.beginPath(); ctx.moveTo(cx + 2, cy + 16); ctx.lineTo(cx + cw / 2, cy + 1); ctx.lineTo(cx + cw - 2, cy + 16); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = roofDark; ctx.stroke();
+    // 지붕 꼭대기 레고 스터드
+    ctx.fillStyle = roofCol;
+    ctx.fillRect(cx + cw / 2 - 6, cy - 2, 12, 4);
+    // 오두막 문 & 창문
+    ctx.fillStyle = '#5c3a21';
+    ctx.fillRect(cx + 16, cy + 23, 18, 25);
+    ctx.strokeStyle = '#2b180a'; ctx.strokeRect(cx + 16, cy + 23, 18, 25);
+    ctx.fillStyle = '#fff3bf';
+    ctx.fillRect(cx + 46, cy + 24, 22, 15);
+    ctx.strokeRect(cx + 46, cy + 24, 22, 15);
+  };
+
+  drawLegoCabin(3, 1, '#e03131', '#8a1919'); // 1번 오두막 (왼쪽 위)
+  drawLegoCabin(9, 1, '#f59f00', '#9c6200'); // 2번 오두막 (오른쪽 위)
+  drawLegoCabin(3, 5, '#1c7ed6', '#104a80'); // 3번 오두막 (왼쪽 아래)
+}
+
+function drawLegoCave(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 동굴 암석 브릭으로 채우기
+  drawLegoStuds(0, 0, W, H, '#7a6c63', '#63564e');
+
+  // 2. 길(모래·자갈 레고 브릭) & 입체 동굴 암석 레고 블록 렌더링
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 15; x++) {
+      const ch = grid[y][x];
+      const px = x * TS, py = y * TS;
+      if (ch === '=' || ch === 'B') {
+        drawLegoStuds(px, py, TS, TS, '#c2b09e', '#a89684');
+      } else if (ch === 'T') {
+        // 입체적인 동굴 암석 레고 브릭 모형
+        ctx.fillStyle = '#3b332e';
+        ctx.beginPath(); ctx.roundRect(px + 2, py + 6, TS - 4, TS - 6, 6); ctx.fill();
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#574c45' : '#4d433c';
+        ctx.beginPath(); ctx.roundRect(px + 3, py + 2, TS - 6, TS - 10, 6); ctx.fill();
+        ctx.strokeStyle = '#29231f'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 상단 암석 레고 스터드 2개
+        ctx.fillStyle = '#6e6057';
+        ctx.beginPath(); ctx.arc(px + 16, py + 12, 4, 0, Math.PI * 2); ctx.arc(px + 32, py + 12, 4, 0, Math.PI * 2); ctx.fill();
+        // 종유석/바위 하이라이트
+        ctx.fillStyle = '#85766c';
+        ctx.fillRect(px + 8, py + 22, 10, 6);
+      }
+    }
+  }
+
+  // 3. 3개의 입체 동굴 아치와 내부 오브젝트(보물상자, 작은 연못, 나무토막 더미)
+  const drawCaveArch = (tx, ty, rimCol) => {
+    const cx = tx * TS, cy = ty * TS, cw = 2 * TS, ch = TS;
+    // 외곽 동굴 바위 돔
+    ctx.fillStyle = '#493f39';
+    ctx.beginPath(); ctx.roundRect(cx + 2, cy + 2, cw - 4, ch - 2, [26, 26, 4, 4]); ctx.fill();
+    ctx.strokeStyle = '#241e1b'; ctx.lineWidth = 2; ctx.stroke();
+    // 입구 테두리 레고 브릭
+    ctx.fillStyle = rimCol;
+    ctx.beginPath(); ctx.roundRect(cx + 8, cy + 8, cw - 16, ch - 8, [22, 22, 2, 2]); ctx.fill();
+    // 어두운 동굴 내부 공간
+    ctx.fillStyle = '#231e24';
+    ctx.beginPath(); ctx.roundRect(cx + 14, cy + 14, cw - 28, ch - 14, [18, 18, 0, 0]); ctx.fill();
+  };
+
+  // 동굴 1 (왼쪽 위, x:3~4, y:1): 보물상자
+  drawCaveArch(3, 1, '#6e5d52');
+  const bx = 3 * TS + 26, by = 1 * TS + 22;
+  ctx.fillStyle = '#a65e26'; ctx.fillRect(bx, by + 6, 44, 18);
+  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.8; ctx.strokeRect(bx, by + 6, 44, 18);
+  ctx.fillStyle = '#c97736'; ctx.beginPath(); ctx.roundRect(bx - 1, by, 46, 9, [4, 4, 0, 0]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fcc419'; ctx.fillRect(bx + 18, by + 5, 8, 8);
+
+  // 동굴 2 (오른쪽 위, x:10~11, y:1): 작은 연못
+  drawCaveArch(10, 1, '#5c6670');
+  const px2 = 10 * TS + 48, py2 = 1 * TS + 34;
+  ctx.fillStyle = '#868e96'; ctx.beginPath(); ctx.ellipse(px2, py2, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#339af0'; ctx.beginPath(); ctx.ellipse(px2, py2, 23, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#a5d8ff'; ctx.beginPath(); ctx.ellipse(px2 - 6, py2 - 2, 8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+
+  // 동굴 3 (왼쪽 아래, x:3~4, y:5): 쌓여 있는 나무토막들
+  drawCaveArch(3, 5, '#6e5d52');
+  const lx = 3 * TS + 24, ly = 5 * TS + 22;
+  const drawLog = (x, y) => {
+    ctx.fillStyle = '#8c5327'; ctx.fillRect(x, y, 22, 10);
+    ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, 22, 10);
+    ctx.fillStyle = '#e6b87d'; ctx.beginPath(); ctx.arc(x + 22, y + 5, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  };
+  drawLog(lx, ly + 14);
+  drawLog(lx + 22, ly + 14);
+  drawLog(lx + 11, ly + 5);
+}
+
+function drawLegoRuins(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 건물이 무너진 회빛 도시 아스팔트 브릭으로 채우기
+  drawLegoStuds(0, 0, W, H, '#878394', '#716d7d');
+
+  // 2. 보도블록 길 & 입체 폐허 잔해 레고 브릭 모형 렌더링
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 15; x++) {
+      const ch = grid[y][x];
+      const px = x * TS, py = y * TS;
+      if (ch === '=' || ch === 'B') {
+        drawLegoStuds(px, py, TS, TS, '#bfb9cc', '#a69fb5');
+      } else if (ch === 'T') {
+        // 입체적인 무너진 도시 잔해·기둥 레고 블록
+        ctx.fillStyle = '#3f3c4a';
+        ctx.beginPath(); ctx.roundRect(px + 2, py + 8, TS - 4, TS - 8, 5); ctx.fill();
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#5b5769' : '#4e4a5c';
+        ctx.beginPath(); ctx.roundRect(px + 3, py + 3, TS - 6, TS - 12, 5); ctx.fill();
+        ctx.strokeStyle = '#292630'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 깨진 콘크리트 상단 요철 & 스터드
+        ctx.fillStyle = '#757085';
+        ctx.beginPath(); ctx.arc(px + 15, py + 11, 3.8, 0, Math.PI * 2); ctx.arc(px + 33, py + 14, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#9e99ad';
+        ctx.fillRect(px + 8, py + 24, 12, 6);
+        ctx.fillRect(px + 24, py + 20, 14, 5);
+      }
+    }
+  }
+
+  // 3-1. 무너진 집 (왼쪽 위, x:3~4, y:1)
+  const hx = 3 * TS, hy = 1 * TS;
+  ctx.fillStyle = '#d4a373'; ctx.fillRect(hx + 6, hy + 18, 2 * TS - 12, TS - 18);
+  ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.strokeRect(hx + 6, hy + 18, 2 * TS - 12, TS - 18);
+  // 절반 무너진 붉은 지붕 브릭
+  ctx.fillStyle = '#c92a2a';
+  ctx.beginPath(); ctx.moveTo(hx + 4, hy + 19); ctx.lineTo(hx + 34, hy + 4); ctx.lineTo(hx + 52, hy + 12); ctx.lineTo(hx + 46, hy + 19); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 깨진 창문과 벽돌 잔해
+  ctx.fillStyle = '#2b2d42'; ctx.fillRect(hx + 16, hy + 25, 18, 15);
+  ctx.fillStyle = '#e03131'; ctx.fillRect(hx + 58, hy + 36, 14, 8);
+  ctx.fillStyle = '#d4a373'; ctx.fillRect(hx + 72, hy + 38, 12, 7);
+
+  // 3-2. 무너진 고층빌딩 (오른쪽 위, x:10~11, y:1)
+  const sx = 10 * TS, sy = 1 * TS;
+  ctx.fillStyle = '#4dabf7';
+  ctx.beginPath();
+  ctx.moveTo(sx + 8, sy + TS);
+  ctx.lineTo(sx + 8, sy + 6);
+  ctx.lineTo(sx + 34, sy + 2);
+  ctx.lineTo(sx + 48, sy + 14);
+  ctx.lineTo(sx + 68, sy + 9);
+  ctx.lineTo(sx + 86, sy + 20);
+  ctx.lineTo(sx + 86, sy + TS);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.stroke();
+  // 빌딩 유리창 격자 (일부 깨짐)
+  [[16, 12, '#e7f5ff'], [32, 12, '#1e1e28'], [56, 18, '#e7f5ff'], [72, 22, '#1e1e28'],
+   [16, 26, '#e7f5ff'], [32, 26, '#e7f5ff'], [56, 30, '#1e1e28'], [72, 34, '#e7f5ff']].forEach(([wx, wy, col]) => {
+    ctx.fillStyle = col; ctx.fillRect(sx + wx, sy + wy, 10, 9);
+  });
+
+  // 3-3. 무너진 다리 (왼쪽 아래, x:3~4, y:5)
+  const bx = 3 * TS, by = 5 * TS;
+  // 다리 아래 물웅덩이
+  ctx.fillStyle = '#339af0'; ctx.fillRect(bx + 6, by + 32, 2 * TS - 12, 14);
+  // 양쪽 다리 교각과 끊어진 상판
+  ctx.fillStyle = '#868e96'; ctx.strokeStyle = '#343a40'; ctx.lineWidth = 1.8;
+  ctx.fillRect(bx + 6, by + 16, 14, 30); ctx.strokeRect(bx + 6, by + 16, 14, 30);
+  ctx.fillRect(bx + 2 * TS - 20, by + 16, 14, 30); ctx.strokeRect(bx + 2 * TS - 20, by + 16, 14, 30);
+  // 왼쪽 끊어진 상판 & 오른쪽 기울어진 상판
+  ctx.fillStyle = '#adb5bd';
+  ctx.fillRect(bx + 4, by + 12, 36, 9); ctx.strokeRect(bx + 4, by + 12, 36, 9);
+  ctx.save(); ctx.translate(bx + 2 * TS - 6, by + 15); ctx.rotate(-0.35);
+  ctx.fillRect(-34, -4, 34, 9); ctx.strokeRect(-34, -4, 34, 9);
+  ctx.restore();
+}
+
+function drawLegoTower(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 고산/설산 지형 브릭으로 채우기
+  drawLegoStuds(0, 0, W, H, '#73a9d9', '#5a91c2');
+
+  // 2. 거대한 3개의 산 봉우리 베이스판 (왼쪽 위 산, 오른쪽 위 산, 왼쪽 아래 산)
+  const drawMountainPlateau = (mx, my, mw, mh) => {
+    // 암벽 그림자층
+    ctx.fillStyle = '#3b526b';
+    ctx.beginPath(); ctx.roundRect(mx - 4, my + 4, mw + 8, mh + 6, 16); ctx.fill();
+    // 설산 고원 스터드 브릭
+    drawLegoStuds(mx, my, mw, mh, '#e7f5ff', '#c5e2f7');
+    ctx.strokeStyle = '#339af0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 14); ctx.stroke();
+  };
+  drawMountainPlateau(1.8 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);  // 1번 산 (왼쪽 위: 나무 오두막집)
+  drawMountainPlateau(9.6 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);  // 2번 산 (오른쪽 위: 헬기 착륙장)
+  drawMountainPlateau(1.8 * TS, 4.8 * TS, 3.6 * TS, 2.4 * TS);  // 3번 산 (왼쪽 아래: 케이블카)
+
+  // 3. 중앙 길 & 3개의 산으로 이어지는 레고 다리 + 입체 설산 암벽 레고 블록 렌더링
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 15; x++) {
+      const ch = grid[y][x];
+      const px = x * TS, py = y * TS;
+      if (ch === '=' || ch === 'B') {
+        const isBridge = ((y === 3 && (x >= 5 && x <= 9 && x !== 7)) || (y === 6 && x >= 5 && x <= 6));
+        if (isBridge) {
+          // 산과 산을 연결하는 입체 레고 나무 다리
+          drawLegoStuds(px, py + 4, TS, TS - 8, '#d9822b', '#b5651d');
+          ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2;
+          ctx.strokeRect(px, py + 4, TS, TS - 8);
+          // 다리 난간 기둥
+          ctx.fillStyle = '#8c5327';
+          ctx.fillRect(px + 2, py + 2, TS - 4, 4);
+          ctx.fillRect(px + 2, py + TS - 6, TS - 4, 4);
+        } else {
+          drawLegoStuds(px, py, TS, TS, '#edf2f7', '#cbd5e0');
+        }
+      } else if (ch === 'T') {
+        // 입체적인 설산 암벽 레고 블록 모형
+        ctx.fillStyle = '#364fc7';
+        ctx.beginPath(); ctx.roundRect(px + 2, py + 8, TS - 4, TS - 8, 6); ctx.fill();
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#4dabf7' : '#339af0';
+        ctx.beginPath(); ctx.roundRect(px + 3, py + 3, TS - 6, TS - 12, 6); ctx.fill();
+        ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 만년설 눈 덮인 상단 & 스터드 2개
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.roundRect(px + 4, py + 3, TS - 8, 12, [5, 5, 2, 2]); ctx.fill();
+        ctx.fillStyle = '#d0ebff';
+        ctx.beginPath(); ctx.arc(px + 16, py + 9, 3.6, 0, Math.PI * 2); ctx.arc(px + 32, py + 9, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  // 4-1. 1번 산 위: 나무 오두막집 (x:3~4, y:1)
+  const cx = 3 * TS, cy = 1 * TS, cw = 2 * TS, ch = TS;
+  ctx.fillStyle = '#b87d4b'; ctx.fillRect(cx + 4, cy + 14, cw - 8, ch - 14);
+  ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.strokeRect(cx + 4, cy + 14, cw - 8, ch - 14);
+  ctx.beginPath();
+  ctx.moveTo(cx + 4, cy + 25); ctx.lineTo(cx + cw - 4, cy + 25);
+  ctx.moveTo(cx + 4, cy + 36); ctx.lineTo(cx + cw - 4, cy + 36);
+  ctx.stroke();
+  ctx.fillStyle = '#e03131';
+  ctx.beginPath(); ctx.moveTo(cx + 2, cy + 16); ctx.lineTo(cx + cw / 2, cy + 1); ctx.lineTo(cx + cw - 2, cy + 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(cx + 12, cy + 8, cw - 24, 4);
+  ctx.fillStyle = '#5c3a21'; ctx.fillRect(cx + 16, cy + 23, 18, 25); ctx.strokeRect(cx + 16, cy + 23, 18, 25);
+  ctx.fillStyle = '#fff3bf'; ctx.fillRect(cx + 46, cy + 24, 22, 15); ctx.strokeRect(cx + 46, cy + 24, 22, 15);
+
+  // 4-2. 2번 산 위: 헬기 착륙장 (x:10~11, y:1)
+  const hx = 10 * TS, hy = 1 * TS, hw = 2 * TS, hh = TS;
+  ctx.fillStyle = '#495057';
+  ctx.beginPath(); ctx.roundRect(hx + 6, hy + 4, hw - 12, hh - 6, 10); ctx.fill();
+  ctx.strokeStyle = '#fcc419'; ctx.lineWidth = 2.5; ctx.stroke();
+  // 착륙장 중앙 'H' 마크
+  ctx.fillStyle = '#fcc419';
+  ctx.fillRect(hx + 34, hy + 12, 6, 26);
+  ctx.fillRect(hx + 56, hy + 12, 6, 26);
+  ctx.fillRect(hx + 34, hy + 22, 28, 6);
+
+  // 4-3. 3번 산 위: 케이블카 (x:3~4, y:5)
+  const kx = 3 * TS, ky = 5 * TS, kw = 2 * TS;
+  // 케이블 와이어선
+  ctx.strokeStyle = '#212529'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(kx + 2, ky + 6); ctx.lineTo(kx + kw - 2, ky + 6); ctx.stroke();
+  // 케이블카 행거 및 캐빈
+  ctx.fillStyle = '#495057'; ctx.fillRect(kx + kw / 2 - 3, ky + 6, 6, 8);
+  ctx.fillStyle = '#f59f00';
+  ctx.beginPath(); ctx.roundRect(kx + 14, ky + 14, kw - 28, 30, 6); ctx.fill();
+  ctx.strokeStyle = '#1e1e28'; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.fillStyle = '#a5d8ff';
+  ctx.fillRect(kx + 20, ky + 19, 22, 14); ctx.strokeRect(kx + 20, ky + 19, 22, 14);
+  ctx.fillRect(kx + 48, ky + 19, 22, 14); ctx.strokeRect(kx + 48, ky + 19, 22, 14);
+}
+
 // ================== 17. 메인 렌더링 루프 ==================
 let lastTime = performance.now();
 function render(now) {
@@ -3393,6 +4002,14 @@ function render(now) {
       drawLegoHouse2(W, H, TS);
     } else if (m.legoStyle === 'healhouse') {
       drawLegoHealHouse(W, H, TS);
+    } else if (m.legoStyle === 'forest') {
+      drawLegoForest(W, H, TS, m.grid);
+    } else if (m.legoStyle === 'cave') {
+      drawLegoCave(W, H, TS, m.grid);
+    } else if (m.legoStyle === 'ruins') {
+      drawLegoRuins(W, H, TS, m.grid);
+    } else if (m.legoStyle === 'tower') {
+      drawLegoTower(W, H, TS, m.grid);
     } else {
       for (let y = 0; y < 10; y++) {
         for (let x = 0; x < 15; x++) {
@@ -3411,6 +4028,19 @@ function render(now) {
     if (m.npcs) {
       m.npcs.forEach(n => {
         ctx.drawImage(drawCustomLego(n.cfg, 1), n.x * TS + 2, n.y * TS - 8, 44, 52);
+      });
+    }
+
+    if (m.hiddenAnimals) {
+      m.hiddenAnimals.forEach(a => {
+        if (GAME.foundAnimals[a.id]) return;
+        const dist = Math.abs(GAME.px - a.x) + Math.abs(GAME.py - a.y);
+        if (dist > 1) return;
+        const peekBob = Math.sin(now / 320 + a.id) * 2.5;
+        ctx.save();
+        ctx.globalAlpha = 0.96;
+        ctx.drawImage(drawHiddenAnimalSprite(a.kind), a.x * TS + 6, a.y * TS + 6 + peekBob, 36, 36);
+        ctx.restore();
       });
     }
 
