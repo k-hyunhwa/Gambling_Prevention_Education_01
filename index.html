@@ -370,6 +370,8 @@ const I18N = {
     remLabel: n => `남은문제:${n}개`,
     scoreHud: s => `점수:${s.toLocaleString()}점`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (정답 시 반격 -30, 오답 시 공격 -40 피해!)`,
+    lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(10점 이하)이라 더 이상 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm}의 HP가 ${hp}점(10점 이하)이라 공격할 수 없다!\n먼저 보유한 회복약을 사용해 체력을 회복하자!`,
     whatToDo: nm => `${nm}은(는) 무엇을 할까?`,
     actFight: '기술 공격 (퀴즈)',
     actHeal: n => `회복약 (${n}/2개)`,
@@ -500,6 +502,8 @@ const I18N = {
     remLabel: n => `Left:${n}`,
     scoreHud: s => `Score:${s.toLocaleString()}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss} appeared! (Correct = -30 counter, Wrong = -40 damage!)`,
+    lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (10 or less), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (10 or less), so you cannot attack!\nUse your Potion first to recover HP!`,
     whatToDo: nm => `What will ${nm} do?`,
     actFight: 'Attack (Quiz)',
     actHeal: n => `Potion (${n}/2)`,
@@ -630,6 +634,8 @@ const I18N = {
     remLabel: n => `剩余:${n}题`,
     scoreHud: s => `得分:${s.toLocaleString()}分`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}出现了！（答对受反击 -30，答错受攻击 -40 伤害！）`,
+    lowHpNoChallenge: (nm, hp) => `${nm} 当前HP为 ${hp} 点（10点以下），无法继续挑战！\n请先使用恢复药，或前往【③ 恢复室】获取恢复药！`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm} 当前HP为 ${hp} 点（10点以下），无法攻击！\n请先使用手中的恢复药恢复体力！`,
     whatToDo: nm => `${nm} 要做什么？`,
     actFight: '技能攻击 (答题)',
     actHeal: n => `恢复药 (${n}/2瓶)`,
@@ -760,6 +766,8 @@ const I18N = {
     remLabel: n => `Осталось:${n}`,
     scoreHud: s => `Счет:${s.toLocaleString()}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\nПоявился ${boss}! (Верно = -30 контрудар, Ошибка = -40 урон!)`,
+    lowHpNoChallenge: (nm, hp) => `У ${nm} осталось ${hp} HP (10 или меньше) — нельзя продолжать бой!\nИспользуйте зелье или сходите в [③ Медпункт] за зельем!`,
+    lowHpUsePotionFirst: (nm, hp) => `У ${nm} осталось ${hp} HP (10 или меньше) — атака невозможна!\nСначала используйте зелье для восстановления HP!`,
     whatToDo: nm => `Что сделает ${nm}?`,
     actFight: 'Атака (Викторина)',
     actHeal: n => `Зелье (${n}/2 шт.)`,
@@ -3008,6 +3016,30 @@ async function startStageBattle(stageId) {
     hideTb();
     return;
   }
+
+  // 클린몬 HP가 10점 이하이면 더 이상 도전할 수 없도록 차단 (회복약 사용 또는 회복실 이동 안내)
+  if (GAME.mon.hp <= 10) {
+    SFX.no();
+    if (GAME.potions > 0) {
+      await say(T().lowHpNoChallenge(T().cleanmons[GAME.monIdx].name, GAME.mon.hp));
+      hideTb();
+      return;
+    } else {
+      await say(T().lowHpNoChallenge(T().cleanmons[GAME.monIdx].name, GAME.mon.hp));
+      hideTb();
+      const goHealRoom = await askMoveToHealingRoom();
+      if (goHealRoom) {
+        GAME.phase = 'world';
+        GAME.mapId = 'healhouse';
+        GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
+        await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+        hideTb();
+        toast(T().maps.healhouse);
+      }
+      return;
+    }
+  }
+
   GAME.phase = 'battle';
   GAME.battleStage = stageId;
   const meta = STAGE_META[stageId];
@@ -3020,7 +3052,6 @@ async function startStageBattle(stageId) {
 
   // 전투 시작 시 기존 HP를 유지하여 회복실에 다녀온 후에도 직접 회복약을 사용해 HP를 채우도록 함
   GAME.mon.maxhp = 100;
-  if (GAME.mon.hp <= 0) GAME.mon.hp = 10;
 
   // 보스 몬스터 HP는 전투를 다시 시작할 때마다 100점으로 초기화
   GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 40 };
@@ -3057,6 +3088,29 @@ async function startStageBattle(stageId) {
       SFX.heal(); updateHUD();
       await say(T().usedPotion(T().cleanmons[GAME.monIdx].name));
       continue;
+    }
+
+    // 전투 중 HP가 10점 이하인 상태에서는 기술 공격(퀴즈 도전) 불가
+    if (GAME.mon.hp <= 10) {
+      SFX.no();
+      if (GAME.potions > 0) {
+        await say(T().lowHpUsePotionFirst(T().cleanmons[GAME.monIdx].name, GAME.mon.hp));
+        continue;
+      } else {
+        hideTb();
+        const goHealRoom = await askMoveToHealingRoom();
+        if (goHealRoom) {
+          document.querySelectorAll('.stat').forEach(e => e.remove());
+          GAME.phase = 'world';
+          GAME.mapId = 'healhouse';
+          GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
+          await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+          hideTb();
+          toast(T().maps.healhouse);
+          return;
+        }
+        continue;
+      }
     }
 
     const mIdx = await choose(() => T().cleanmons[GAME.monIdx].moves, { cls: 'moves', cols: 3 });
@@ -3108,17 +3162,21 @@ async function startStageBattle(stageId) {
 
     // 클린몬의 HP점수가 10점 이하(1~10점)가 되면 회복실로 이동하겠냐고 묻는 창 띄우기
     if (GAME.mon.hp > 0 && GAME.mon.hp <= 10) {
-      hideTb();
-      const goHealRoom = await askMoveToHealingRoom();
-      if (goHealRoom) {
-        document.querySelectorAll('.stat').forEach(e => e.remove());
-        GAME.phase = 'world';
-        GAME.mapId = 'healhouse';
-        GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
-        await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+      if (GAME.potions > 0) {
+        await say(T().lowHpUsePotionFirst(T().cleanmons[GAME.monIdx].name, GAME.mon.hp));
+      } else {
         hideTb();
-        toast(T().maps.healhouse);
-        return;
+        const goHealRoom = await askMoveToHealingRoom();
+        if (goHealRoom) {
+          document.querySelectorAll('.stat').forEach(e => e.remove());
+          GAME.phase = 'world';
+          GAME.mapId = 'healhouse';
+          GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
+          await say(T().moveToHealMsg(T().cleanmons[GAME.monIdx].name));
+          hideTb();
+          toast(T().maps.healhouse);
+          return;
+        }
       }
     }
   }
@@ -3137,8 +3195,9 @@ async function startStageBattle(stageId) {
     return;
   }
 
-  GAME.stageCleared[stageId] = true;
+  // 다음 단계로 넘어갈 때 이전 단계에서 얻은 회복약 개수는 0으로 초기화
   GAME.potions = 0;
+  GAME.stageCleared[stageId] = true;
   syncPositions();
 
   GAME.mon.lvl += 3;
@@ -3348,17 +3407,6 @@ function isWalkable(mapId, x, y) {
   return true;
 }
 
-async function interactHiddenAnimal(animal) {
-  if (GAME.foundAnimals[animal.id]) return;
-  GAME.foundAnimals[animal.id] = true;
-  GAME.animalBonus += 30;
-  SFX.lvl();
-  const foundCnt = GAME.foundAnimals.filter(Boolean).length;
-  const t = T();
-  await say(t.animalFound(t.animals[animal.id], t.animalPlaces[animal.id], foundCnt));
-  hideTb();
-}
-
 async function checkTileEvent() {
   const t = T();
   const m = MAPS[GAME.mapId];
@@ -3404,8 +3452,16 @@ async function worldPress(act) {
       if (npc) { await interactNPC(npc); return; }
     }
     if (m.hiddenAnimals) {
-      const ani = m.hiddenAnimals.find(a => !GAME.foundAnimals[a.id] && a.x === nx && a.y === ny);
-      if (ani) { await interactHiddenAnimal(ani); return; }
+      const animal = m.hiddenAnimals.find(a => !GAME.foundAnimals[a.id] && ((a.x === nx && a.y === ny) || (Math.abs(a.x - GAME.px) + Math.abs(a.y - GAME.py) === 1)));
+      if (animal) {
+        GAME.foundAnimals[animal.id] = true;
+        GAME.animalBonus += 30;
+        SFX.lvl();
+        const foundTotal = GAME.foundAnimals.filter(Boolean).length;
+        await say(T().animalFound(T().animals[animal.id], T().animalPlaces[animal.id], foundTotal));
+        hideTb();
+        return;
+      }
     }
     if (m.bossPos && m.bossPos.x === nx && m.bossPos.y === ny) {
       await startStageBattle(m.stageId);
@@ -3436,7 +3492,7 @@ function stepWorld(dt) {
   }
 }
 
-// ================== 16. 관산 클린 마을 & 실내 인테리어 렌더러 ==================
+// ================== 16. 레고 브릭 전용 그래픽 렌더러 ==================
 function drawLegoStuds(x, y, w, h, baseCol, studCol) {
   ctx.fillStyle = baseCol;
   ctx.fillRect(x, y, w, h);
@@ -3461,11 +3517,9 @@ function drawLegoVillage(W, H, TS) {
 
   drawLegoStuds(0, 64, W, H - 64, '#5ec258', '#49a844');
   drawLegoStuds(0, 7 * TS, 6 * TS, TS, '#d8b778', '#bfa062');
-  drawLegoStuds(9 * TS, 7 * TS, 6 * TS, TS, '#d8b778', '#bfa062');
+  drawLegoStuds(9 * TS, 7 * TS, 2 * TS, TS, '#d8b778', '#bfa062');
   drawLegoStuds(7 * TS, 0, TS, 6 * TS, '#d8b778', '#bfa062');
   drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#d8b778', '#bfa062');
-  drawLegoStuds(2 * TS, 6 * TS, TS, TS, '#d8b778', '#bfa062');
-  drawLegoStuds(12 * TS, 6 * TS, TS, TS, '#d8b778', '#bfa062');
 
   const drawConifer = (tx, ty) => {
     const px = tx * TS, py = ty * TS;
@@ -3499,35 +3553,31 @@ function drawLegoVillage(W, H, TS) {
   ctx.fillStyle = '#6b4226'; ctx.fillRect(tx + 42, ty + 32, 14, 5);
   ctx.fillStyle = '#ff6b35'; ctx.beginPath(); ctx.arc(tx + 49, ty + 28, 5, 0, Math.PI * 2); ctx.fill();
 
-  // 1번 집: ① 안내소 (회복실과 동일한 3×2 타일 규격: x=1..3, y=4..5)
+  // 1번 집: 안내소 (3×2 타일 규격: x 1~3, y 4~5)
   const h1x = 1 * TS, h1y = 4 * TS, h1w = 3 * TS, h1h = 2 * TS;
   ctx.fillStyle = '#ead8b1'; ctx.fillRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
   ctx.strokeStyle = '#5c4a2e'; ctx.lineWidth = 2; ctx.strokeRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
   ctx.fillStyle = '#1c7ed6'; ctx.fillRect(h1x + 2, h1y + 2, h1w - 4, 18);
   ctx.strokeRect(h1x + 2, h1y + 2, h1w - 4, 18);
-  ctx.fillStyle = '#a5d8ff';
-  ctx.fillRect(h1x + 12, h1y + 30, 22, 18); ctx.strokeRect(h1x + 12, h1y + 30, 22, 18);
-  ctx.fillRect(h1x + h1w - 34, h1y + 30, 22, 18); ctx.strokeRect(h1x + h1w - 34, h1y + 30, 22, 18);
+  ctx.fillStyle = '#ffd84a'; ctx.fillRect(h1x + h1w / 2 - 8, h1y + 6, 16, 10);
   const d1x = 2 * TS + 8, d1y = 5 * TS + 2;
   ctx.fillStyle = '#c92a2a'; ctx.fillRect(d1x, d1y, 32, 44);
   ctx.strokeStyle = '#3b1010'; ctx.strokeRect(d1x, d1y, 32, 44);
   ctx.fillStyle = '#a5d8ff'; ctx.fillRect(d1x + 6, d1y + 6, 20, 16);
 
-  // 2번 집: ② 연구소 (회복실과 동일한 3×2 타일 규격: x=11..13, y=4..5)
+  // 2번 집: 연구소 (3×2 타일 규격: x 11~13, y 4~5)
   const h2x = 11 * TS, h2y = 4 * TS, h2w = 3 * TS, h2h = 2 * TS;
   ctx.fillStyle = '#f8f9fa'; ctx.fillRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
   ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
   ctx.fillStyle = '#7048e8'; ctx.fillRect(h2x + 2, h2y + 2, h2w - 4, 18);
   ctx.strokeRect(h2x + 2, h2y + 2, h2w - 4, 18);
-  ctx.fillStyle = '#d0ebff';
-  ctx.fillRect(h2x + 12, h2y + 30, 22, 18); ctx.strokeRect(h2x + 12, h2y + 30, 22, 18);
-  ctx.fillRect(h2x + h2w - 34, h2y + 30, 22, 18); ctx.strokeRect(h2x + h2w - 34, h2y + 30, 22, 18);
+  ctx.fillStyle = '#a5d8ff'; ctx.beginPath(); ctx.arc(h2x + h2w / 2, h2y + 11, 6, 0, Math.PI * 2); ctx.fill();
   const d2x = 12 * TS + 8, d2y = 5 * TS + 2;
   ctx.fillStyle = '#e64980'; ctx.fillRect(d2x, d2y, 32, 44);
-  ctx.strokeStyle = '#6b1032'; ctx.strokeRect(d2x, d2y, 32, 44);
+  ctx.strokeStyle = '#6b1434'; ctx.strokeRect(d2x, d2y, 32, 44);
   ctx.fillStyle = '#ffd8e8'; ctx.fillRect(d2x + 6, d2y + 6, 20, 16);
 
-  // 3번 집: ③ 회복실 (3×2 타일 규격: x=6..8, y=6..7)
+  // 3번 집: 관산 회복실 (3×2 타일 규격: x 6~8, y 6~7)
   const h3x = 6 * TS, h3y = 6 * TS, h3w = 3 * TS, h3h = 2 * TS;
   ctx.fillStyle = '#fff5f5'; ctx.fillRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
   ctx.strokeStyle = '#c92a2a'; ctx.lineWidth = 2; ctx.strokeRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
@@ -3556,8 +3606,10 @@ function drawLegoHouse1(W, H, TS) {
   drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#fcc419', '#e0a800');
 
   ctx.fillStyle = '#c92a2a';
-  ctx.beginPath(); ctx.roundRect(4.5 * TS, 4.3 * TS, 6 * TS, 3.2 * TS, 14); ctx.fill();
-  ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(4.5 * TS, 3.2 * TS, 6 * TS, 4.4 * TS, 12); ctx.fill();
+  ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#fff5f5';
+  ctx.beginPath(); ctx.roundRect(4.5 * TS + 8, 3.2 * TS + 8, 6 * TS - 16, 4.4 * TS - 16, 8); ctx.fill();
 
   ctx.fillStyle = '#8c5327'; ctx.fillRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
   ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(1 * TS + 4, 1 * TS + 4, 2 * TS - 8, TS - 8);
@@ -3571,35 +3623,44 @@ function drawLegoHouse1(W, H, TS) {
   ctx.fillStyle = '#343a40'; ctx.fillRect(fx + 32, fy + 48, 80, 36);
   ctx.fillStyle = '#ff922b'; ctx.beginPath(); ctx.arc(fx + 72, fy + 70, 14, Math.PI, 0); ctx.fill();
 
-  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(8.3 * TS, 0.35 * TS, 1.4 * TS, 0.65 * TS);
-  ctx.strokeStyle = '#d79a18'; ctx.lineWidth = 2.5; ctx.strokeRect(8.3 * TS, 0.35 * TS, 1.4 * TS, 0.65 * TS);
-  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(9 * TS, 0.68 * TS, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillRect(9.2 * TS, 14, 44, 24);
+  ctx.strokeStyle = '#d79a18'; ctx.lineWidth = 2; ctx.strokeRect(9.2 * TS, 14, 44, 24);
+  ctx.fillStyle = '#339af0'; ctx.fillRect(9.2 * TS + 5, 19, 34, 14);
+  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(9.2 * TS + 22, 29, 7, Math.PI, 0); ctx.fill();
 
   ctx.fillStyle = '#8c5327'; ctx.fillRect(12 * TS + 4, 1 * TS + 4, 2 * TS - 8, 5 * TS - 8);
   ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.strokeRect(12 * TS + 4, 1 * TS + 4, 2 * TS - 8, 5 * TS - 8);
-  for (let row = 0; row < 4; row++) {
-    ['#e03131','#1c7ed6','#fcc419','#2f9e44','#7048e8'].forEach((col, i) => {
-      ctx.fillStyle = col;
-      ctx.fillRect(12 * TS + 12 + i * 14, 1 * TS + 14 + row * 54, 11, 34);
+  for (let row = 0; row < 5; row++) {
+    const sy = 1 * TS + 12 + row * 44;
+    ctx.fillStyle = '#5c3a21'; ctx.fillRect(12 * TS + 8, sy + 28, 2 * TS - 16, 4);
+    ['#e03131','#fcc419','#1c7ed6','#37b24d','#7048e8'].forEach((col, j) => {
+      ctx.fillStyle = col; ctx.fillRect(12 * TS + 12 + j * 14, sy + 4, 11, 24);
     });
   }
 
-  ctx.fillStyle = '#1c7ed6';
-  ctx.beginPath(); ctx.roundRect(1 * TS + 6, 5 * TS + 6, 2 * TS - 12, 2 * TS - 12, 10); ctx.fill();
-  ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#4dabf7'; ctx.fillRect(1 * TS + 12, 5 * TS + 12, 14, 2 * TS - 24);
+  const tx = 5 * TS + 8, ty = 5 * TS + 8, tw = 5 * TS - 16, th = TS - 14;
+  ctx.fillStyle = '#a66e3e';
+  ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 8); ctx.fill();
+  ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(tx + 24, ty + 8, 30, 18);
+  ctx.strokeStyle = '#868e96'; ctx.lineWidth = 1; ctx.strokeRect(tx + 24, ty + 8, 30, 18);
+  ctx.fillStyle = '#fa5252'; ctx.beginPath(); ctx.arc(tx + 120, ty + 16, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#339af0'; ctx.beginPath(); ctx.arc(tx + 150, ty + 16, 7, 0, Math.PI * 2); ctx.fill();
 
-  const tblX = 5 * TS + 8, tblY = 5 * TS + 6, tblW = 5 * TS - 16, tblH = TS - 10;
-  ctx.fillStyle = '#a66e3e'; ctx.beginPath(); ctx.roundRect(tblX, tblY, tblW, tblH, 8); ctx.fill();
-  ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.fillRect(tblX + 26, tblY + 8, 32, 22); ctx.strokeRect(tblX + 26, tblY + 8, 32, 22);
-  ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(tblX + 115, tblY + 19, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(tblX + 165, tblY + 19, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  [[1 * TS, 5 * TS], [10 * TS, 7 * TS]].forEach(([sx, sy]) => {
+    ctx.fillStyle = '#339af0';
+    ctx.beginPath(); ctx.roundRect(sx + 6, sy + 6, 2 * TS - 12, TS - 10, 8); ctx.fill();
+    ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#74c0fc';
+    ctx.fillRect(sx + 14, sy + 12, 2 * TS - 28, TS - 24);
+  });
 
-  ctx.fillStyle = '#495057'; ctx.fillRect(10 * TS + 16, 7 * TS + 24, 16, 16);
-  ctx.fillStyle = '#ffd43b'; ctx.beginPath(); ctx.arc(10 * TS + 24, 7 * TS + 16, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#c92a2a'; ctx.fillRect(11 * TS + 10, 7 * TS + 20, 26, 22);
-  ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.arc(11 * TS + 23, 7 * TS + 14, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d9480f'; ctx.fillRect(1 * TS + 12, 6 * TS + 16, 24, 22);
+  ctx.strokeStyle = '#3b1f0b'; ctx.strokeRect(1 * TS + 12, 6 * TS + 16, 24, 22);
+  ctx.fillStyle = '#2f9e44';
+  ctx.beginPath(); ctx.arc(1 * TS + 24, 6 * TS + 10, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fcc419'; ctx.fillRect(13 * TS + 16, 6 * TS + 10, 16, 28);
+  ctx.fillStyle = '#fff9db'; ctx.beginPath(); ctx.arc(13 * TS + 24, 6 * TS + 8, 12, Math.PI, 0); ctx.fill();
 }
 
 function drawLegoHouse2(W, H, TS) {
@@ -3609,35 +3670,45 @@ function drawLegoHouse2(W, H, TS) {
   ctx.fillRect(0, H - TS, 7 * TS, TS); ctx.fillRect(8 * TS, H - TS, 7 * TS, TS);
   drawLegoStuds(7 * TS, 8 * TS, TS, TS, '#339af0', '#1c7ed6');
 
-  [1.5 * TS, 6.5 * TS, 11.5 * TS].forEach((cx, idx) => {
-    const colors = ['#f7931e', '#339af0', '#2f9e44'];
-    ctx.fillStyle = '#343a40'; ctx.fillRect(cx, 1 * TS + 4, 2 * TS, TS - 6);
-    ctx.fillStyle = '#a5d8ff'; ctx.fillRect(cx + 8, 1 * TS + 10, 2 * TS - 16, TS - 18);
-    ctx.fillStyle = colors[idx];
-    ctx.beginPath(); ctx.arc(cx + TS, 1 * TS + 26, 11, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#1e1e28'; ctx.lineWidth = 1.5; ctx.stroke();
+  [
+    { x: 3 * TS, col: '#f7931e', name: 'CAT' },
+    { x: 7 * TS, col: '#339af0', name: 'BIRD' },
+    { x: 11 * TS, col: '#2f9e44', name: 'DRG' }
+  ].forEach(cap => {
+    ctx.fillStyle = '#343a40'; ctx.fillRect(cap.x + 6, 4, TS - 12, TS - 6);
+    ctx.fillStyle = '#a5d8ff'; ctx.fillRect(cap.x + 10, 10, TS - 20, TS - 18);
+    ctx.fillStyle = cap.col; ctx.beginPath(); ctx.arc(cap.x + TS / 2, 26, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 1.5; ctx.strokeRect(cap.x + 6, 4, TS - 12, TS - 6);
   });
 
-  const tblX = 6 * TS + 6, tblY = 2 * TS + 8, tblW = 3 * TS - 12, tblH = 2 * TS - 16;
-  ctx.fillStyle = '#f8f9fa'; ctx.beginPath(); ctx.roundRect(tblX, tblY, tblW, tblH, 8); ctx.fill();
-  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#d0ebff'; ctx.fillRect(tblX + 16, tblY + 14, 38, 26); ctx.strokeRect(tblX + 16, tblY + 14, 38, 26);
-  ctx.fillStyle = '#ff6b6b'; ctx.fillRect(tblX + 74, tblY + 16, 14, 24);
-  ctx.fillStyle = '#51cf66'; ctx.fillRect(tblX + 96, tblY + 16, 14, 24);
+  const cx = 10 * TS + 6, cy = 6 * TS + 6, cw = 4 * TS - 12, ch = 2 * TS - 12;
+  ctx.fillStyle = '#212529'; ctx.fillRect(cx, cy, cw, ch);
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(cx, cy, cw, ch);
+  ctx.fillStyle = '#1864ab'; ctx.fillRect(cx + 12, cy + 10, 66, 38);
+  ctx.fillStyle = '#2b8a3e'; ctx.fillRect(cx + 90, cy + 10, 66, 38);
+  ctx.fillStyle = '#69db7c'; ctx.fillRect(cx + 18, cy + 18, 40, 4); ctx.fillRect(cx + 18, cy + 28, 52, 4);
+  ctx.fillStyle = '#ffd43b'; ctx.fillRect(cx + 98, cy + 20, 48, 16);
 
-  const compX = 10 * TS + 6, compY = 6 * TS + 6, compW = 4 * TS - 12, compH = 2 * TS - 12;
-  ctx.fillStyle = '#495057'; ctx.fillRect(compX, compY, compW, compH);
-  ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.strokeRect(compX, compY, compW, compH);
-  ctx.fillStyle = '#1864ab'; ctx.fillRect(compX + 12, compY + 10, 68, 42);
-  ctx.fillStyle = '#6ee0a1'; ctx.fillRect(compX + 18, compY + 18, 54, 6);
-  ctx.fillStyle = '#ffd43b'; ctx.fillRect(compX + 18, compY + 30, 38, 6);
-  ctx.fillStyle = '#1864ab'; ctx.fillRect(compX + 94, compY + 10, 68, 42);
-  ctx.fillStyle = '#ff8787'; ctx.beginPath(); ctx.arc(compX + 128, compY + 31, 12, 0, Math.PI * 2); ctx.fill();
+  const tblX = 6 * TS + 8, tblY = 2 * TS + 8, tblW = 3 * TS - 16, tblH = 2 * TS - 16;
+  ctx.fillStyle = '#f8f9fa'; ctx.fillRect(tblX, tblY, tblW, tblH);
+  ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(tblX, tblY, tblW, tblH);
+  ctx.fillStyle = '#d0ebff'; ctx.fillRect(tblX + 12, tblY + 12, 44, 32);
+  ctx.strokeStyle = '#1c7ed6'; ctx.strokeRect(tblX + 12, tblY + 12, 44, 32);
+  ctx.fillStyle = '#495057'; ctx.fillRect(tblX + 82, tblY + 16, 16, 26);
+  ctx.fillStyle = '#fcc419'; ctx.beginPath(); ctx.arc(tblX + 90, tblY + 14, 7, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = '#8c5327'; ctx.fillRect(1 * TS + 4, 5 * TS + 4, 2 * TS - 8, 2 * TS - 8);
-  ctx.strokeStyle = '#3b1f0b'; ctx.strokeRect(1 * TS + 4, 5 * TS + 4, 2 * TS - 8, 2 * TS - 8);
-  ['#e03131','#fcc419','#339af0','#2f9e44'].forEach((col, i) => {
-    ctx.fillStyle = col; ctx.fillRect(1 * TS + 12 + i * 18, 5 * TS + 16, 12, 24);
+  [[1 * TS, 1 * TS], [12 * TS, 1 * TS]].forEach(([sx, sy]) => {
+    ctx.fillStyle = '#495057'; ctx.fillRect(sx + 6, sy + 6, 2 * TS - 12, 2 * TS - 12);
+    ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.strokeRect(sx + 6, sy + 6, 2 * TS - 12, 2 * TS - 12);
+    ['#ff6b6b', '#51cf66', '#339af0', '#fcc419'].forEach((col, i) => {
+      ctx.fillStyle = col; ctx.fillRect(sx + 16 + i * 16, sy + 18, 10, 22);
+      ctx.fillStyle = '#fff'; ctx.fillRect(sx + 16 + i * 16, sy + 46, 10, 18);
+    });
+  });
+
+  [[1 * TS, 5 * TS], [12 * TS, 5 * TS]].forEach(([px, py]) => {
+    ctx.fillStyle = '#f76707'; ctx.fillRect(px + 12, py + 24, 24, 20);
+    ctx.fillStyle = '#37b24d'; ctx.beginPath(); ctx.arc(px + 24, py + 16, 13, 0, Math.PI * 2); ctx.fill();
   });
 }
 
@@ -3659,39 +3730,47 @@ function drawLegoHealHouse(W, H, TS) {
 }
 
 function drawLegoForest(W, H, TS, grid) {
-  // 1. 레고 초원 스터드 베이스판
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 초원 브릭으로 채우기
   drawLegoStuds(0, 0, W, H, '#68c456', '#52ad40');
 
-  // 2. 오솔길(모래색 레고 브릭 길) & 레고 나무 모형 렌더링
+  // 2. 오솔길(모래색 레고 브릭) & 입체 레고 나무 모형 렌더링
+  const drawLegoTreeBlock = (px, py, isConifer) => {
+    // 바닥 그림자
+    ctx.fillStyle = '#469936';
+    ctx.beginPath(); ctx.ellipse(px + 24, py + 43, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // 갈색 레고 브릭 기둥
+    ctx.fillStyle = '#7c4a27';
+    ctx.fillRect(px + 18, py + 29, 12, 14);
+    ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.4;
+    ctx.strokeRect(px + 18, py + 29, 12, 14);
+
+    if (isConifer) {
+      // 침엽수 레고 브릭 (2단 계단형 삼각 브릭 + 상단 스터드)
+      ctx.fillStyle = '#1e7336';
+      ctx.beginPath(); ctx.moveTo(px + 24, py + 12); ctx.lineTo(px + 6, py + 32); ctx.lineTo(px + 42, py + 32); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2f9e44';
+      ctx.beginPath(); ctx.moveTo(px + 24, py + 4); ctx.lineTo(px + 10, py + 21); ctx.lineTo(px + 38, py + 21); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#40c057';
+      ctx.fillRect(px + 20, py + 1, 8, 4);
+    } else {
+      // 활엽수 레고 브릭 (둥근 브릭 + 상단 레고 스터드 2개)
+      ctx.fillStyle = '#2b8a3e';
+      ctx.beginPath(); ctx.roundRect(px + 6, py + 9, 36, 22, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#40c057';
+      ctx.beginPath(); ctx.roundRect(px + 10, py + 5, 28, 13, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#69db7c';
+      ctx.beginPath(); ctx.arc(px + 18, py + 4, 3, 0, Math.PI * 2); ctx.arc(px + 30, py + 4, 3, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+
   for (let y = 0; y < 10; y++) {
     for (let x = 0; x < 15; x++) {
       const ch = grid[y][x];
       const px = x * TS, py = y * TS;
       if (ch === '=' || ch === 'B') {
-        drawLegoStuds(px, py, TS, TS, '#e3c888', '#cbb070');
+        drawLegoStuds(px, py, TS, TS, '#e2c98d', '#cbb070');
       } else if (ch === 'T') {
-        // 나무 그림자
-        ctx.fillStyle = '#4a9e39';
-        ctx.beginPath(); ctx.ellipse(px + 24, py + 41, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
-        // 레고 갈색 나무 기둥 브릭
-        ctx.fillStyle = '#6b4226';
-        ctx.fillRect(px + 18, py + 27, 12, 14);
-        ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.5;
-        ctx.strokeRect(px + 18, py + 27, 12, 14);
-
-        if ((x + y) % 2 === 0) {
-          // 레고 침엽수 트리 (2단 브릭 잎사귀)
-          ctx.fillStyle = '#237a3b';
-          ctx.beginPath(); ctx.moveTo(px + 24, py + 11); ctx.lineTo(px + 7, py + 31); ctx.lineTo(px + 41, py + 31); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#37b24d';
-          ctx.beginPath(); ctx.moveTo(px + 24, py + 2); ctx.lineTo(px + 11, py + 20); ctx.lineTo(px + 37, py + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
-        } else {
-          // 레고 활엽수 트리 (스터드 블록 수관)
-          ctx.fillStyle = '#2f9e44';
-          ctx.beginPath(); ctx.roundRect(px + 7, py + 6, 34, 23, 7); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#51cf66';
-          ctx.fillRect(px + 14, py + 3, 8, 4); ctx.fillRect(px + 26, py + 3, 8, 4);
-        }
+        drawLegoTreeBlock(px, py, (x + y) % 2 === 0);
       }
     }
   }
