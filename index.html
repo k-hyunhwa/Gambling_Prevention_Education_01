@@ -348,7 +348,7 @@ const I18N = {
     },
     guideLines: [
       '【안내원의 모험 규칙 설명】\n이 모험은 총 4단계로 구성되어 있어요!\n① 유혹의 숲 → ② 거짓말의 동굴 → ③ 빚더미 폐허 → ④ 헬프라인 타워',
-      '클린몬의 HP는 100점으로 시작해요! 기술별 반격/오답 피해량이 다르며, HP가 10점 이하가 되거나 회복약(0)을 누르면 [회복실로 이동하시겠습니까?] 창이 나타나요!',
+      '클린몬의 HP는 100점으로 시작해요! 기술별 반격/오답 피해량이 다르며, HP가 20점 미만이 되면 더 이상 도전할 수 없고 회복약 사용 또는 [회복실로 이동하시겠습니까?] 선택 창이 나타나요!',
       '※ 각 단계에서 얻은 회복약은 다음 단계로 넘어가면 0개로 초기화돼요!\n1단계: 구구단(5) | 2단계: 그림 영어단어(4) | 3단계: 세계국기(3) | 4단계: 숫자규칙(3)',
       '【숨은 동물 찾기 특별 보너스!】\n맵 곳곳에 숨어 있는 17마리 동물에게 말을 걸어 보세요! 일반 동물 10마리는 보너스 +30점, [토끼·두더지·원숭이·앵무새·판다] 5마리는 회복약 +1개, [미어캣·카피바라] 2마리는 연구소로 이동해 클린몬 파트너를 변경할 수 있답니다!'
     ],
@@ -407,8 +407,8 @@ const I18N = {
     remLabel: n => `남은문제:${n}개`,
     scoreHud: s => `점수:${s.toLocaleString()}점`,
     battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (정답 시 반격 -${dmg.counter}, 오답 시 공격 -${dmg.wrong} 피해!)`,
-    lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(10점 이하)이라 더 이상 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
-    lowHpUsePotionFirst: (nm, hp) => `${nm}의 HP가 ${hp}점(10점 이하)이라 공격할 수 없다!\n먼저 보유한 회복약을 사용해 체력을 회복하자!`,
+    lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(20점 미만)이라 더 이상 게임에 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm}의 HP가 ${hp}점(20점 미만)이라 공격할 수 없다!\n먼저 보유한 회복약을 사용해 체력을 회복하자!`,
     whatToDo: nm => `${nm}은(는) 무엇을 할까?`,
     actFight: '기술 공격 (퀴즈)',
     actHeal: n => `회복약 (${n}/2개)`,
@@ -426,16 +426,16 @@ const I18N = {
     missMsg: '퀴즈를 틀려 공격이 빗나갔다! (-50점) 보스의 공격이 온다!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm}의 반격 「${skill}」!\n${pnm}은(는) -${dmg}의 타격을 입었다!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm}의 「${skill}」 공격!\n${pnm}은(는) -${dmg}의 피해를 입었다!`,
-    healConfirmBadge: '⚠️ 회복실 이동 안내',
+    healConfirmBadge: '⚠️ 체력 위험 (HP 20점 미만)',
     healConfirmTitle: '회복실로 이동하시겠습니까?',
     healConfirmDesc: (nm, hp, maxhp) => `${nm}의 현재 HP는 ${hp}/${maxhp}이며 보유 회복약은 ${GAME.potions}/2개입니다.\n마을 [③ 회복실]로 이동해 미니게임을 풀고 회복약을 얻으시겠습니까?`,
     healConfirmYes: '예 (회복실로 이동)',
-    healConfirmNo: '아니오 (계속 싸우기)',
-    potionConfirmBadge: '🧪 체력 위험 (HP 10점 이하)',
+    healConfirmNo: '아니오 (창 닫기)',
+    potionConfirmBadge: '🧪 체력 위험 (HP 20점 미만)',
     potionConfirmTitle: '회복약을 사용하시겠습니까?',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}의 현재 HP가 ${hp}/${maxhp}(10점 이하)라 더 이상 도전할 수 없습니다.\n보유 중인 회복약(${pot}/2개)을 사용해 HP +50을 회복하시겠습니까?`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}의 현재 HP가 ${hp}/${maxhp}(20점 미만)라 더 이상 게임에 도전할 수 없습니다.\n보유 중인 회복약(${pot}/2개)을 사용해 HP +50을 회복하시겠습니까?`,
     potionConfirmYes: '예 (회복약 사용 +50)',
-    potionConfirmNo: '아니오',
+    potionConfirmNo: '아니오 (창 닫기)',
     moveToHealMsg: nm => `${nm}과(와) 함께 마을 [③ 회복실]로 이동했다!\n간호사에게 말을 걸어 회복약(최대 2개)을 얻은 뒤 전투에서 사용하자!`,
     faintMsg: nm => `${nm}의 체력이 0이 되어 더 이상 전투에 도전할 수 없다!`,
     stageWin: (st, enm, lv) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n(레벨 Lv.${lv} 상승! ※ 다음 단계 진입 시 회복약 개수는 0개로 초기화됩니다.)`,
@@ -506,7 +506,7 @@ const I18N = {
     },
     guideLines: [
       '【Guide\'s Rules】\n4 Stages: ① Forest → ② Cave → ③ Ruins → ④ Helpline Tower!',
-      'Cleanmon starts with 100 HP! Each skill has tailored counter/wrong damage. At ≤10 HP or clicking Potion(0), you can move to the [Healing House]!',
+      'Cleanmon starts with 100 HP! Each skill has tailored counter/wrong damage. Below 20 HP, you cannot challenge and a prompt asks to use a Potion or move to the [Healing House]!',
       '※ Potions reset to 0 when moving to the next stage!\nStage 1: Multiplication (5) | Stage 2: Picture English (4) | Stage 3: Flags (3) | Stage 4: Patterns (3)',
       '【Hidden Animals Special Bonus!】\nFind 17 hidden animals across the maps! 10 animals give +30 bonus pts, [Rabbit, Mole, Monkey, Parrot, Panda] grant +1 Potion, and [Meerkat, Capybara] let you visit the Lab to change your Cleanmon!'
     ],
@@ -553,8 +553,8 @@ const I18N = {
     remLabel: n => `Left:${n}`,
     scoreHud: s => `Score:${s.toLocaleString()}`,
     battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss} appeared! (Correct = -${dmg.counter} counter, Wrong = -${dmg.wrong} damage!)`,
-    lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (10 or less), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
-    lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (10 or less), so you cannot attack!\nUse your Potion first to recover HP!`,
+    lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (below 20), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (below 20), so you cannot attack!\nUse your Potion first to recover HP!`,
     whatToDo: nm => `What will ${nm} do?`,
     actFight: 'Attack (Quiz)',
     actHeal: n => `Potion (${n}/2)`,
@@ -572,16 +572,16 @@ const I18N = {
     missMsg: 'Wrong answer! (-50 pts) The boss attacks!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} counterattacked with "${skill}"!\n${pnm} took -${dmg} damage!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} used "${skill}"!\n${pnm} took -${dmg} damage!`,
-    healConfirmBadge: '⚠️ Healing Room Confirmation',
+    healConfirmBadge: '⚠️ Low HP Warning (<20 HP)',
     healConfirmTitle: 'Move to the Healing Room?',
     healConfirmDesc: (nm, hp, maxhp) => `${nm}'s HP is ${hp}/${maxhp} (Potions: ${GAME.potions}/2).\nWould you like to move to [③ Healing House]?`,
     healConfirmYes: 'Yes (Go to Healing Room)',
-    healConfirmNo: 'No (Keep Fighting)',
-    potionConfirmBadge: '🧪 Low HP Warning (≤10 HP)',
+    healConfirmNo: 'No (Close)',
+    potionConfirmBadge: '🧪 Low HP Warning (<20 HP)',
     potionConfirmTitle: 'Use a Potion now?',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}'s HP is ${hp}/${maxhp} (10 or less), so you cannot challenge right now.\nUse 1 Potion (${pot}/2 left) to recover +50 HP?`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}'s HP is ${hp}/${maxhp} (below 20), so you cannot challenge right now.\nUse 1 Potion (${pot}/2 left) to recover +50 HP?`,
     potionConfirmYes: 'Yes (Use Potion +50)',
-    potionConfirmNo: 'No',
+    potionConfirmNo: 'No (Close)',
     moveToHealMsg: nm => `Moved to [③ Healing House] with ${nm}!\nWin Potions (max 2) from the nurse and use them in battle!`,
     faintMsg: nm => `${nm}'s HP dropped to 0, so you can no longer challenge in battle!`,
     stageWin: (st, enm, lv) => `Cleared 【${st}】 and defeated ${enm}!\n(Lv.${lv} · Potions reset to 0 for the next stage!)`,
@@ -652,7 +652,7 @@ const I18N = {
     },
     guideLines: [
       '【引导员的冒险规则】\n共4个阶段：① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔！',
-      '洁净怪兽初始HP为100点！各技能的反击与答错伤害不同；当HP≤10点或点击恢复药(0)时，会弹出【要前往恢复室吗？】提示窗！',
+      '洁净怪兽初始HP为100点！各技能的反击与答错伤害不同；当HP低于20点时无法继续挑战，并会弹出使用恢复药或【要前往恢复室吗？】选择窗！',
       '※ 进入下一阶段时恢复药数量会清零！\n第1阶段：乘法(5) | 第2阶段：看图猜英语(4) | 第3阶段：国旗(3) | 第4阶段：数字规律(3)',
       '【寻找隐藏小动物特别奖励！】\n地图各处藏着17只小动物！其中10只奖励+30分，找到【兔子、鼹鼠、猴子、鹦鹉、熊猫】可获得1瓶恢复药，找到【狐獴、水豚】还可前往研究所更换洁净怪兽伙伴！'
     ],
@@ -699,8 +699,8 @@ const I18N = {
     remLabel: n => `剩余:${n}题`,
     scoreHud: s => `得分:${s.toLocaleString()}分`,
     battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss}出现了！（答对受反击 -${dmg.counter}，答错受攻击 -${dmg.wrong} 伤害！）`,
-    lowHpNoChallenge: (nm, hp) => `${nm} 当前HP为 ${hp} 点（10点以下），无法继续挑战！\n请先使用恢复药，或前往【③ 恢复室】获取恢复药！`,
-    lowHpUsePotionFirst: (nm, hp) => `${nm} 当前HP为 ${hp} 点（10点以下），无法攻击！\n请先使用手中的恢复药恢复体力！`,
+    lowHpNoChallenge: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法继续挑战！\n请先使用恢复药，或前往【③ 恢复室】获取恢复药！`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法攻击！\n请先使用手中的恢复药恢复体力！`,
     whatToDo: nm => `${nm} 要做什么？`,
     actFight: '技能攻击 (答题)',
     actHeal: n => `恢复药 (${n}/2瓶)`,
@@ -718,16 +718,16 @@ const I18N = {
     missMsg: '答题错误，攻击落空了！（-50分）首领发起了攻击！',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} 发动反击「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} 使出了「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
-    healConfirmBadge: '⚠️ 前往恢复室确认',
+    healConfirmBadge: '⚠️ 体力危急 (HP 低于20点)',
     healConfirmTitle: '要前往恢复室吗？',
     healConfirmDesc: (nm, hp, maxhp) => `${nm} 当前体力为 ${hp}/${maxhp}（恢复药：${GAME.potions}/2瓶）。\n是否前往村里的【③ 恢复室】玩小游戏获取恢复药？`,
     healConfirmYes: '是 (前往恢复室)',
-    healConfirmNo: '否 (继续战斗)',
-    potionConfirmBadge: '🧪 体力危急 (HP 10点以下)',
+    healConfirmNo: '否 (关闭窗口)',
+    potionConfirmBadge: '🧪 体力危急 (HP 低于20点)',
     potionConfirmTitle: '要使用恢复药吗？',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm} 当前HP为 ${hp}/${maxhp}（10点以下），无法继续挑战。\n是否立即使用恢复药（剩余 ${pot}/2瓶）恢复 +50 HP？`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm} 当前HP为 ${hp}/${maxhp}（低于20点），无法继续挑战。\n是否立即使用恢复药（剩余 ${pot}/2瓶）恢复 +50 HP？`,
     potionConfirmYes: '是 (使用恢复药 +50)',
-    potionConfirmNo: '否',
+    potionConfirmNo: '否 (关闭窗口)',
     moveToHealMsg: nm => `已和 ${nm} 一起前往【③ 恢复室】！\n快向护士对话获取恢复药（最多2瓶），并在战斗中使用吧！`,
     faintMsg: nm => `${nm} 的体力降为 0，无法继续挑战！`,
     stageWin: (st, enm, lv) => `恭喜！通关【${st}】击败了 ${enm}！\n（等级 Lv.${lv} ※ 进入下一阶段恢复药将重置为0瓶！）`,
@@ -798,7 +798,7 @@ const I18N = {
     },
     guideLines: [
       '【Правила от Гида】\n4 этапа: ① Лес → ② Пещера → ③ Руины → ④ Башня 1336!',
-      'Начальное HP Клинмона — 100! У каждого навыка свой урон при контрударе и ошибке. При HP ≤ 10 или нажатии Зелье(0) можно перейти в [Медпункт]!',
+      'Начальное HP Клинмона — 100! У каждого навыка свой урон при контрударе и ошибке. При HP меньше 20 нельзя продолжать бой — появится окно выбора зелья или перехода в [Медпункт]!',
       '※ При переходе на следующий этап зелья сбрасываются до 0!\nЭтап 1: Умножение(5) | Этап 2: Англ. слова(4) | Этап 3: Флаги(3) | Этап 4: Ряды(3)',
       '【Особый бонус за поиск животных!】\nНайдите 17 зверьков! 10 дают +30 очков, [Кролик, Крот, Обезьяна, Попугай, Панда] дарят +1 Зелье, а [Сурикат, Капибара] позволяют перейти в Лабораторию и сменить Клинмона!'
     ],
@@ -845,8 +845,8 @@ const I18N = {
     remLabel: n => `Осталось:${n}`,
     scoreHud: s => `Счет:${s.toLocaleString()}`,
     battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\nПоявился ${boss}! (Верно = -${dmg.counter} контрудар, Ошибка = -${dmg.wrong} урон!)`,
-    lowHpNoChallenge: (nm, hp) => `У ${nm} осталось ${hp} HP (10 или меньше) — нельзя продолжать бой!\nИспользуйте зелье или сходите в [③ Медпункт] за зельем!`,
-    lowHpUsePotionFirst: (nm, hp) => `У ${nm} осталось ${hp} HP (10 или меньше) — атака невозможна!\nСначала используйте зелье для восстановления HP!`,
+    lowHpNoChallenge: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — нельзя продолжать бой!\nИспользуйте зелье или сходите в [③ Медпункт] за зельем!`,
+    lowHpUsePotionFirst: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — атака невозможна!\nСначала используйте зелье для восстановления HP!`,
     whatToDo: nm => `Что сделает ${nm}?`,
     actFight: 'Атака (Викторина)',
     actHeal: n => `Зелье (${n}/2 шт.)`,
@@ -864,16 +864,16 @@ const I18N = {
     missMsg: 'Ошибка! (-50 очков) Босс атакует!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} контратакует «${skill}»!\n${pnm} получает -${dmg} урона!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} использует «${skill}»!\n${pnm} получает -${dmg} урона!`,
-    healConfirmBadge: '⚠️ Переход в Медпункт',
+    healConfirmBadge: '⚠️ Низкое HP (< 20)',
     healConfirmTitle: 'Перейти в Медпункт?',
     healConfirmDesc: (nm, hp, maxhp) => `Текущее HP ${nm}: ${hp}/${maxhp} (Зелий: ${GAME.potions}/2).\nПерейти в [③ Медпункт] за зельем?`,
     healConfirmYes: 'Да (В Медпункт)',
-    healConfirmNo: 'Нет (Продолжить бой)',
-    potionConfirmBadge: '🧪 Низкое HP (≤10)',
+    healConfirmNo: 'Нет (Закрыть)',
+    potionConfirmBadge: '🧪 Низкое HP (< 20)',
     potionConfirmTitle: 'Использовать зелье?',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `У ${nm} осталось ${hp}/${maxhp} HP (10 или меньше) — нельзя продолжать бой.\nИспользовать зелье (${pot}/2 шт.) для восстановления +50 HP?`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `У ${nm} осталось ${hp}/${maxhp} HP (меньше 20) — нельзя продолжать бой.\nИспользовать зелье (${pot}/2 шт.) для восстановления +50 HP?`,
     potionConfirmYes: 'Да (Зелье +50 HP)',
-    potionConfirmNo: 'Нет',
+    potionConfirmNo: 'Нет (Закрыть)',
     moveToHealMsg: nm => `Вы перешли в [③ Медпункт] с ${nm}!\nПолучите зелья (макс. 2) и используйте их в бою!`,
     faintMsg: nm => `HP ${nm} упало до 0 — продолжать бой невозможно!`,
     stageWin: (st, enm, lv) => `Пройдено 【${st}】! Побежден ${enm}!\n(Lv.${lv} · На новом этапе зелья сбрасываются до 0!)`,
@@ -3242,9 +3242,11 @@ async function startStageBattle(stageId) {
     return;
   }
 
-  if (GAME.mon.hp <= 10) {
+  // 클린몬 HP 점수가 20점 미만이면 더 이상 게임에 도전할 수 없도록 차단 후 선택 창 표시
+  if (GAME.mon.hp < 20) {
     SFX.no();
     if (GAME.potions > 0) {
+      // 1. 회복약이 있는 경우: "회복약을 사용하시겠습니까?"
       const usePot = await askUsePotion();
       if (usePot) {
         GAME.potions--;
@@ -3258,6 +3260,7 @@ async function startStageBattle(stageId) {
         return;
       }
     } else {
+      // 2. 회복약이 없는 경우: "회복실로 이동하시겠습니까?"
       const goHealRoom = await askMoveToHealingRoom();
       if (goHealRoom) {
         GAME.phase = 'world';
@@ -3322,7 +3325,7 @@ async function startStageBattle(stageId) {
       continue;
     }
 
-    if (GAME.mon.hp <= 10) {
+    if (GAME.mon.hp < 20) {
       SFX.no();
       if (GAME.potions > 0) {
         hideTb();
@@ -3403,7 +3406,7 @@ async function startStageBattle(stageId) {
       ));
     }
 
-    if (GAME.mon.hp <= 10) {
+    if (GAME.mon.hp < 20) {
       SFX.no();
       if (GAME.potions > 0) {
         hideTb();
@@ -3445,7 +3448,7 @@ async function startStageBattle(stageId) {
 
   document.querySelectorAll('.stat').forEach(e => e.remove());
 
-  if (GAME.mon.hp <= 10) {
+  if (GAME.mon.hp < 20) {
     GAME.phase = 'world';
     hideTb();
     return;
