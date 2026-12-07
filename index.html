@@ -52,7 +52,11 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .menu .mi{display:flex;align-items:center;padding-left:2.4cqw;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu .mi.on::before{content:"▶";position:absolute;left:0;font-size:.8em;top:50%;transform:translateY(-50%);color:var(--btn)}
 .menu.battle{right:1.5%;bottom:2%;width:44%;height:29%;grid-template-columns:1fr;grid-template-rows:1fr 1fr;align-content:center}
-.menu.moves{left:1.5%;right:1.5%;bottom:2%;height:29%;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;align-content:center}
+.menu.moves{left:1.5%;right:1.5%;bottom:2%;height:29%;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;align-content:center;gap:.6cqw 1cqw;padding:1.4cqw 1.6cqw}
+.menu.moves .mi{white-space:normal;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25;padding-left:2.2cqw;gap:.35cqw}
+.menu.moves .mi .mv-name{font-size:2.55cqw;font-weight:700;color:var(--ink)}
+.menu.moves .mi .mv-dmg{font-size:1.95cqw;font-weight:700;color:#495057;background:#efecc8;padding:.2cqw .65cqw;border-radius:.55cqw;border:.2cqw solid #d4cfa3}
+.menu.moves .mi.on .mv-dmg{background:#ffe066;border-color:#b8860b;color:#1e1e2a}
 .panel{position:absolute;inset:2% 2%;display:flex;flex-direction:column;z-index:8;padding:2cqw 2.6cqw}
 .panel h3{margin:0 0 1.2cqw;font:400 3.8cqw/1.1 var(--f-title);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:1.5cqw}
 .panel h3 small{font:700 2.3cqw var(--f-ui);color:#6a6a86}
@@ -382,6 +386,7 @@ const I18N = {
     alreadyClear: st => `이미 ${st}의 모든 문제를 해결했다!\n북쪽 길로 이동해 다음 단계로 나아가자!`,
     remLabel: n => `남은문제:${n}개`,
     scoreHud: s => `점수:${s.toLocaleString()}점`,
+    moveDmgTag: (c, w) => `정답 반격 -${c} / 오답 -${w}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (기술별 피해량이 다르니 전략적으로 선택하자!)`,
     lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(20점 미만)이라 더 이상 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
     lowHpUsePotionFirst: (nm, hp) => `${nm}의 HP가 ${hp}점(20점 미만)이라 공격할 수 없다!\n먼저 보유한 회복약을 사용해 체력을 회복하자!`,
@@ -532,6 +537,7 @@ const I18N = {
     alreadyClear: st => `You already cleared ${st}! Head north to the next stage!`,
     remLabel: n => `Left:${n}`,
     scoreHud: s => `Score:${s.toLocaleString()}`,
+    moveDmgTag: (c, w) => `Hit -${c} / Miss -${w}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss} appeared! (Each skill has different counter/wrong damage!)`,
     lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (under 20), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
     lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (under 20), so you cannot attack!\nUse your Potion first to recover HP!`,
@@ -682,6 +688,7 @@ const I18N = {
     alreadyClear: st => `你已经通关了 ${st}！沿着北侧道路前往下一阶段吧！`,
     remLabel: n => `剩余:${n}题`,
     scoreHud: s => `得分:${s.toLocaleString()}分`,
+    moveDmgTag: (c, w) => `答对反击 -${c} / 答错 -${w}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}出现了！（不同技能的反击/攻击伤害不同，请策略选择！）`,
     lowHpNoChallenge: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法继续挑战！\n请先使用恢复药，或前往【③ 恢复室】获取恢复药！`,
     lowHpUsePotionFirst: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法攻击！\n请先使用手中的恢复药恢复体力！`,
@@ -832,6 +839,7 @@ const I18N = {
     alreadyClear: st => `Этап ${st} уже пройден! Идите на север!`,
     remLabel: n => `Осталось:${n}`,
     scoreHud: s => `Счет:${s.toLocaleString()}`,
+    moveDmgTag: (c, w) => `Верно -${c} / Ошибка -${w}`,
     battleIntro: (st, title, boss) => `【${st} - ${title}】\nПоявился ${boss}! (Урон зависит от выбранного навыка!)`,
     lowHpNoChallenge: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — нельзя продолжать бой!\nИспользуйте зелье или сходите в [③ Медпункт] за зельем!`,
     lowHpUsePotionFirst: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — атака невозможна!\nСначала используйте зелье для восстановления HP!`,
@@ -1403,23 +1411,23 @@ const CLEANMON_BASE = [
     skillDamage: [
       { counter: 20, wrong: 35 }, // 1. 하트 방패 막기 (정답 -20, 오답 -35)
       { counter: 30, wrong: 30 }, // 2. 단호한 거절 (정답 -30, 오답 -30)
-      { counter: 25, wrong: 35 }  // 3. 기사 투구 돌진 (정답 -25, 오답 -35)
+      { counter: 25, wrong: 30 }  // 3. 기사 투구 돌진 (정답 -25, 오답 -30)
     ]
   },
   {
     id: 'bird', hp: 100, atk: 26,
     skillDamage: [
       { counter: 30, wrong: 30 }, // 1. 클로버 바람 (정답 -30, 오답 -30)
-      { counter: 35, wrong: 25 }, // 2. 이성의 날갯짓 (정답 -35, 오답 -25)
-      { counter: 25, wrong: 35 }  // 3. 확률 꿰뚫기 (정답 -25, 오답 -35)
+      { counter: 30, wrong: 25 }, // 2. 이성의 날갯짓 (정답 -30, 오답 -25)
+      { counter: 25, wrong: 30 }  // 3. 확률 꿰뚫기 (정답 -25, 오답 -30)
     ]
   },
   {
     id: 'dragon', hp: 100, atk: 25,
     skillDamage: [
-      { counter: 20, wrong: 40 }, // 1. 황금 열쇠의 빛 (정답 -20, 오답 -40)
+      { counter: 35, wrong: 25 }, // 1. 황금 열쇠의 빛 (정답 -35, 오답 -25)
       { counter: 30, wrong: 30 }, // 2. 1336 수호 광선 (정답 -30, 오답 -30)
-      { counter: 25, wrong: 35 }  // 3. 용기의 브레스 (정답 -25, 오답 -35)
+      { counter: 20, wrong: 35 }  // 3. 용기의 브레스 (정답 -20, 오답 -35)
     ]
   }
 ];
@@ -2672,7 +2680,12 @@ function choose(itemsOrGetter, { cls = '', cols = 1, start = 0 } = {}) {
     if (cols > 1) el.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
     let idx = start; const n = items.length;
     const btns = items.map((t, i) => {
-      const b = document.createElement('button'); b.className = 'mi'; b.textContent = t;
+      const b = document.createElement('button'); b.className = 'mi';
+      if (t && typeof t === 'object') {
+        b.innerHTML = `<span class="mv-name">${t.name}</span><span class="mv-dmg">${t.sub}</span>`;
+      } else {
+        b.textContent = t;
+      }
       b.onclick = () => { idx = i; render(); done(i); };
       el.appendChild(b); return b;
     });
@@ -2680,7 +2693,12 @@ function choose(itemsOrGetter, { cls = '', cols = 1, start = 0 } = {}) {
     function render() {
       const curItems = getItems();
       btns.forEach((b, i) => {
-        b.textContent = curItems[i];
+        const it = curItems[i];
+        if (it && typeof it === 'object') {
+          b.innerHTML = `<span class="mv-name">${it.name}</span><span class="mv-dmg">${it.sub}</span>`;
+        } else {
+          b.textContent = it;
+        }
         b.classList.toggle('on', i === idx);
       });
     }
@@ -3524,7 +3542,10 @@ async function startStageBattle(stageId) {
     const mIdx = await choose(() => {
       const moves = T().cleanmons[GAME.monIdx].moves;
       const sd = CLEANMON_BASE[GAME.monIdx].skillDamage;
-      return moves.map((mv, i) => `${mv} (O:-${sd[i].counter}/X:-${sd[i].wrong})`);
+      return moves.map((mv, i) => ({
+        name: mv,
+        sub: T().moveDmgTag(sd[i].counter, sd[i].wrong)
+      }));
     }, { cls: 'moves', cols: 3 });
 
     const qRes = await askStageQuiz(stageId, mIdx);
