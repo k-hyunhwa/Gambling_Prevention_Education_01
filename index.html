@@ -178,8 +178,7 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 .dpad button{position:absolute;width:44px;height:44px;background:var(--pad);border:0;color:#c9c6e0;font-size:18px;box-shadow:0 4px 0 #0007;cursor:pointer;touch-action:none}
 .dpad button:active,.dpad button.press{transform:translateY(2px);box-shadow:0 2px 0 #0007;color:#ffd84a;background:#3a3a4a}
 .dpad .u{left:44px;top:0;border-radius:8px 8px 0 0}.dpad .d{left:44px;bottom:0;border-radius:0 0 8px 8px}
-.dpad .l{left:0;top:44px;border-radius:8px 0 0 8px}.dpad .r{right:0;top:44px;border-radius:8px 8px 0 0}
-.dpad .r{border-radius:0 8px 8px 0}
+.dpad .l{left:0;top:44px;border-radius:8px 0 0 8px}.dpad .r{right:0;top:44px;border-radius:8px 8px 8px 0}
 .dpad .c{position:absolute;left:44px;top:44px;width:44px;height:44px;background:var(--pad)}
 .ab{grid-column:3;justify-self:center;display:flex;align-items:center;justify-content:center}
 .ab button{min-width:124px;height:74px;padding:0 16px;border-radius:24px;background:radial-gradient(circle at 35% 30%,#ff6b9d,var(--btn) 58%,var(--btn-dark));border:3px solid #fff5;color:#fff;font:400 18px/1.25 var(--f-title);text-align:center;box-shadow:0 6px 0 #5a1530,0 10px 18px #0006;cursor:pointer;touch-action:none;transition:transform .08s;word-break:keep-all}
@@ -286,33 +285,6 @@ body{font-family:var(--f-ui);display:flex;flex-direction:column;justify-content:
 // ================== 0. 구글 스프레드시트 웹앱 API URL ==================
 const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyLHqu-qgIa5KqwIC4JNqiH4cHBvEGAyxl8tQqH4BrbzEsX9GXOuOhPqjBWbO82PpYy/exec";
 
-// ================== 0-2. 클린몬 파트너 기술별 반격(-counter) / 오답(-wrong) 피해량 테이블 ==================
-// 인덱스: [기술0, 기술1, 기술2]
-// 방패냥(0): 하트 방패 막기(반격 -20, 오답 -35), 단호한 거절(반격 -30, 오답 -30), 기사 투구 돌진(반격 -25, 오답 -35)
-// 맑음새(1): 클로버 바람(반격 -30, 오답 -30), 이성의 날개짓(반격 -35, 오답 -25), 확률 꿰뚫기(반격 -25, 오답 -35)
-// 지킴룡(2): 황금열쇠의 빛(반격 -20, 오답 -40), 1336 수호광선(반격 -30, 오답 -30), 용기의 브레스(반격 -25, 오답 -35)
-const MOVE_DAMAGE_TABLE = [
-  [
-    { counter: 20, wrong: 35 },
-    { counter: 30, wrong: 30 },
-    { counter: 25, wrong: 35 }
-  ],
-  [
-    { counter: 30, wrong: 30 },
-    { counter: 35, wrong: 25 },
-    { counter: 25, wrong: 35 }
-  ],
-  [
-    { counter: 20, wrong: 40 },
-    { counter: 30, wrong: 30 },
-    { counter: 25, wrong: 35 }
-  ]
-];
-
-function getMoveDamage(monIdx, moveIdx) {
-  return (MOVE_DAMAGE_TABLE[monIdx] && MOVE_DAMAGE_TABLE[monIdx][moveIdx]) || { counter: 30, wrong: 40 };
-}
-
 // ================== 1. 다국어 사전 (한국어 / English / 中文 / Русский) ==================
 const I18N = {
   ko: {
@@ -348,9 +320,9 @@ const I18N = {
     },
     guideLines: [
       '【안내원의 모험 규칙 설명】\n이 모험은 총 4단계로 구성되어 있어요!\n① 유혹의 숲 → ② 거짓말의 동굴 → ③ 빚더미 폐허 → ④ 헬프라인 타워',
-      '클린몬의 HP는 100점으로 시작해요! 기술별 반격/오답 피해량이 다르며, HP가 20점 미만이 되면 더 이상 도전할 수 없고 회복약 사용 또는 [회복실로 이동하시겠습니까?] 선택 창이 나타나요!',
+      '클린몬의 HP는 100점으로 시작하며 선택한 기술에 따라 보스에게 받는 피해(정답 반격 / 오답 공격)가 달라져요! HP가 20점 미만이 되면 회복약 사용 또는 [회복실로 이동하시겠습니까?] 선택 창이 나타나요!',
       '※ 각 단계에서 얻은 회복약은 다음 단계로 넘어가면 0개로 초기화돼요!\n1단계: 구구단(5) | 2단계: 그림 영어단어(4) | 3단계: 세계국기(3) | 4단계: 숫자규칙(3)',
-      '【숨은 동물 찾기 특별 보너스!】\n맵 곳곳에 숨어 있는 17마리 동물에게 말을 걸어 보세요! 일반 동물 10마리는 보너스 +30점, [토끼·두더지·원숭이·앵무새·판다] 5마리는 회복약 +1개, [미어캣·카피바라] 2마리는 연구소로 이동해 클린몬 파트너를 변경할 수 있답니다!'
+      '【숨은 동물 찾기 특별 보너스!】\n마을과 1~4단계 맵에 숨은 17마리 동물을 찾아 말을 걸어 보세요!\n• 토끼, 두더지, 원숭이, 앵무새, 판다 → 회복약 1개 획득!\n• 미어캣, 카피바라 → 파트너 클린몬 변경 기회! | 나머지 10마리 → +30점!'
     ],
     animals: ['토끼', '다람쥐', '여우', '참새', '너구리', '두더지', '사슴', '개구리', '박쥐', '미어캣', '원숭이', '카피바라', '앵무새', '백조', '햄스터', '판다', '독수리'],
     animalPlaces: [
@@ -361,15 +333,15 @@ const I18N = {
       '헬프라인 타워 나무 오두막집 근처', '헬프라인 타워 헬기 착륙장 근처', '헬프라인 타워 케이블카 근처'
     ],
     animalFound: (nm, place, cnt) => `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n보너스 점수 +30점 획득! (발견한 동물: ${cnt}/17마리)`,
-    animalFoundPotion: (nm, place, cnt, pot, full) => full
-      ? `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n회복약 선물을 주려 했지만 이미 최대치(2/2개)를 보유 중이야! (발견한 동물: ${cnt}/17마리)`
-      : `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n특별 선물로 【회복약 1개】 획득! (보유 회복약: ${pot}/2개 · 발견: ${cnt}/17마리)`,
-    animalSwapBadge: '🐾 숨은 동물 특별 이벤트',
-    animalSwapTitle: '클린몬 몬스터를 변경하시겠습니까?',
-    animalSwapDesc: (nm, place, cnt) => `${place}에서 귀여운 【${nm}】을(를) 찾았습니다! (발견: ${cnt}/17마리)\n[예]를 누르면 ② 연구소로 이동하여 파트너 클린몬을 변경할 수 있습니다.`,
-    animalSwapYes: '예 (연구소로 이동)',
-    animalSwapNo: '아니오',
-    moveToLabSwapMsg: '② 클린몬 연구소로 이동했다!\n연구원에게 말을 걸어 새로운 파트너 클린몬을 선택하자!',
+    animalFoundPotion: (nm, place, cnt, pot, isMax) => isMax
+      ? `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n회복약 선물을 주려 했지만 이미 회복약을 최대 개수(2/2개)만큼 가지고 있어! (발견한 동물: ${cnt}/17마리)`
+      : `와! ${place}에 숨어 있던 귀여운 【${nm}】을(를) 찾았다!\n특별 선물로 【회복약 1개】 획득! (보유 회복약: ${pot}/2개 · 발견한 동물: ${cnt}/17마리)`,
+    animalFoundChangeBadge: '✨ 신비한 파트너 변경 찬스',
+    animalFoundChangeTitle: '클린몬 몬스터를 변경하시겠습니까?',
+    animalFoundChangeDesc: (nm, place, cnt) => `${place}에 숨어 있던 신비한 【${nm}】을(를) 찾았습니다! (발견: ${cnt}/17마리)\n[예]를 누르면 ② 클린몬 연구소로 이동해 파트너 클린몬을 변경할 수 있습니다.`,
+    animalFoundChangeYes: '예 (연구소로 이동)',
+    animalFoundChangeNo: '아니오',
+    moveToLabMsg: '② 클린몬 연구소로 이동했다! 연구원에게 말을 걸면 파트너 클린몬을 변경할 수 있다!',
     starterTitle: '함께할 파트너 클린몬을 선택하세요!',
     starterFoot: '클린몬을 선택해야 유혹의 숲으로 갈 수 있어요',
     cleanmons: [
@@ -386,11 +358,15 @@ const I18N = {
       {
         name: '지킴룡', type: '황금열쇠·용기',
         desc: '황금 열쇠로 희망의 문을 열고 1336 도움을 전하는 초록 드래곤 파트너',
-        moves: ['황금열쇠의 빛', '1336 수호광선', '용기의 브레스']
+        moves: ['황금 열쇠의 빛', '1336 수호 광선', '용기의 브레스']
       }
     ],
     researcherAsk: '클린몬 연구원: 어서 와! 도박의 유혹에 맞서 싸울 파트너 클린몬을 골라 보렴!',
     researcherGot: nm => `든든한 파트너 【${nm}】을(를) 얻었다!\n회복약은 마을 아래쪽 [③ 회복실]에서 미니게임을 풀어야 얻을 수 있어! (최대 2개)\n북쪽 [1단계: 유혹의 숲]으로 출발하자!`,
+    researcherChangeAsk: nm => `연구원: 어서 와! 현재 파트너는 【${nm}】이구나!\n새로운 파트너 클린몬으로 변경할까?`,
+    researcherChangeYes: '예 (클린몬 변경하기)',
+    researcherChangeNo: '아니오 (그대로 유지)',
+    researcherChanged: nm => `파트너를 【${nm}】(으)로 변경했다! 새로운 기술 전략으로 모험을 이어가자!`,
     researcherHeal: nm => `연구원: ${nm}의 상태를 확인했어! 체력 회복용 회복약은 아래쪽 [③ 회복실] 집에서 게임을 풀어야 얻을 수 있어!`,
     healerNeedMon: '회복실 간호사: 먼저 위쪽 [② 연구소]에서 파트너 클린몬을 선택한 뒤에 찾아오렴!',
     healerMaxPotion: '회복실 간호사: 이미 회복약을 최대 개수(2개)만큼 가지고 있구나!\n보유한 회복약을 사용한 뒤에 다시 찾아오렴!',
@@ -406,8 +382,8 @@ const I18N = {
     alreadyClear: st => `이미 ${st}의 모든 문제를 해결했다!\n북쪽 길로 이동해 다음 단계로 나아가자!`,
     remLabel: n => `남은문제:${n}개`,
     scoreHud: s => `점수:${s.toLocaleString()}점`,
-    battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (정답 시 반격 -${dmg.counter}, 오답 시 공격 -${dmg.wrong} 피해!)`,
-    lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(20점 미만)이라 더 이상 게임에 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}이(가) 나타났다! (기술별 피해량이 다르니 전략적으로 선택하자!)`,
+    lowHpNoChallenge: (nm, hp) => `${nm}의 현재 HP가 ${hp}점(20점 미만)이라 더 이상 도전할 수 없다!\n회복약을 사용하거나 마을 [③ 회복실]에서 회복약을 구해 오자!`,
     lowHpUsePotionFirst: (nm, hp) => `${nm}의 HP가 ${hp}점(20점 미만)이라 공격할 수 없다!\n먼저 보유한 회복약을 사용해 체력을 회복하자!`,
     whatToDo: nm => `${nm}은(는) 무엇을 할까?`,
     actFight: '기술 공격 (퀴즈)',
@@ -415,7 +391,7 @@ const I18N = {
     noPotion: '회복약이 없다! 마을의 [③ 회복실]에서 게임을 풀어야 얻을 수 있어!',
     usedPotion: nm => `회복약을 사용했다! ${nm}의 HP가 +50 회복되었다!`,
     quizRem: n => `남은 문제: ${n}개`,
-    quizSkill: (mv, dmg) => `기술: ${mv} (반격 -${dmg.counter} / 오답 -${dmg.wrong})`,
+    quizSkill: mv => `기술: ${mv}`,
     quizTimer: '8초 이내 정답 시 급소 공격(1.5배) + 75점! (일반 정답 +50점 / 오답 -50점)',
     quizCrit: '정답! 8초 이내 급소 공격! (+75점)',
     quizOk: '정답입니다! (+50점)',
@@ -426,16 +402,16 @@ const I18N = {
     missMsg: '퀴즈를 틀려 공격이 빗나갔다! (-50점) 보스의 공격이 온다!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm}의 반격 「${skill}」!\n${pnm}은(는) -${dmg}의 타격을 입었다!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm}의 「${skill}」 공격!\n${pnm}은(는) -${dmg}의 피해를 입었다!`,
-    healConfirmBadge: '⚠️ 체력 위험 (HP 20점 미만)',
+    healConfirmBadge: '⚠️ 회복실 이동 안내',
     healConfirmTitle: '회복실로 이동하시겠습니까?',
     healConfirmDesc: (nm, hp, maxhp) => `${nm}의 현재 HP는 ${hp}/${maxhp}이며 보유 회복약은 ${GAME.potions}/2개입니다.\n마을 [③ 회복실]로 이동해 미니게임을 풀고 회복약을 얻으시겠습니까?`,
     healConfirmYes: '예 (회복실로 이동)',
-    healConfirmNo: '아니오 (창 닫기)',
+    healConfirmNo: '아니오 (계속 싸우기)',
     potionConfirmBadge: '🧪 체력 위험 (HP 20점 미만)',
     potionConfirmTitle: '회복약을 사용하시겠습니까?',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}의 현재 HP가 ${hp}/${maxhp}(20점 미만)라 더 이상 게임에 도전할 수 없습니다.\n보유 중인 회복약(${pot}/2개)을 사용해 HP +50을 회복하시겠습니까?`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}의 현재 HP가 ${hp}/${maxhp}(20점 미만)라 더 이상 도전할 수 없습니다.\n보유 중인 회복약(${pot}/2개)을 사용해 HP +50을 회복하시겠습니까?`,
     potionConfirmYes: '예 (회복약 사용 +50)',
-    potionConfirmNo: '아니오 (창 닫기)',
+    potionConfirmNo: '아니오',
     moveToHealMsg: nm => `${nm}과(와) 함께 마을 [③ 회복실]로 이동했다!\n간호사에게 말을 걸어 회복약(최대 2개)을 얻은 뒤 전투에서 사용하자!`,
     faintMsg: nm => `${nm}의 체력이 0이 되어 더 이상 전투에 도전할 수 없다!`,
     stageWin: (st, enm, lv) => `축하합니다! 【${st}】 클리어! ${enm}을(를) 물리쳤다!\n(레벨 Lv.${lv} 상승! ※ 다음 단계 진입 시 회복약 개수는 0개로 초기화됩니다.)`,
@@ -506,9 +482,9 @@ const I18N = {
     },
     guideLines: [
       '【Guide\'s Rules】\n4 Stages: ① Forest → ② Cave → ③ Ruins → ④ Helpline Tower!',
-      'Cleanmon starts with 100 HP! Each skill has tailored counter/wrong damage. Below 20 HP, you cannot challenge and a prompt asks to use a Potion or move to the [Healing House]!',
+      'Cleanmon starts with 100 HP, and each skill has different counter/wrong damage! When HP drops below 20, a Potion or [Healing Room] popup appears!',
       '※ Potions reset to 0 when moving to the next stage!\nStage 1: Multiplication (5) | Stage 2: Picture English (4) | Stage 3: Flags (3) | Stage 4: Patterns (3)',
-      '【Hidden Animals Special Bonus!】\nFind 17 hidden animals across the maps! 10 animals give +30 bonus pts, [Rabbit, Mole, Monkey, Parrot, Panda] grant +1 Potion, and [Meerkat, Capybara] let you visit the Lab to change your Cleanmon!'
+      '【Hidden Animals Bonus!】\nFind 17 hidden animals across Gwansan Village and Stages 1–4!\n• Rabbit, Mole, Monkey, Parrot, Panda → 1 Potion!\n• Meerkat, Capybara → Change Partner Cleanmon! | Other 10 → +30 Bonus Points!'
     ],
     animals: ['Rabbit', 'Squirrel', 'Fox', 'Sparrow', 'Raccoon', 'Mole', 'Deer', 'Frog', 'Bat', 'Meerkat', 'Monkey', 'Capybara', 'Parrot', 'Swan', 'Hamster', 'Panda', 'Eagle'],
     animalPlaces: [
@@ -519,15 +495,15 @@ const I18N = {
       'near the Wooden Cabin at Helpline Tower', 'near the Helipad at Helpline Tower', 'near the Cable Car at Helpline Tower'
     ],
     animalFound: (nm, place, cnt) => `Awesome! You found a cute 【${nm}】 ${place}!\n+30 Bonus Points! (Found: ${cnt}/17)`,
-    animalFoundPotion: (nm, place, cnt, pot, full) => full
-      ? `Awesome! You found 【${nm}】 ${place}!\nIt offered a Potion, but you already carry the max (2/2)! (Found: ${cnt}/17)`
-      : `Awesome! You found 【${nm}】 ${place}!\nSpecial gift: 【+1 Potion】! (Potions: ${pot}/2 · Found: ${cnt}/17)`,
-    animalSwapBadge: '🐾 Hidden Animal Special Event',
-    animalSwapTitle: 'Would you like to change your Cleanmon?',
-    animalSwapDesc: (nm, place, cnt) => `You found 【${nm}】 ${place}! (Found: ${cnt}/17)\nSelect [Yes] to move to ② Cleanmon Lab and change your partner.`,
-    animalSwapYes: 'Yes (Go to Lab)',
-    animalSwapNo: 'No',
-    moveToLabSwapMsg: 'Moved to ② Cleanmon Lab!\nTalk to the Researcher to select a new partner Cleanmon!',
+    animalFoundPotion: (nm, place, cnt, pot, isMax) => isMax
+      ? `Awesome! You found a cute 【${nm}】 ${place}!\nIt offered a Potion, but you already carry the max (2/2)! (Found: ${cnt}/17)`
+      : `Awesome! You found a cute 【${nm}】 ${place}!\nSpecial Gift: 【1 Potion】! (Potions: ${pot}/2 · Found: ${cnt}/17)`,
+    animalFoundChangeBadge: '✨ Partner Change Chance',
+    animalFoundChangeTitle: 'Change your Cleanmon partner?',
+    animalFoundChangeDesc: (nm, place, cnt) => `You found a mystical 【${nm}】 ${place}! (Found: ${cnt}/17)\nPress [Yes] to move to ② Cleanmon Lab and change your partner Cleanmon.`,
+    animalFoundChangeYes: 'Yes (Go to Lab)',
+    animalFoundChangeNo: 'No',
+    moveToLabMsg: 'Moved to ② Cleanmon Lab! Talk to the researcher to change your partner Cleanmon!',
     starterTitle: 'Choose Your Partner Cleanmon!',
     starterFoot: 'You need a Cleanmon to enter the Forest',
     cleanmons: [
@@ -537,6 +513,10 @@ const I18N = {
     ],
     researcherAsk: 'Researcher: Welcome! Choose a partner Cleanmon to fight gambling temptations!',
     researcherGot: nm => `You got partner 【${nm}】!\nEarn Potions (max 2) at the bottom [③ Healing House] by solving mini-games!\nHead north to [Stage 1: Forest of Temptation]!`,
+    researcherChangeAsk: nm => `Researcher: Welcome! Your current partner is 【${nm}】.\nWould you like to switch to another Cleanmon?`,
+    researcherChangeYes: 'Yes (Change Cleanmon)',
+    researcherChangeNo: 'No (Keep Current)',
+    researcherChanged: nm => `Switched partner to 【${nm}】! Continue your adventure with new skill tactics!`,
     researcherHeal: nm => `Researcher: Checked on ${nm}! Visit [③ Healing House] to win Potions (heal +50 HP each)!`,
     healerNeedMon: 'Nurse: Choose your partner Cleanmon at [② Lab] first!',
     healerMaxPotion: 'Nurse: You already carry the maximum of 2 Potions!\nUse them in battle before getting more!',
@@ -552,16 +532,16 @@ const I18N = {
     alreadyClear: st => `You already cleared ${st}! Head north to the next stage!`,
     remLabel: n => `Left:${n}`,
     scoreHud: s => `Score:${s.toLocaleString()}`,
-    battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss} appeared! (Correct = -${dmg.counter} counter, Wrong = -${dmg.wrong} damage!)`,
-    lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (below 20), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
-    lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (below 20), so you cannot attack!\nUse your Potion first to recover HP!`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss} appeared! (Each skill has different counter/wrong damage!)`,
+    lowHpNoChallenge: (nm, hp) => `${nm}'s HP is ${hp} (under 20), so you cannot challenge right now!\nUse a Potion or visit [③ Healing House] to get Potions!`,
+    lowHpUsePotionFirst: (nm, hp) => `${nm}'s HP is ${hp} (under 20), so you cannot attack!\nUse your Potion first to recover HP!`,
     whatToDo: nm => `What will ${nm} do?`,
     actFight: 'Attack (Quiz)',
     actHeal: n => `Potion (${n}/2)`,
     noPotion: 'No potions! Win one at the village [③ Healing House]!',
     usedPotion: nm => `Used a Potion! ${nm} recovered +50 HP!`,
     quizRem: n => `Remaining: ${n}`,
-    quizSkill: (mv, dmg) => `Skill: ${mv} (Counter -${dmg.counter} / Wrong -${dmg.wrong})`,
+    quizSkill: mv => `Skill: ${mv}`,
     quizTimer: 'Answer within 8s for Critical Hit (1.5x) + 75 pts! (+50 / -50 pts)',
     quizCrit: 'Correct! Within 8s Critical Hit! (+75 pts)',
     quizOk: 'Correct! (+50 pts)',
@@ -572,16 +552,16 @@ const I18N = {
     missMsg: 'Wrong answer! (-50 pts) The boss attacks!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} counterattacked with "${skill}"!\n${pnm} took -${dmg} damage!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} used "${skill}"!\n${pnm} took -${dmg} damage!`,
-    healConfirmBadge: '⚠️ Low HP Warning (<20 HP)',
+    healConfirmBadge: '⚠️ Healing Room Confirmation',
     healConfirmTitle: 'Move to the Healing Room?',
     healConfirmDesc: (nm, hp, maxhp) => `${nm}'s HP is ${hp}/${maxhp} (Potions: ${GAME.potions}/2).\nWould you like to move to [③ Healing House]?`,
     healConfirmYes: 'Yes (Go to Healing Room)',
-    healConfirmNo: 'No (Close)',
+    healConfirmNo: 'No (Keep Fighting)',
     potionConfirmBadge: '🧪 Low HP Warning (<20 HP)',
     potionConfirmTitle: 'Use a Potion now?',
-    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}'s HP is ${hp}/${maxhp} (below 20), so you cannot challenge right now.\nUse 1 Potion (${pot}/2 left) to recover +50 HP?`,
+    potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm}'s HP is ${hp}/${maxhp} (under 20), so you cannot challenge right now.\nUse 1 Potion (${pot}/2 left) to recover +50 HP?`,
     potionConfirmYes: 'Yes (Use Potion +50)',
-    potionConfirmNo: 'No (Close)',
+    potionConfirmNo: 'No',
     moveToHealMsg: nm => `Moved to [③ Healing House] with ${nm}!\nWin Potions (max 2) from the nurse and use them in battle!`,
     faintMsg: nm => `${nm}'s HP dropped to 0, so you can no longer challenge in battle!`,
     stageWin: (st, enm, lv) => `Cleared 【${st}】 and defeated ${enm}!\n(Lv.${lv} · Potions reset to 0 for the next stage!)`,
@@ -652,9 +632,9 @@ const I18N = {
     },
     guideLines: [
       '【引导员的冒险规则】\n共4个阶段：① 诱惑之森 → ② 谎言洞窟 → ③ 债务废墟 → ④ 求助热线塔！',
-      '洁净怪兽初始HP为100点！各技能的反击与答错伤害不同；当HP低于20点时无法继续挑战，并会弹出使用恢复药或【要前往恢复室吗？】选择窗！',
+      '洁净怪兽初始HP为100点，不同技能受到的反击/攻击伤害不同！当HP低于20点时，会弹出使用恢复药或前往恢复室的选择窗！',
       '※ 进入下一阶段时恢复药数量会清零！\n第1阶段：乘法(5) | 第2阶段：看图猜英语(4) | 第3阶段：国旗(3) | 第4阶段：数字规律(3)',
-      '【寻找隐藏小动物特别奖励！】\n地图各处藏着17只小动物！其中10只奖励+30分，找到【兔子、鼹鼠、猴子、鹦鹉、熊猫】可获得1瓶恢复药，找到【狐獴、水豚】还可前往研究所更换洁净怪兽伙伴！'
+      '【寻找隐藏小动物奖励！】\n在冠山洁净村和第1~4阶段地图中藏着17只小动物！\n• 兔子、鼹鼠、猴子、鹦鹉、熊猫 → 获得1瓶恢复药！\n• 狐獴、水豚 → 变更洁净怪兽伙伴机会！| 其余10只 → +30奖励分！'
     ],
     animals: ['兔子', '松鼠', '狐狸', '麻雀', '浣熊', '鼹鼠', '小鹿', '青蛙', '蝙蝠', '狐獴', '猴子', '水豚', '鹦鹉', '天鹅', '仓鼠', '熊猫', '老鹰'],
     animalPlaces: [
@@ -665,15 +645,15 @@ const I18N = {
       '求助热线塔木屋旁', '求助热线塔直升机停机坪旁', '求助热线塔缆车旁'
     ],
     animalFound: (nm, place, cnt) => `哇！找到了藏在${place}的可爱【${nm}】！\n获得 +30 奖励分！（已找到：${cnt}/17只）`,
-    animalFoundPotion: (nm, place, cnt, pot, full) => full
-      ? `哇！找到了藏在${place}的可爱【${nm}】！\n它想送你恢复药，但你已经拥有上限数量（2/2瓶）啦！（已找到：${cnt}/17只）`
+    animalFoundPotion: (nm, place, cnt, pot, isMax) => isMax
+      ? `哇！找到了藏在${place}的可爱【${nm}】！\n它想送你恢复药，但你的恢复药已达上限（2/2瓶）！（已找到：${cnt}/17只）`
       : `哇！找到了藏在${place}的可爱【${nm}】！\n获得特别礼物【1瓶恢复药】！（当前药水：${pot}/2瓶 · 已找到：${cnt}/17只）`,
-    animalSwapBadge: '🐾 隐藏小动物特别事件',
-    animalSwapTitle: '要更换洁净怪兽伙伴吗？',
-    animalSwapDesc: (nm, place, cnt) => `在${place}找到了可爱的【${nm}】！（已找到：${cnt}/17只）\n点击【是】将前往 ② 研究所重新选择伙伴洁净怪兽。`,
-    animalSwapYes: '是 (前往研究所)',
-    animalSwapNo: '否',
-    moveToLabSwapMsg: '已前往 ② 洁净怪兽研究所！\n快向研究员对话更换你的洁净怪兽伙伴吧！',
+    animalFoundChangeBadge: '✨ 伙伴变更机会',
+    animalFoundChangeTitle: '要变更洁净怪兽伙伴吗？',
+    animalFoundChangeDesc: (nm, place, cnt) => `找到了藏在${place}的神奇【${nm}】！（已找到：${cnt}/17只）\n点击[是]将前往 ② 洁净怪兽研究所重新选择伙伴。`,
+    animalFoundChangeYes: '是 (前往研究所)',
+    animalFoundChangeNo: '否',
+    moveToLabMsg: '已前往 ② 洁净怪兽研究所！和研究员对话即可变更伙伴！',
     starterTitle: '请选择你的伙伴洁净怪兽！',
     starterFoot: '选择伙伴后才能前往诱惑之森',
     cleanmons: [
@@ -683,6 +663,10 @@ const I18N = {
     ],
     researcherAsk: '研究员：欢迎！请选择一位陪你对抗赌博诱惑的洁净怪兽伙伴吧！',
     researcherGot: nm => `获得了伙伴【${nm}】！\n恢复药需要去下方【③ 恢复室】玩小游戏才能获得（最多2瓶）！向北出发吧！`,
+    researcherChangeAsk: nm => `研究员：欢迎！当前伙伴是【${nm}】。\n要变更为其他洁净怪兽伙伴吗？`,
+    researcherChangeYes: '是 (变更洁净怪兽)',
+    researcherChangeNo: '否 (保持不变)',
+    researcherChanged: nm => `已将伙伴变更为【${nm}】！用全新的技能策略继续冒险吧！`,
     researcherHeal: nm => `研究员：已查看 ${nm} 的状态！恢复药需要去【③ 恢复室】挑战小游戏获得（每瓶+50HP）！`,
     healerNeedMon: '恢复室护士：请先去上方【② 研究所】选择洁净怪兽伙伴！',
     healerMaxPotion: '恢复室护士：你已经拥有上限数量（2瓶）的恢复药啦！\n请先在战斗中使用后再来领取吧！',
@@ -698,7 +682,7 @@ const I18N = {
     alreadyClear: st => `你已经通关了 ${st}！沿着北侧道路前往下一阶段吧！`,
     remLabel: n => `剩余:${n}题`,
     scoreHud: s => `得分:${s.toLocaleString()}分`,
-    battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\n${boss}出现了！（答对受反击 -${dmg.counter}，答错受攻击 -${dmg.wrong} 伤害！）`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\n${boss}出现了！（不同技能的反击/攻击伤害不同，请策略选择！）`,
     lowHpNoChallenge: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法继续挑战！\n请先使用恢复药，或前往【③ 恢复室】获取恢复药！`,
     lowHpUsePotionFirst: (nm, hp) => `${nm} 当前HP为 ${hp} 点（低于20点），无法攻击！\n请先使用手中的恢复药恢复体力！`,
     whatToDo: nm => `${nm} 要做什么？`,
@@ -707,7 +691,7 @@ const I18N = {
     noPotion: '没有恢复药！请去村里的【③ 恢复室】通过小游戏获取！',
     usedPotion: nm => `使用了恢复药！${nm} 恢复了 +50 点体力！`,
     quizRem: n => `剩余题目: ${n}道`,
-    quizSkill: (mv, dmg) => `技能: ${mv} (反击 -${dmg.counter} / 答错 -${dmg.wrong})`,
+    quizSkill: mv => `技能: ${mv}`,
     quizTimer: '8秒内答对触发暴击(1.5倍)并得75分！（普通答对+50分 / 答错-50分）',
     quizCrit: '回答正确！8秒内暴击（1.5倍）！（+75分）',
     quizOk: '回答正确！（+50分）',
@@ -718,16 +702,16 @@ const I18N = {
     missMsg: '答题错误，攻击落空了！（-50分）首领发起了攻击！',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} 发动反击「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} 使出了「${skill}」！\n${pnm} 受到了 -${dmg} 点伤害！`,
-    healConfirmBadge: '⚠️ 体力危急 (HP 低于20点)',
+    healConfirmBadge: '⚠️ 前往恢复室确认',
     healConfirmTitle: '要前往恢复室吗？',
     healConfirmDesc: (nm, hp, maxhp) => `${nm} 当前体力为 ${hp}/${maxhp}（恢复药：${GAME.potions}/2瓶）。\n是否前往村里的【③ 恢复室】玩小游戏获取恢复药？`,
     healConfirmYes: '是 (前往恢复室)',
-    healConfirmNo: '否 (关闭窗口)',
+    healConfirmNo: '否 (继续战斗)',
     potionConfirmBadge: '🧪 体力危急 (HP 低于20点)',
     potionConfirmTitle: '要使用恢复药吗？',
     potionConfirmDesc: (nm, hp, maxhp, pot) => `${nm} 当前HP为 ${hp}/${maxhp}（低于20点），无法继续挑战。\n是否立即使用恢复药（剩余 ${pot}/2瓶）恢复 +50 HP？`,
     potionConfirmYes: '是 (使用恢复药 +50)',
-    potionConfirmNo: '否 (关闭窗口)',
+    potionConfirmNo: '否',
     moveToHealMsg: nm => `已和 ${nm} 一起前往【③ 恢复室】！\n快向护士对话获取恢复药（最多2瓶），并在战斗中使用吧！`,
     faintMsg: nm => `${nm} 的体力降为 0，无法继续挑战！`,
     stageWin: (st, enm, lv) => `恭喜！通关【${st}】击败了 ${enm}！\n（等级 Lv.${lv} ※ 进入下一阶段恢复药将重置为0瓶！）`,
@@ -798,9 +782,9 @@ const I18N = {
     },
     guideLines: [
       '【Правила от Гида】\n4 этапа: ① Лес → ② Пещера → ③ Руины → ④ Башня 1336!',
-      'Начальное HP Клинмона — 100! У каждого навыка свой урон при контрударе и ошибке. При HP меньше 20 нельзя продолжать бой — появится окно выбора зелья или перехода в [Медпункт]!',
+      'Начальное HP Клинмона — 100, а урон от атак босса зависит от выбранного навыка! При HP < 20 появится окно выбора зелья или Медпункта!',
       '※ При переходе на следующий этап зелья сбрасываются до 0!\nЭтап 1: Умножение(5) | Этап 2: Англ. слова(4) | Этап 3: Флаги(3) | Этап 4: Ряды(3)',
-      '【Особый бонус за поиск животных!】\nНайдите 17 зверьков! 10 дают +30 очков, [Кролик, Крот, Обезьяна, Попугай, Панда] дарят +1 Зелье, а [Сурикат, Капибара] позволяют перейти в Лабораторию и сменить Клинмона!'
+      '【Бонус за поиск животных!】\nВ деревне и на этапах 1–4 спрятаны 17 зверьков!\n• Кролик, Крот, Обезьяна, Попугай, Панда → 1 Зелье!\n• Сурикат, Капибара → Смена партнера Клинмона! | Остальные 10 → по +30 очков!'
     ],
     animals: ['Кролик', 'Белка', 'Лиса', 'Воробей', 'Енот', 'Крот', 'Олененок', 'Лягушка', 'Летучая мышь', 'Сурикат', 'Обезьяна', 'Капибара', 'Попугай', 'Лебедь', 'Хомяк', 'Панда', 'Орел'],
     animalPlaces: [
@@ -811,15 +795,15 @@ const I18N = {
       'у деревянной хижины у Башни 1336', 'у вертолетной площадки у Башни 1336', 'у канатной дороги у Башни 1336'
     ],
     animalFound: (nm, place, cnt) => `Ура! Вы нашли милого зверька 【${nm}】 (${place})!\n+30 бонусных очков! (Найдено: ${cnt}/17)`,
-    animalFoundPotion: (nm, place, cnt, pot, full) => full
-      ? `Ура! Вы нашли 【${nm}】 (${place})!\nЗверек хотел подарить зелье, но у вас уже максимум (2/2)! (Найдено: ${cnt}/17)`
-      : `Ура! Вы нашли 【${nm}】 (${place})!\nОсобый подарок: 【+1 Зелье】! (Зелий: ${pot}/2 · Найдено: ${cnt}/17)`,
-    animalSwapBadge: '🐾 Особое событие: Зверек',
-    animalSwapTitle: 'Хотите сменить Клинмона?',
-    animalSwapDesc: (nm, place, cnt) => `Вы нашли 【${nm}】 (${place})! (Найдено: ${cnt}/17)\nНажмите [Да], чтобы перейти в ② Лабораторию и выбрать другого партнера.`,
-    animalSwapYes: 'Да (В Лабораторию)',
-    animalSwapNo: 'Нет',
-    moveToLabSwapMsg: 'Вы перешли в ② Лабораторию!\nПоговорите с Ученым, чтобы выбрать нового Клинмона!',
+    animalFoundPotion: (nm, place, cnt, pot, isMax) => isMax
+      ? `Ура! Вы нашли милого зверька 【${nm}】 (${place})!\nОн хотел подарить зелье, но у вас уже максимум (2/2)! (Найдено: ${cnt}/17)`
+      : `Ура! Вы нашли милого зверька 【${nm}】 (${place})!\nОсобый подарок: 【1 Зелье】! (Зелий: ${pot}/2 · Найдено: ${cnt}/17)`,
+    animalFoundChangeBadge: '✨ Смена партнера',
+    animalFoundChangeTitle: 'Сменить партнера Клинмона?',
+    animalFoundChangeDesc: (nm, place, cnt) => `Вы нашли особого зверька 【${nm}】 (${place})! (Найдено: ${cnt}/17)\nНажмите [Да], чтобы перейти в ② Лабораторию и сменить Клинмона.`,
+    animalFoundChangeYes: 'Да (В Лабораторию)',
+    animalFoundChangeNo: 'Нет',
+    moveToLabMsg: 'Вы перешли в ② Лабораторию! Поговорите с ученым, чтобы сменить Клинмона!',
     starterTitle: 'Выберите партнера Клинмона!',
     starterFoot: 'Без Клинмона нельзя войти в Лес Соблазнов',
     cleanmons: [
@@ -829,6 +813,10 @@ const I18N = {
     ],
     researcherAsk: 'Ученый: Выбери партнера Клинмона для борьбы с азартными играми!',
     researcherGot: nm => `Вы получили партнера 【${nm}】!\nЗелья (макс. 2) можно заработать в нижнем доме [③ Медпункт]! Идите на север!`,
+    researcherChangeAsk: nm => `Ученый: Твой текущий партнер — 【${nm}】.\nХочешь сменить Клинмона?`,
+    researcherChangeYes: 'Да (Сменить Клинмона)',
+    researcherChangeNo: 'Нет (Оставить)',
+    researcherChanged: nm => `Партнер изменен на 【${nm}】! Продолжай приключение с новой тактикой!`,
     researcherHeal: nm => `Ученый: Осмотрел ${nm}! Зелья (+50 HP) добываются в [③ Медпункт]!`,
     healerNeedMon: 'Медсестра: Сначала выберите Клинмона в [② Лаборатории]!',
     healerMaxPotion: 'Медсестра: У вас уже максимум зелий (2 шт.)!\nИспользуйте их в бою, прежде чем брать новые!',
@@ -844,7 +832,7 @@ const I18N = {
     alreadyClear: st => `Этап ${st} уже пройден! Идите на север!`,
     remLabel: n => `Осталось:${n}`,
     scoreHud: s => `Счет:${s.toLocaleString()}`,
-    battleIntro: (st, title, boss, dmg) => `【${st} - ${title}】\nПоявился ${boss}! (Верно = -${dmg.counter} контрудар, Ошибка = -${dmg.wrong} урон!)`,
+    battleIntro: (st, title, boss) => `【${st} - ${title}】\nПоявился ${boss}! (Урон зависит от выбранного навыка!)`,
     lowHpNoChallenge: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — нельзя продолжать бой!\nИспользуйте зелье или сходите в [③ Медпункт] за зельем!`,
     lowHpUsePotionFirst: (nm, hp) => `У ${nm} осталось ${hp} HP (меньше 20) — атака невозможна!\nСначала используйте зелье для восстановления HP!`,
     whatToDo: nm => `Что сделает ${nm}?`,
@@ -853,7 +841,7 @@ const I18N = {
     noPotion: 'Зелий нет! Выиграйте их в [③ Медпункт]!',
     usedPotion: nm => `Использовано зелье! ${nm} восстановил +50 HP!`,
     quizRem: n => `Осталось вопросов: ${n}`,
-    quizSkill: (mv, dmg) => `Навык: ${mv} (Контр -${dmg.counter} / Ошиб. -${dmg.wrong})`,
+    quizSkill: mv => `Навык: ${mv}`,
     quizTimer: 'Ответ за 8 сек. = Крит. удар + 75 очк.! (+50 / -50 очк.)',
     quizCrit: 'Верно! Ответ за 8 сек. — Крит. удар! (+75 очк.)',
     quizOk: 'Правильно! (+50 очк.)',
@@ -864,16 +852,16 @@ const I18N = {
     missMsg: 'Ошибка! (-50 очков) Босс атакует!',
     enemyCounterAtk: (enm, skill, dmg, pnm) => `${enm} контратакует «${skill}»!\n${pnm} получает -${dmg} урона!`,
     enemyAtk: (enm, skill, dmg, pnm) => `${enm} использует «${skill}»!\n${pnm} получает -${dmg} урона!`,
-    healConfirmBadge: '⚠️ Низкое HP (< 20)',
+    healConfirmBadge: '⚠️ Переход в Медпункт',
     healConfirmTitle: 'Перейти в Медпункт?',
     healConfirmDesc: (nm, hp, maxhp) => `Текущее HP ${nm}: ${hp}/${maxhp} (Зелий: ${GAME.potions}/2).\nПерейти в [③ Медпункт] за зельем?`,
     healConfirmYes: 'Да (В Медпункт)',
-    healConfirmNo: 'Нет (Закрыть)',
-    potionConfirmBadge: '🧪 Низкое HP (< 20)',
+    healConfirmNo: 'Нет (Продолжить бой)',
+    potionConfirmBadge: '🧪 Низкое HP (<20)',
     potionConfirmTitle: 'Использовать зелье?',
     potionConfirmDesc: (nm, hp, maxhp, pot) => `У ${nm} осталось ${hp}/${maxhp} HP (меньше 20) — нельзя продолжать бой.\nИспользовать зелье (${pot}/2 шт.) для восстановления +50 HP?`,
     potionConfirmYes: 'Да (Зелье +50 HP)',
-    potionConfirmNo: 'Нет (Закрыть)',
+    potionConfirmNo: 'Нет',
     moveToHealMsg: nm => `Вы перешли в [③ Медпункт] с ${nm}!\nПолучите зелья (макс. 2) и используйте их в бою!`,
     faintMsg: nm => `HP ${nm} упало до 0 — продолжать бой невозможно!`,
     stageWin: (st, enm, lv) => `Пройдено 【${st}】! Побежден ${enm}!\n(Lv.${lv} · На новом этапе зелья сбрасываются до 0!)`,
@@ -1057,97 +1045,253 @@ const GWANSAN_14_COUNTRIES = [
 
 function drawCountryFlagCanvas(code) {
   const cvs = document.createElement('canvas');
-  cvs.width = 120; cvs.height = 80;
+  cvs.width = 180; cvs.height = 120;
   const c = cvs.getContext('2d');
-  const W = 120, H = 80;
+  const W = 180, H = 120;
 
-  if (code === 'ua') {
-    c.fillStyle = '#0057b7'; c.fillRect(0, 0, W, H / 2);
-    c.fillStyle = '#ffd700'; c.fillRect(0, H / 2, W, H / 2);
-  } else if (code === 'bd') {
-    c.fillStyle = '#006a4e'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#f42a41'; c.beginPath(); c.arc(54, 40, 22, 0, Math.PI * 2); c.fill();
-  } else if (code === 'id') {
-    c.fillStyle = '#ce1126'; c.fillRect(0, 0, W, H / 2);
-    c.fillStyle = '#ffffff'; c.fillRect(0, H / 2, W, H / 2);
-  } else if (code === 'kh') {
-    c.fillStyle = '#032ea1'; c.fillRect(0, 0, W, 20); c.fillRect(0, 60, W, 20);
-    c.fillStyle = '#e00025'; c.fillRect(0, 20, W, 40);
-    c.fillStyle = '#ffffff';
-    c.fillRect(42, 44, 36, 10);
-    c.fillRect(46, 36, 6, 8); c.fillRect(57, 30, 6, 14); c.fillRect(68, 36, 6, 8);
-  } else if (code === 'ru') {
-    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H / 3);
-    c.fillStyle = '#0039a6'; c.fillRect(0, H / 3, W, H / 3);
-    c.fillStyle = '#d52b1e'; c.fillRect(0, (H / 3) * 2, W, H / 3);
-  } else if (code === 'kr') {
-    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
-    c.save(); c.translate(60, 40); c.rotate(-0.55);
-    c.fillStyle = '#cd2e3a'; c.beginPath(); c.arc(0, 0, 18, Math.PI, 0); c.fill();
-    c.fillStyle = '#0047a0'; c.beginPath(); c.arc(0, 0, 18, 0, Math.PI); c.fill();
-    c.fillStyle = '#cd2e3a'; c.beginPath(); c.arc(-9, 0, 9, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#0047a0'; c.beginPath(); c.arc(9, 0, 9, 0, Math.PI * 2); c.fill();
+  // 레고 브릭 스터드(돌기) 질감 오버레이 헬퍼
+  const applyLegoBrickOverlay = () => {
+    const cols = 12, rows = 8;
+    const cw = W / cols, rh = H / rows;
+    c.save();
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        const cx = col * cw + cw / 2;
+        const cy = r * rh + rh / 2;
+        // 스터드 그림자
+        c.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        c.beginPath(); c.arc(cx + 0.8, cy + 1.1, 4.3, 0, Math.PI * 2); c.fill();
+        // 스터드 본체 및 상단 하이라이트
+        c.fillStyle = 'rgba(255, 255, 255, 0.13)';
+        c.beginPath(); c.arc(cx, cy, 4.1, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+        c.lineWidth = 0.8;
+        c.beginPath(); c.arc(cx, cy, 3.6, Math.PI * 1.1, Math.PI * 1.85); c.stroke();
+      }
+    }
+    // 중앙 브릭 이음새 라인
+    c.strokeStyle = 'rgba(0, 0, 0, 0.18)';
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke();
     c.restore();
-    c.fillStyle = '#111';
-    [[24, 18, -0.6], [96, 18, 0.6], [24, 62, 0.6], [96, 62, -0.6]].forEach(([gx, gy, ang]) => {
+  };
+
+  if (code === 'kr') { // 1. 한국 (건곤감리 4괘 + 태극 문양)
+    c.fillStyle = '#f8f9fa'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    // 태극
+    c.save(); c.translate(90, 60); c.rotate(-0.58);
+    c.fillStyle = '#d62828'; c.beginPath(); c.arc(0, 0, 26, Math.PI, 0); c.fill();
+    c.fillStyle = '#145da0'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI); c.fill();
+    c.fillStyle = '#d62828'; c.beginPath(); c.arc(-13, 0, 13, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#145da0'; c.beginPath(); c.arc(13, 0, 13, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.22)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.stroke();
+    c.restore();
+    // 건(좌상: 3줄), 곤(우하: 6토막), 감(우상: 5토막), 리(좌하: 4토막)
+    const drawTrigram = (gx, gy, ang, bars) => {
       c.save(); c.translate(gx, gy); c.rotate(ang);
-      c.fillRect(-10, -6, 20, 2.5); c.fillRect(-10, -1.2, 20, 2.5); c.fillRect(-10, 3.5, 20, 2.5);
+      c.fillStyle = '#1f2328';
+      bars.forEach((solid, idx) => {
+        const y = (idx - 1) * 7;
+        if (solid) {
+          c.fillRect(-15, y - 2.2, 30, 4.4);
+        } else {
+          c.fillRect(-15, y - 2.2, 13.2, 4.4);
+          c.fillRect(1.8, y - 2.2, 13.2, 4.4);
+        }
+      });
       c.restore();
+    };
+    drawTrigram(38, 28, -0.62, [1, 1, 1]); // 건
+    drawTrigram(142, 92, -0.62, [0, 0, 0]); // 곤
+    drawTrigram(142, 28, 0.62, [0, 1, 0]); // 감
+    drawTrigram(38, 92, 0.62, [1, 0, 1]); // 리
+  } else if (code === 'bd') { // 2. 방글라데시 (짙은 녹색 바탕 + 붉은 원)
+    c.fillStyle = '#0f6848'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    c.fillStyle = '#d92626';
+    c.beginPath(); c.arc(82, 60, 31, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = '#a81818';
+    c.beginPath(); c.arc(82, 60, 6, 0, Math.PI * 2); c.fill();
+  } else if (code === 'id') { // 3. 인도네시아 (위 빨강 / 아래 흰색)
+    c.fillStyle = '#d62828'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#f8f9fa'; c.fillRect(0, H / 2, W, H / 2);
+    applyLegoBrickOverlay();
+  } else if (code === 'kh') { // 4. 캄보디아 (위아래 파랑, 중앙 빨강 + 앙코르와트)
+    c.fillStyle = '#12469c'; c.fillRect(0, 0, W, 30); c.fillRect(0, 90, W, 30);
+    c.fillStyle = '#cf2424'; c.fillRect(0, 30, W, 60);
+    applyLegoBrickOverlay();
+    // 흰색 앙코르와트 3탑 사원
+    c.fillStyle = '#f8f9fa'; c.strokeStyle = '#495057'; c.lineWidth = 1.3;
+    c.fillRect(54, 72, 72, 12); c.strokeRect(54, 72, 72, 12);
+    c.fillRect(60, 60, 60, 12); c.strokeRect(60, 60, 60, 12);
+    // 좌·중·우 3개 첨탑
+    [[68, 42, 12, 18], [90, 34, 14, 26], [112, 42, 12, 18]].forEach(([tx, ty, tw, th]) => {
+      c.beginPath();
+      c.moveTo(tx - tw / 2, ty + th);
+      c.lineTo(tx, ty);
+      c.lineTo(tx + tw / 2, ty + th);
+      c.closePath(); c.fill(); c.stroke();
     });
-  } else if (code === 'vn') {
-    c.fillStyle = '#da251d'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffff00';
-    drawStar(c, 60, 40, 5, 20, 8);
-  } else if (code === 'ph') {
-    c.fillStyle = '#0038a8'; c.fillRect(0, 0, W, H / 2);
-    c.fillStyle = '#ce1126'; c.fillRect(0, H / 2, W, H / 2);
-    c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(0, 0); c.lineTo(52, 40); c.lineTo(0, 80); c.closePath(); c.fill();
-    c.fillStyle = '#fcd116'; c.beginPath(); c.arc(18, 40, 8, 0, Math.PI * 2); c.fill();
-    drawStar(c, 7, 14, 5, 4, 1.8); drawStar(c, 7, 66, 5, 4, 1.8); drawStar(c, 40, 40, 5, 4, 1.8);
-  } else if (code === 'mn') {
-    c.fillStyle = '#c4272f'; c.fillRect(0, 0, 40, H); c.fillRect(80, 0, 40, H);
-    c.fillStyle = '#015197'; c.fillRect(40, 0, 40, H);
-    c.fillStyle = '#f9cf02';
-    c.beginPath(); c.arc(20, 44, 7, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.arc(20, 29, 4.5, 0, Math.PI * 2); c.fill();
-    c.fillRect(10, 32, 3, 24); c.fillRect(27, 32, 3, 24);
-  } else if (code === 'cn') {
-    c.fillStyle = '#de2910'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffde00';
-    drawStar(c, 22, 22, 5, 11, 4.5);
-    [[40, 10], [46, 18], [46, 28], [40, 36]].forEach(([sx, sy]) => drawStar(c, sx, sy, 5, 4, 1.6));
-  } else if (code === 'tj') {
-    c.fillStyle = '#cc0000'; c.fillRect(0, 0, W, 22);
-    c.fillStyle = '#ffffff'; c.fillRect(0, 22, W, 36);
-    c.fillStyle = '#006600'; c.fillRect(0, 58, W, 22);
-    c.fillStyle = '#f8c300';
-    c.fillRect(51, 41, 18, 5);
-    c.beginPath(); c.arc(60, 32, 11, Math.PI, 0); c.strokeStyle = '#f8c300'; c.lineWidth = 2.5; c.stroke();
-  } else if (code === 'uz') {
-    c.fillStyle = '#0099b5'; c.fillRect(0, 0, W, 25);
-    c.fillStyle = '#ce1126'; c.fillRect(0, 25, W, 3);
-    c.fillStyle = '#ffffff'; c.fillRect(0, 28, W, 24);
-    c.fillStyle = '#ce1126'; c.fillRect(0, 52, W, 3);
-    c.fillStyle = '#1eb53a'; c.fillRect(0, 55, W, 25);
+  } else if (code === 'vn') { // 5. 베트남 (빨간 바탕 + 노란 별)
+    c.fillStyle = '#d62828'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    c.fillStyle = '#f5c418';
+    drawStar(c, 90, 60, 5, 30, 12);
+    c.strokeStyle = '#9c7800'; c.lineWidth = 1.2; c.stroke();
+  } else if (code === 'ph') { // 6. 필리핀 (위 파랑, 아래 빨강, 좌측 흰 삼각형 + 황금 태양과 별 3개)
+    c.fillStyle = '#12469c'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#d62828'; c.fillRect(0, H / 2, W, H / 2);
+    c.fillStyle = '#f8f9fa';
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(84, 60); c.lineTo(0, 120); c.closePath(); c.fill();
+    applyLegoBrickOverlay();
+    // 태양 및 3개 별
+    c.fillStyle = '#f5c418'; c.strokeStyle = '#b38600'; c.lineWidth = 1;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      c.beginPath();
+      c.moveTo(30 + Math.cos(a) * 10, 60 + Math.sin(a) * 10);
+      c.lineTo(30 + Math.cos(a - 0.14) * 19, 60 + Math.sin(a - 0.14) * 19);
+      c.lineTo(30 + Math.cos(a + 0.14) * 19, 60 + Math.sin(a + 0.14) * 19);
+      c.closePath(); c.fill();
+    }
+    c.beginPath(); c.arc(30, 60, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+    drawStar(c, 12, 20, 5, 6.5, 2.8);
+    drawStar(c, 12, 100, 5, 6.5, 2.8);
+    drawStar(c, 65, 60, 5, 6.5, 2.8);
+  } else if (code === 'mn') { // 7. 몽골 (빨강-파랑-빨강 세로 3분할 + 좌측 황금 소욤보)
+    c.fillStyle = '#cf2424'; c.fillRect(0, 0, 60, H); c.fillRect(120, 0, 60, H);
+    c.fillStyle = '#1256a3'; c.fillRect(60, 0, 60, H);
+    applyLegoBrickOverlay();
+    // 소욤보 문양
+    const sx = 30;
+    c.fillStyle = '#f5c418';
+    // 불꽃
+    c.beginPath(); c.moveTo(sx, 14); c.lineTo(sx - 5, 23); c.lineTo(sx + 5, 23); c.closePath(); c.fill();
+    // 해와 초승달
+    c.beginPath(); c.arc(sx, 31, 4.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sx, 39, 6.5, 0, Math.PI); c.fill();
+    // 위 역삼각형, 위 직사각형
+    c.beginPath(); c.moveTo(sx - 6, 48); c.lineTo(sx + 6, 48); c.lineTo(sx, 54); c.closePath(); c.fill();
+    c.fillRect(sx - 7, 56, 14, 3.5);
+    // 중앙 태극 원
+    c.beginPath(); c.arc(sx, 71, 9, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#cf2424'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(sx, 67.5, 3.5, Math.PI * 0.5, Math.PI * 1.5); c.stroke();
+    c.beginPath(); c.arc(sx, 74.5, 3.5, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+    // 아래 직사각형, 아래 역삼각형, 양옆 기둥
+    c.fillStyle = '#f5c418';
+    c.fillRect(sx - 7, 82, 14, 3.5);
+    c.beginPath(); c.moveTo(sx - 6, 88); c.lineTo(sx + 6, 88); c.lineTo(sx, 94); c.closePath(); c.fill();
+    c.fillRect(sx - 13, 48, 4, 46);
+    c.fillRect(sx + 9, 48, 4, 46);
+  } else if (code === 'cn') { // 8. 중국 (빨간 바탕 + 좌상단 큰 노란 별 1개 + 작은 별 4개)
+    c.fillStyle = '#d62828'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    c.fillStyle = '#f5c418';
+    drawStar(c, 34, 34, 5, 16, 6.5);
+    [[64, 16], [74, 28], [74, 44], [64, 56]].forEach(([sx, sy]) => drawStar(c, sx, sy, 5, 5.5, 2.3));
+  } else if (code === 'tj') { // 9. 타지키스탄 (빨강-흰색-초록 가로 3줄 + 중앙 황금 왕관과 별 7개)
+    c.fillStyle = '#d62828'; c.fillRect(0, 0, W, 34);
+    c.fillStyle = '#f8f9fa'; c.fillRect(0, 34, W, 52);
+    c.fillStyle = '#187a3b'; c.fillRect(0, 86, W, 34);
+    applyLegoBrickOverlay();
+    // 왕관 & 7개 별 아치
+    c.fillStyle = '#f5c418';
+    c.fillRect(74, 67, 32, 6);
+    c.beginPath();
+    c.moveTo(74, 67); c.lineTo(74, 56); c.lineTo(82, 62); c.lineTo(90, 52); c.lineTo(98, 62); c.lineTo(106, 56); c.lineTo(106, 67);
+    c.closePath(); c.fill();
+    for (let i = -3; i <= 3; i++) {
+      const ang = -Math.PI / 2 + i * 0.34;
+      const sx = 90 + Math.cos(ang) * 24;
+      const sy = 68 + Math.sin(ang) * 24;
+      drawStar(c, sx, sy, 5, 3.2, 1.3);
+    }
+  } else if (code === 'uz') { // 10. 우즈베키스탄 (하늘-흰-초록 + 붉은 얇은 테두리선 + 좌상단 초승달과 별 12개)
+    c.fillStyle = '#1994c7'; c.fillRect(0, 0, W, 38);
+    c.fillStyle = '#d62828'; c.fillRect(0, 38, W, 3);
+    c.fillStyle = '#f8f9fa'; c.fillRect(0, 41, W, 38);
+    c.fillStyle = '#d62828'; c.fillRect(0, 79, W, 3);
+    c.fillStyle = '#249e44'; c.fillRect(0, 82, W, 38);
+    applyLegoBrickOverlay();
+    // 초승달
     c.fillStyle = '#ffffff';
-    c.beginPath(); c.arc(16, 13, 7, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#0099b5';
-    c.beginPath(); c.arc(19, 13, 6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(24, 19, 10, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1994c7';
+    c.beginPath(); c.arc(28, 19, 8.5, 0, Math.PI * 2); c.fill();
+    // 별 12개 (3줄: 3개, 4개, 5개)
     c.fillStyle = '#ffffff';
-    for (let i = 0; i < 4; i++) drawStar(c, 32 + i * 7, 16, 5, 2.3, 1);
-  } else if (code === 'kz') {
-    c.fillStyle = '#00afca'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#fec50c';
-    c.fillRect(6, 6, 6, H - 12);
-    c.beginPath(); c.arc(64, 38, 13, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.arc(64, 56, 18, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = '#fec50c'; c.lineWidth = 3; c.stroke();
-  } else if (code === 'kg') {
-    c.fillStyle = '#e8112d'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffef00';
-    c.beginPath(); c.arc(60, 40, 18, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#e8112d'; c.lineWidth = 2.2;
-    c.beginPath(); c.arc(60, 40, 12, 0, Math.PI * 2); c.stroke();
-    c.beginPath(); c.moveTo(51, 33); c.lineTo(69, 47); c.moveTo(69, 33); c.lineTo(51, 47); c.stroke();
+    const starRows = [
+      [56, 66, 76],
+      [46, 56, 66, 76],
+      [36, 46, 56, 66, 76]
+    ];
+    starRows.forEach((xs, rIdx) => {
+      const sy = 11 + rIdx * 8;
+      xs.forEach(sx => drawStar(c, sx, sy, 5, 2.8, 1.2));
+    });
+  } else if (code === 'kz') { // 11. 카자흐스탄 (하늘색 바탕 + 좌측 황금 장식띠 + 중앙 태양과 독수리)
+    c.fillStyle = '#22a7c9'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    // 좌측 세로 전통 문양 띠
+    c.strokeStyle = '#f5c418'; c.lineWidth = 2;
+    c.strokeRect(7, 8, 12, H - 16);
+    for (let y = 16; y < H - 12; y += 14) {
+      c.beginPath(); c.arc(13, y, 4, 0, Math.PI * 2); c.stroke();
+    }
+    // 중앙 황금 태양 (햇살 포함)
+    c.fillStyle = '#f5c418'; c.strokeStyle = '#f5c418'; c.lineWidth = 1.6;
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      c.beginPath();
+      c.moveTo(96 + Math.cos(a) * 18, 54 + Math.sin(a) * 18);
+      c.lineTo(96 + Math.cos(a) * 25, 54 + Math.sin(a) * 25);
+      c.stroke();
+    }
+    c.beginPath(); c.arc(96, 54, 17, 0, Math.PI * 2); c.fill();
+    // 태양 아래 날개 편 독수리
+    c.beginPath();
+    c.moveTo(64, 72);
+    c.quadraticCurveTo(80, 86, 96, 80);
+    c.quadraticCurveTo(112, 86, 128, 72);
+    c.quadraticCurveTo(112, 92, 96, 87);
+    c.quadraticCurveTo(80, 92, 64, 72);
+    c.fill();
+  } else if (code === 'ua') { // 12. 우크라이나 (위 파랑 / 아래 노랑)
+    c.fillStyle = '#1462b8'; c.fillRect(0, 0, W, H / 2);
+    c.fillStyle = '#f5c418'; c.fillRect(0, H / 2, W, H / 2);
+    applyLegoBrickOverlay();
+  } else if (code === 'ru') { // 13. 러시아 (위 흰색 / 중간 파랑 / 아래 빨강)
+    c.fillStyle = '#f8f9fa'; c.fillRect(0, 0, W, H / 3);
+    c.fillStyle = '#1452a8'; c.fillRect(0, H / 3, W, H / 3);
+    c.fillStyle = '#d62828'; c.fillRect(0, (H / 3) * 2, W, H / 3);
+    applyLegoBrickOverlay();
+  } else if (code === 'kg') { // 14. 키르기스스탄 (빨간 바탕 + 중앙 황금 태양과 툰둑 문양)
+    c.fillStyle = '#d62828'; c.fillRect(0, 0, W, H);
+    applyLegoBrickOverlay();
+    // 햇살 28개
+    c.strokeStyle = '#f5c418'; c.lineWidth = 1.8;
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      c.beginPath();
+      c.moveTo(90 + Math.cos(a) * 21, 60 + Math.sin(a) * 21);
+      c.lineTo(90 + Math.cos(a) * 32, 60 + Math.sin(a) * 32);
+      c.stroke();
+    }
+    // 황금 원 및 내부 격자(툰둑)
+    c.fillStyle = '#f5c418';
+    c.beginPath(); c.arc(90, 60, 21, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#d62828'; c.lineWidth = 2.4;
+    c.beginPath(); c.arc(90, 60, 15, 0, Math.PI * 2); c.stroke();
+    c.beginPath();
+    c.moveTo(78, 51); c.quadraticCurveTo(90, 58, 102, 69);
+    c.moveTo(78, 69); c.quadraticCurveTo(90, 62, 102, 51);
+    c.moveTo(81, 48); c.lineTo(99, 72);
+    c.moveTo(99, 48); c.lineTo(81, 72);
+    c.stroke();
   }
   return cvs;
 }
@@ -1252,11 +1396,32 @@ const CUSTOM_DATA = {
   bottoms: ['#2c3545', '#3b5bdb', '#212529', '#a68a64', '#495057']
 };
 
-// 클린몬은 모두 처음 HP 점수를 100점에서 시작
+// 클린몬은 모두 처음 HP 점수를 100점에서 시작 + 기술별(정답 시 반격 피해, 오답 시 공격 피해) 설정
 const CLEANMON_BASE = [
-  { id: 'cat', hp: 100, atk: 24 },
-  { id: 'bird', hp: 100, atk: 26 },
-  { id: 'dragon', hp: 100, atk: 25 }
+  {
+    id: 'cat', hp: 100, atk: 24,
+    skillDamage: [
+      { counter: 20, wrong: 35 }, // 1. 하트 방패 막기 (정답 -20, 오답 -35)
+      { counter: 30, wrong: 30 }, // 2. 단호한 거절 (정답 -30, 오답 -30)
+      { counter: 25, wrong: 35 }  // 3. 기사 투구 돌진 (정답 -25, 오답 -35)
+    ]
+  },
+  {
+    id: 'bird', hp: 100, atk: 26,
+    skillDamage: [
+      { counter: 30, wrong: 30 }, // 1. 클로버 바람 (정답 -30, 오답 -30)
+      { counter: 35, wrong: 25 }, // 2. 이성의 날갯짓 (정답 -35, 오답 -25)
+      { counter: 25, wrong: 35 }  // 3. 확률 꿰뚫기 (정답 -25, 오답 -35)
+    ]
+  },
+  {
+    id: 'dragon', hp: 100, atk: 25,
+    skillDamage: [
+      { counter: 20, wrong: 40 }, // 1. 황금 열쇠의 빛 (정답 -20, 오답 -40)
+      { counter: 30, wrong: 30 }, // 2. 1336 수호 광선 (정답 -30, 오답 -30)
+      { counter: 25, wrong: 35 }  // 3. 용기의 브레스 (정답 -25, 오답 -35)
+    ]
+  }
 ];
 
 const STAGE_META = [
@@ -1488,7 +1653,7 @@ function drawMonsterSprite(sp, back = false) {
   return monCache[key] = cvs;
 }
 
-// ================== 4-1. 숨은 동물 17종 스프라이트 렌더러 ==================
+// ================== 4-1. 숨은 동물 5종 스프라이트 렌더러 (토끼, 다람쥐, 여우, 참새, 너구리) ==================
 const animalCache = {};
 function drawHiddenAnimalSprite(kind) {
   if (animalCache[kind]) return animalCache[kind];
@@ -1497,7 +1662,7 @@ function drawHiddenAnimalSprite(kind) {
   const c = cvs.getContext('2d');
   c.lineJoin = 'round'; c.lineCap = 'round';
 
-  if (kind === 'rabbit') {
+  if (kind === 'rabbit') { // 0: 토끼
     c.fillStyle = '#fff'; c.strokeStyle = '#343a40'; c.lineWidth = 1.5;
     c.beginPath(); c.ellipse(15, 11, 3.2, 8, -0.15, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(25, 11, 3.2, 8, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1509,7 +1674,7 @@ function drawHiddenAnimalSprite(kind) {
     c.fillStyle = '#1e1e28';
     c.beginPath(); c.arc(17, 24, 1.4, 0, Math.PI * 2); c.arc(23, 24, 1.4, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#ff6b6b'; c.beginPath(); c.arc(20, 27, 1.6, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'squirrel') {
+  } else if (kind === 'squirrel') { // 1: 다람쥐
     c.fillStyle = '#b85d19'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
     c.beginPath(); c.ellipse(28, 22, 7, 11, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
     c.fillStyle = '#d97724';
@@ -1517,7 +1682,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(13, 17, 2.5, 0, Math.PI * 2); c.arc(21, 17, 2.5, 0, Math.PI * 2); c.fill(); c.stroke();
     c.fillStyle = '#fff3bf'; c.beginPath(); c.arc(14, 27, 3, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#1e1e28'; c.beginPath(); c.arc(14, 23, 1.4, 0, Math.PI * 2); c.arc(20, 23, 1.4, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'fox') {
+  } else if (kind === 'fox') { // 2: 여우
     c.fillStyle = '#f76707'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(11, 18); c.lineTo(13, 8); c.lineTo(18, 15); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(29, 18); c.lineTo(27, 8); c.lineTo(22, 15); c.closePath(); c.fill(); c.stroke();
@@ -1526,14 +1691,14 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.moveTo(11, 24); c.quadraticCurveTo(20, 33, 29, 24); c.quadraticCurveTo(20, 28, 11, 24); c.fill();
     c.fillStyle = '#1e1e28';
     c.beginPath(); c.arc(16, 22, 1.4, 0, Math.PI * 2); c.arc(24, 22, 1.4, 0, Math.PI * 2); c.arc(20, 26, 1.6, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'sparrow') {
+  } else if (kind === 'sparrow') { // 3: 참새
     c.fillStyle = '#8c5a32'; c.strokeStyle = '#2b180a'; c.lineWidth = 1.5;
     c.beginPath(); c.ellipse(20, 24, 9.5, 8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     c.fillStyle = '#f8f9fa'; c.beginPath(); c.arc(17, 25, 4.5, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#2b180a'; c.beginPath(); c.arc(14, 24, 2, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fcc419'; c.beginPath(); c.moveTo(10, 22); c.lineTo(5, 24); c.lineTo(10, 26); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#1e1e28'; c.beginPath(); c.arc(14, 21, 1.4, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'raccoon') {
+  } else if (kind === 'raccoon') { // 4: 너구리
     c.fillStyle = '#868e96'; c.strokeStyle = '#212529'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(13, 15, 3, 0, Math.PI * 2); c.arc(27, 15, 3, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(20, 24, 10.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1542,7 +1707,7 @@ function drawHiddenAnimalSprite(kind) {
     c.fillStyle = '#fff';
     c.beginPath(); c.arc(16, 22.5, 1.3, 0, Math.PI * 2); c.arc(24, 22.5, 1.3, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#111'; c.beginPath(); c.arc(20, 26.5, 1.6, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'mole') {
+  } else if (kind === 'mole') { // 5: 두더지
     c.fillStyle = '#8c5a32'; c.beginPath(); c.ellipse(20, 33, 13, 4, 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#495057'; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(20, 23, 9.5, Math.PI, 0); c.lineTo(29.5, 32); c.lineTo(10.5, 32); c.closePath(); c.fill(); c.stroke();
@@ -1550,7 +1715,7 @@ function drawHiddenAnimalSprite(kind) {
     c.fillStyle = '#111'; c.beginPath(); c.arc(15.5, 19.5, 1.4, 0, Math.PI * 2); c.arc(24.5, 19.5, 1.4, 0, Math.PI * 2); c.fill();
     c.strokeStyle = '#212529'; c.lineWidth = 1.2;
     c.beginPath(); c.moveTo(11, 23); c.lineTo(15, 24); c.moveTo(29, 23); c.lineTo(25, 24); c.stroke();
-  } else if (kind === 'deer') {
+  } else if (kind === 'deer') { // 6: 사슴
     c.strokeStyle = '#6b4226'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(15, 15); c.lineTo(13, 7); c.moveTo(14, 11); c.lineTo(11, 10); c.stroke();
     c.beginPath(); c.moveTo(25, 15); c.lineTo(27, 7); c.moveTo(26, 11); c.lineTo(29, 10); c.stroke();
@@ -1562,7 +1727,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(16, 17, 1.4, 0, Math.PI * 2); c.arc(24, 17, 1.4, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#1e1e28';
     c.beginPath(); c.arc(16.5, 22, 1.4, 0, Math.PI * 2); c.arc(23.5, 22, 1.4, 0, Math.PI * 2); c.arc(20, 26.5, 1.7, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'frog') {
+  } else if (kind === 'frog') { // 7: 개구리
     c.fillStyle = '#37b24d'; c.strokeStyle = '#1b5e2a'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(14, 15, 4.2, 0, Math.PI * 2); c.arc(26, 15, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(20, 24, 11.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1574,7 +1739,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(12, 24, 1.8, 0, Math.PI * 2); c.arc(28, 24, 1.8, 0, Math.PI * 2); c.fill();
     c.strokeStyle = '#1b5e2a'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(20, 24.5, 4.5, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
-  } else if (kind === 'bat') {
+  } else if (kind === 'bat') { // 8: 박쥐
     c.fillStyle = '#495057'; c.strokeStyle = '#1e1e28'; c.lineWidth = 1.4;
     c.beginPath(); c.moveTo(14, 21); c.quadraticCurveTo(4, 13, 3, 25); c.quadraticCurveTo(8, 23, 11, 27); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(26, 21); c.quadraticCurveTo(36, 13, 37, 25); c.quadraticCurveTo(32, 23, 29, 27); c.closePath(); c.fill(); c.stroke();
@@ -1586,7 +1751,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(17.5, 21, 1.5, 0, Math.PI * 2); c.arc(22.5, 21, 1.5, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fff';
     c.beginPath(); c.moveTo(18, 25); c.lineTo(19, 27.5); c.lineTo(20, 25); c.moveTo(20, 25); c.lineTo(21, 27.5); c.lineTo(22, 25); c.fill();
-  } else if (kind === 'meerkat') {
+  } else if (kind === 'meerkat') { // 9: 미어캣
     c.fillStyle = '#d9a05b'; c.strokeStyle = '#4a2e1b'; c.lineWidth = 1.4;
     c.beginPath(); c.roundRect(14, 21, 12, 14, 5); c.fill(); c.stroke();
     c.fillStyle = '#f3d5a5';
@@ -1599,7 +1764,7 @@ function drawHiddenAnimalSprite(kind) {
     c.fillStyle = '#fff';
     c.beginPath(); c.arc(17.5, 14.5, 1, 0, Math.PI * 2); c.arc(22.5, 14.5, 1, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#212529'; c.beginPath(); c.arc(20, 17.5, 1.4, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'monkey') {
+  } else if (kind === 'monkey') { // 10: 원숭이
     c.fillStyle = '#8c5327'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.4;
     c.beginPath(); c.arc(10, 21, 4, 0, Math.PI * 2); c.arc(30, 21, 4, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.arc(20, 22, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1610,7 +1775,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(17.5, 19.5, 1.3, 0, Math.PI * 2); c.arc(22.5, 19.5, 1.3, 0, Math.PI * 2); c.fill();
     c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.4;
     c.beginPath(); c.arc(20, 24.5, 3.5, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
-  } else if (kind === 'capybara') {
+  } else if (kind === 'capybara') { // 11: 카피바라
     c.fillStyle = '#a66e3e'; c.strokeStyle = '#3b1f0b'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(13, 14, 2.6, 0, Math.PI * 2); c.arc(27, 14, 2.6, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(9, 15, 22, 16, 7); c.fill(); c.stroke();
@@ -1620,7 +1785,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.moveTo(13, 20); c.lineTo(17, 20); c.moveTo(23, 20); c.lineTo(27, 20); c.stroke();
     c.fillStyle = '#1e1e28';
     c.beginPath(); c.arc(18, 24, 1.2, 0, Math.PI * 2); c.arc(22, 24, 1.2, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'parrot') {
+  } else if (kind === 'parrot') { // 12: 앵무새
     c.fillStyle = '#e03131'; c.strokeStyle = '#3b1010'; c.lineWidth = 1.4;
     c.beginPath(); c.moveTo(19, 11); c.lineTo(22, 5); c.lineTo(25, 11); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(20, 22, 9.5, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1632,7 +1797,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(16, 19, 1.5, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fcc419';
     c.beginPath(); c.moveTo(12, 21); c.quadraticCurveTo(6, 23, 11, 27); c.lineTo(14, 24); c.closePath(); c.fill(); c.stroke();
-  } else if (kind === 'swan') {
+  } else if (kind === 'swan') { // 13: 백조
     c.fillStyle = '#fff'; c.strokeStyle = '#495057'; c.lineWidth = 1.4;
     c.beginPath(); c.ellipse(22, 27, 11, 6.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(15, 25); c.quadraticCurveTo(11, 13, 18, 12); c.quadraticCurveTo(22, 13, 19, 25); c.fill(); c.stroke();
@@ -1640,7 +1805,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.moveTo(19, 13); c.lineTo(25, 14.5); c.lineTo(19, 16); c.closePath(); c.fill();
     c.fillStyle = '#111';
     c.beginPath(); c.arc(17.5, 13.5, 1.2, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'hamster') {
+  } else if (kind === 'hamster') { // 14: 햄스터
     c.fillStyle = '#f59f00'; c.strokeStyle = '#4a2e1b'; c.lineWidth = 1.4;
     c.beginPath(); c.arc(12, 15, 3, 0, Math.PI * 2); c.arc(28, 15, 3, 0, Math.PI * 2); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(20, 23, 10.5, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -1650,7 +1815,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(13, 24, 2.2, 0, Math.PI * 2); c.arc(27, 24, 2.2, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#111';
     c.beginPath(); c.arc(16.5, 20.5, 1.4, 0, Math.PI * 2); c.arc(23.5, 20.5, 1.4, 0, Math.PI * 2); c.arc(20, 23.5, 1.3, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'panda') {
+  } else if (kind === 'panda') { // 15: 판다
     c.fillStyle = '#212529'; c.strokeStyle = '#111'; c.lineWidth = 1.4;
     c.beginPath(); c.arc(12, 13, 3.3, 0, Math.PI * 2); c.arc(28, 13, 3.3, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fff';
@@ -1662,7 +1827,7 @@ function drawHiddenAnimalSprite(kind) {
     c.beginPath(); c.arc(16, 21, 1.1, 0, Math.PI * 2); c.arc(24, 21, 1.1, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#111';
     c.beginPath(); c.arc(20, 25, 1.6, 0, Math.PI * 2); c.fill();
-  } else if (kind === 'eagle') {
+  } else if (kind === 'eagle') { // 16: 독수리
     c.fillStyle = '#6b4226'; c.strokeStyle = '#2b180a'; c.lineWidth = 1.4;
     c.beginPath(); c.moveTo(12, 22); c.quadraticCurveTo(3, 16, 4, 27); c.lineTo(13, 27); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(28, 22); c.quadraticCurveTo(37, 16, 36, 27); c.lineTo(27, 27); c.closePath(); c.fill(); c.stroke();
@@ -2665,36 +2830,33 @@ function askUsePotion() {
   });
 }
 
-function askChangeCleanmon(animalId, foundTotal) {
+function askChangeCleanmonModal(animalId) {
   return new Promise(res => {
     const el = document.createElement('div');
     el.className = 'confirm-modal box';
     el.innerHTML = `
-      <span class="cm-badge" style="background:#1c7ed6" id="swBadge"></span>
-      <div class="cm-title" id="swTitle"></div>
-      <div class="cm-desc" id="swDesc"></div>
+      <span class="cm-badge" style="background:#7048e8" id="chBadge"></span>
+      <div class="cm-title" id="chTitle"></div>
+      <div class="cm-desc" id="chDesc"></div>
       <div class="cm-btns">
-        <button class="cm-btn on" id="swYes"></button>
-        <button class="cm-btn" id="swNo"></button>
+        <button class="cm-btn on" id="chYes"></button>
+        <button class="cm-btn" id="chNo"></button>
       </div>
     `;
     ui.appendChild(el);
 
     let idx = 0;
-    const yesBtn = el.querySelector('#swYes');
-    const noBtn = el.querySelector('#swNo');
+    const yesBtn = el.querySelector('#chYes');
+    const noBtn = el.querySelector('#chNo');
+    const foundTotal = GAME.foundAnimals.filter(Boolean).length;
 
-    function renderSwapConfirm() {
+    function renderChangeConfirm() {
       const t = T();
-      el.querySelector('#swBadge').textContent = t.animalSwapBadge;
-      el.querySelector('#swTitle').textContent = t.animalSwapTitle;
-      el.querySelector('#swDesc').textContent = t.animalSwapDesc(
-        t.animals[animalId],
-        t.animalPlaces[animalId],
-        foundTotal
-      );
-      yesBtn.textContent = t.animalSwapYes;
-      noBtn.textContent = t.animalSwapNo;
+      el.querySelector('#chBadge').textContent = t.animalFoundChangeBadge;
+      el.querySelector('#chTitle').textContent = t.animalFoundChangeTitle;
+      el.querySelector('#chDesc').textContent = t.animalFoundChangeDesc(t.animals[animalId], t.animalPlaces[animalId], foundTotal);
+      yesBtn.textContent = t.animalFoundChangeYes;
+      noBtn.textContent = t.animalFoundChangeNo;
       yesBtn.classList.toggle('on', idx === 0);
       noBtn.classList.toggle('on', idx === 1);
     }
@@ -2702,7 +2864,7 @@ function askChangeCleanmon(animalId, foundTotal) {
     const prevRefresh = GAME.activeLangRefresh;
     GAME.activeLangRefresh = () => {
       if (prevRefresh) prevRefresh();
-      renderSwapConfirm();
+      renderChangeConfirm();
     };
 
     function finish(goLab) {
@@ -2720,13 +2882,13 @@ function askChangeCleanmon(animalId, foundTotal) {
       if (a === 'left' || a === 'right' || a === 'up' || a === 'down') {
         idx = idx === 0 ? 1 : 0;
         SFX.mv();
-        renderSwapConfirm();
+        renderChangeConfirm();
       } else if (a === 'a') {
         finish(idx === 0);
       }
     });
 
-    renderSwapConfirm();
+    renderChangeConfirm();
   });
 }
 
@@ -2980,11 +3142,7 @@ function selectCleanmon() {
         c.querySelector('b').textContent = info.name;
         c.querySelector('small').textContent = `[${info.type}]`;
         c.querySelector('span').textContent = info.desc;
-        const moveSummary = info.moves.map((m, mi) => {
-          const d = getMoveDamage(i, mi);
-          return `${m}(-${d.counter}/-${d.wrong})`;
-        }).join(' · ');
-        c.querySelector('.skills-tag').textContent = `⚔ ${moveSummary}`;
+        c.querySelector('.skills-tag').textContent = `⚔ ${info.moves.join(' · ')}`;
         c.classList.toggle('on', i === idx);
       });
     }
@@ -2993,8 +3151,10 @@ function selectCleanmon() {
       GAME.activeLangRefresh = null;
       off(); el.remove(); SFX.sel();
       const base = CLEANMON_BASE[idx];
+      const keepHp = GAME.mon ? GAME.mon.hp : 100;
+      const keepLvl = GAME.mon ? GAME.mon.lvl : 5;
       GAME.monIdx = idx;
-      GAME.mon = { id: base.id, lvl: 5, maxhp: 100, hp: 100, atk: base.atk };
+      GAME.mon = { id: base.id, lvl: keepLvl, maxhp: 100, hp: keepHp, atk: base.atk };
       syncPositions();
       res();
     }
@@ -3019,19 +3179,18 @@ async function interactNPC(npc) {
       await selectCleanmon();
       SFX.ok();
       await say(T().researcherGot(T().cleanmons[GAME.monIdx].name));
-    } else if (GAME.canSwapCleanmon) {
-      GAME.canSwapCleanmon = false;
-      const keepHp = GAME.mon.hp;
-      const keepLvl = GAME.mon.lvl;
-      await say(T().researcherAsk);
-      await selectCleanmon();
-      GAME.mon.hp = keepHp;
-      GAME.mon.lvl = keepLvl;
-      SFX.ok();
-      await say(T().researcherGot(T().cleanmons[GAME.monIdx].name));
     } else {
-      syncPositions();
-      await say(T().researcherHeal(T().cleanmons[GAME.monIdx].name));
+      await say(T().researcherChangeAsk(T().cleanmons[GAME.monIdx].name), { wait: false, half: true });
+      const ch = await choose(() => [T().researcherChangeYes, T().researcherChangeNo], { cls: 'battle' });
+      if (ch === 0) {
+        hideTb();
+        await selectCleanmon();
+        SFX.ok();
+        await say(T().researcherChanged(T().cleanmons[GAME.monIdx].name));
+      } else {
+        syncPositions();
+        await say(T().researcherHeal(T().cleanmons[GAME.monIdx].name));
+      }
     }
     hideTb();
   } else if (npc.role === 'healer') {
@@ -3040,6 +3199,7 @@ async function interactNPC(npc) {
       hideTb();
       return;
     }
+    // 회복실에 와도 자동으로 HP를 100점으로 채우지 않고, 최대 2개까지 회복약을 획득해 직접 사용하도록 제한
     if (GAME.potions >= 2) {
       await say(T().healerMaxPotion);
       hideTb();
@@ -3081,7 +3241,6 @@ function askStageQuiz(stageId, moveIdx) {
   const queue = GAME.stageQueues[stageId];
   const qIdx = queue[0];
   const order = shuffle([0, 1, 2, 3]);
-  const dmgInfo = getMoveDamage(GAME.monIdx, moveIdx);
 
   return new Promise(res => {
     const el = document.createElement('div'); el.className = 'quiz box';
@@ -3120,7 +3279,7 @@ function askStageQuiz(stageId, moveIdx) {
       const moveName = t.cleanmons[GAME.monIdx].moves[moveIdx];
       const remDisplay = answered ? queue.length + (savedOk ? 1 : 0) : queue.length;
       el.querySelector('.qu').textContent = `${t.maps[STAGE_META[stageId].mapKey]} (${t.quizRem(remDisplay)})`;
-      el.querySelector('.qt').textContent = t.quizSkill(moveName, dmgInfo);
+      el.querySelector('.qt').textContent = t.quizSkill(moveName);
       el.querySelector('.tbar span').textContent = t.quizTimer;
       el.querySelector('.qq').textContent = qObj.q;
 
@@ -3242,11 +3401,10 @@ async function startStageBattle(stageId) {
     return;
   }
 
-  // 클린몬 HP 점수가 20점 미만이면 더 이상 게임에 도전할 수 없도록 차단 후 선택 창 표시
+  // 클린몬 HP가 20점 미만이면 더 이상 도전할 수 없도록 차단 (회복약이 있으면 사용 여부 창, 0개면 회복실 이동 창)
   if (GAME.mon.hp < 20) {
     SFX.no();
     if (GAME.potions > 0) {
-      // 1. 회복약이 있는 경우: "회복약을 사용하시겠습니까?"
       const usePot = await askUsePotion();
       if (usePot) {
         GAME.potions--;
@@ -3260,7 +3418,6 @@ async function startStageBattle(stageId) {
         return;
       }
     } else {
-      // 2. 회복약이 없는 경우: "회복실로 이동하시겠습니까?"
       const goHealRoom = await askMoveToHealingRoom();
       if (goHealRoom) {
         GAME.phase = 'world';
@@ -3281,21 +3438,23 @@ async function startStageBattle(stageId) {
   GAME.battleStage = stageId;
   const meta = STAGE_META[stageId];
 
+  // 회복실 다녀오기 전에 이미 정답을 맞힌 문제는 제외하고 남은 문제 큐(GAME.stageQueues[stageId])를 그대로 유지
   if (!GAME.stageQueues[stageId] || GAME.stageQueues[stageId].length === 0) {
     GAME.stageQueues[stageId] = [0, 1, 2, 3, 4];
   }
   const initialRemCount = GAME.stageQueues[stageId].length;
 
+  // 전투 시작 시 기존 HP를 유지하여 회복실에 다녀온 후에도 직접 회복약을 사용해 HP를 채우도록 함
   GAME.mon.maxhp = 100;
+
+  // 보스 몬스터 HP는 전투를 다시 시작할 때마다 100점으로 초기화
   GAME.enemy = { sp: meta.sp, lvl: meta.lvl, maxhp: 100, hp: 100, atk: 40 };
   createHUD(); updateHUD();
 
-  const introDmg = getMoveDamage(GAME.monIdx, 0);
   await say(T().battleIntro(
     T().maps[meta.mapKey],
     T().bosses[stageId].title,
-    T().bosses[stageId].name,
-    introDmg
+    T().bosses[stageId].name
   ));
 
   while (GAME.mon.hp > 0 && GAME.stageQueues[stageId].length > 0) {
@@ -3325,6 +3484,7 @@ async function startStageBattle(stageId) {
       continue;
     }
 
+    // 전투 중 HP가 20점 미만인 상태에서는 기술 공격(퀴즈 도전) 불가
     if (GAME.mon.hp < 20) {
       SFX.no();
       if (GAME.potions > 0) {
@@ -3351,19 +3511,25 @@ async function startStageBattle(stageId) {
           hideTb();
           toast(T().maps.healhouse);
           return;
+        } else {
+          await say(T().lowHpNoChallenge(T().cleanmons[GAME.monIdx].name, GAME.mon.hp));
+          hideTb();
+          document.querySelectorAll('.stat').forEach(e => e.remove());
+          GAME.phase = 'world';
+          return;
         }
-        continue;
       }
     }
 
-    const mIdx = await choose(() => T().cleanmons[GAME.monIdx].moves.map((mv, i) => {
-      const d = getMoveDamage(GAME.monIdx, i);
-      return `${mv} (-${d.counter}/-${d.wrong})`;
-    }), { cls: 'moves', cols: 3 });
+    const mIdx = await choose(() => {
+      const moves = T().cleanmons[GAME.monIdx].moves;
+      const sd = CLEANMON_BASE[GAME.monIdx].skillDamage;
+      return moves.map((mv, i) => `${mv} (O:-${sd[i].counter}/X:-${sd[i].wrong})`);
+    }, { cls: 'moves', cols: 3 });
 
-    const moveDmg = getMoveDamage(GAME.monIdx, mIdx);
     const qRes = await askStageQuiz(stageId, mIdx);
     const remCount = GAME.stageQueues[stageId].length;
+    const skillDmgInfo = CLEANMON_BASE[GAME.monIdx].skillDamage[mIdx];
 
     if (qRes.ok) {
       await playSkillAnim(`${GAME.mon.id}_${mIdx}`, true, 540);
@@ -3378,7 +3544,7 @@ async function startStageBattle(stageId) {
 
       const cSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
       await playSkillAnim(`${meta.sp}_${cSkillIdx}`, false, 540);
-      const counterDmg = moveDmg.counter;
+      const counterDmg = skillDmgInfo.counter;
       GAME.mon.hp = Math.max(0, GAME.mon.hp - counterDmg);
       GAME.fx = 'phit'; SFX.hit(); updateHUD();
       await sleep(320); GAME.fx = null;
@@ -3394,7 +3560,7 @@ async function startStageBattle(stageId) {
       const eSkillIdx = Math.floor(Math.random() * T().bosses[stageId].skills.length);
       await playSkillAnim(`${meta.sp}_${eSkillIdx}`, false, 540);
 
-      const wrongDmg = moveDmg.wrong;
+      const wrongDmg = skillDmgInfo.wrong;
       GAME.mon.hp = Math.max(0, GAME.mon.hp - wrongDmg);
       GAME.fx = 'phit'; SFX.hit(); updateHUD();
       await sleep(320); GAME.fx = null;
@@ -3406,6 +3572,7 @@ async function startStageBattle(stageId) {
       ));
     }
 
+    // 클린몬의 HP점수가 20점 미만이 되면 회복실로 바로 이동하지 않고 회복약 보유 여부에 따라 선택 창 띄우기
     if (GAME.mon.hp < 20) {
       SFX.no();
       if (GAME.potions > 0) {
@@ -3454,6 +3621,7 @@ async function startStageBattle(stageId) {
     return;
   }
 
+  // 다음 단계로 넘어갈 때 이전 단계에서 얻은 회복약 개수는 0으로 초기화
   GAME.potions = 0;
   GAME.stageCleared[stageId] = true;
   syncPositions();
@@ -3714,46 +3882,27 @@ async function worldPress(act) {
       if (animal) {
         GAME.foundAnimals[animal.id] = true;
         const foundTotal = GAME.foundAnimals.filter(Boolean).length;
-
-        // 1. 토끼(rabbit), 두더지(mole), 원숭이(monkey), 앵무새(parrot), 판다(panda) -> 회복약 1개 획득
-        if (['rabbit', 'mole', 'monkey', 'parrot', 'panda'].includes(animal.kind)) {
-          const isFull = GAME.potions >= 2;
-          if (!isFull) {
-            GAME.potions = Math.min(2, GAME.potions + 1);
-            SFX.heal();
-          } else {
-            SFX.sel();
-          }
-          await say(T().animalFoundPotion(
-            T().animals[animal.id],
-            T().animalPlaces[animal.id],
-            foundTotal,
-            GAME.potions,
-            isFull
-          ));
-          hideTb();
-          return;
-        }
-
-        // 2. 미어캣(meerkat), 카피바라(capybara) -> 클린몬 변경 확인 창 ('예' -> 연구소 이동 / '아니오' -> 창 닫기)
-        if (['meerkat', 'capybara'].includes(animal.kind)) {
+        const potionAnimals = ['rabbit', 'mole', 'monkey', 'parrot', 'panda'];
+        const changeAnimals = ['meerkat', 'capybara'];
+        if (potionAnimals.includes(animal.kind)) {
+          const isMax = GAME.potions >= 2;
+          if (!isMax) GAME.potions++;
+          SFX.heal();
+          await say(T().animalFoundPotion(T().animals[animal.id], T().animalPlaces[animal.id], foundTotal, GAME.potions, isMax));
+        } else if (changeAnimals.includes(animal.kind)) {
           SFX.lvl();
-          const goLab = await askChangeCleanmon(animal.id, foundTotal);
+          const goLab = await askChangeCleanmonModal(animal.id);
           if (goLab) {
-            GAME.canSwapCleanmon = true;
             GAME.mapId = 'house2';
             GAME.px = 7; GAME.py = 6; GAME.dir = 'up';
-            await say(T().moveToLabSwapMsg);
-            hideTb();
+            await say(T().moveToLabMsg);
             toast(T().maps.house2);
           }
-          return;
+        } else {
+          GAME.animalBonus += 30;
+          SFX.lvl();
+          await say(T().animalFound(T().animals[animal.id], T().animalPlaces[animal.id], foundTotal));
         }
-
-        // 그 외 10마리 동물 -> 기존 보너스 점수 +30점
-        GAME.animalBonus += 30;
-        SFX.lvl();
-        await say(T().animalFound(T().animals[animal.id], T().animalPlaces[animal.id], foundTotal));
         hideTb();
         return;
       }
@@ -3848,6 +3997,7 @@ function drawLegoVillage(W, H, TS) {
   ctx.fillStyle = '#6b4226'; ctx.fillRect(tx + 42, ty + 32, 14, 5);
   ctx.fillStyle = '#ff6b35'; ctx.beginPath(); ctx.arc(tx + 49, ty + 28, 5, 0, Math.PI * 2); ctx.fill();
 
+  // 1번 집: 안내소 (3×2 타일 규격: x 1~3, y 4~5)
   const h1x = 1 * TS, h1y = 4 * TS, h1w = 3 * TS, h1h = 2 * TS;
   ctx.fillStyle = '#ead8b1'; ctx.fillRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
   ctx.strokeStyle = '#5c4a2e'; ctx.lineWidth = 2; ctx.strokeRect(h1x + 4, h1y + 18, h1w - 8, h1h - 18);
@@ -3859,6 +4009,7 @@ function drawLegoVillage(W, H, TS) {
   ctx.strokeStyle = '#3b1010'; ctx.strokeRect(d1x, d1y, 32, 44);
   ctx.fillStyle = '#a5d8ff'; ctx.fillRect(d1x + 6, d1y + 6, 20, 16);
 
+  // 2번 집: 연구소 (3×2 타일 규격: x 11~13, y 4~5)
   const h2x = 11 * TS, h2y = 4 * TS, h2w = 3 * TS, h2h = 2 * TS;
   ctx.fillStyle = '#f8f9fa'; ctx.fillRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
   ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(h2x + 4, h2y + 18, h2w - 8, h2h - 18);
@@ -3870,6 +4021,7 @@ function drawLegoVillage(W, H, TS) {
   ctx.strokeStyle = '#6b1434'; ctx.strokeRect(d2x, d2y, 32, 44);
   ctx.fillStyle = '#ffd8e8'; ctx.fillRect(d2x + 6, d2y + 6, 20, 16);
 
+  // 3번 집: 관산 회복실 (3×2 타일 규격: x 6~8, y 6~7)
   const h3x = 6 * TS, h3y = 6 * TS, h3w = 3 * TS, h3h = 2 * TS;
   ctx.fillStyle = '#fff5f5'; ctx.fillRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
   ctx.strokeStyle = '#c92a2a'; ctx.lineWidth = 2; ctx.strokeRect(h3x + 4, h3y + 18, h3w - 8, h3h - 18);
@@ -4022,17 +4174,22 @@ function drawLegoHealHouse(W, H, TS) {
 }
 
 function drawLegoForest(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 초원 브릭으로 채우기
   drawLegoStuds(0, 0, W, H, '#68c456', '#52ad40');
 
+  // 2. 오솔길(모래색 레고 브릭) & 입체 레고 나무 모형 렌더링
   const drawLegoTreeBlock = (px, py, isConifer) => {
+    // 바닥 그림자
     ctx.fillStyle = '#469936';
     ctx.beginPath(); ctx.ellipse(px + 24, py + 43, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // 갈색 레고 브릭 기둥
     ctx.fillStyle = '#7c4a27';
     ctx.fillRect(px + 18, py + 29, 12, 14);
     ctx.strokeStyle = '#3b1f0b'; ctx.lineWidth = 1.4;
     ctx.strokeRect(px + 18, py + 29, 12, 14);
 
     if (isConifer) {
+      // 침엽수 레고 브릭 (2단 계단형 삼각 브릭 + 상단 스터드)
       ctx.fillStyle = '#1e7336';
       ctx.beginPath(); ctx.moveTo(px + 24, py + 12); ctx.lineTo(px + 6, py + 32); ctx.lineTo(px + 42, py + 32); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#2f9e44';
@@ -4040,6 +4197,7 @@ function drawLegoForest(W, H, TS, grid) {
       ctx.fillStyle = '#40c057';
       ctx.fillRect(px + 20, py + 1, 8, 4);
     } else {
+      // 활엽수 레고 브릭 (둥근 브릭 + 상단 레고 스터드 2개)
       ctx.fillStyle = '#2b8a3e';
       ctx.beginPath(); ctx.roundRect(px + 6, py + 9, 36, 22, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#40c057';
@@ -4061,21 +4219,27 @@ function drawLegoForest(W, H, TS, grid) {
     }
   }
 
+  // 3. 오두막 집 3개 렌더링 (왼쪽 아래, 오른쪽 위, 왼쪽 위)
   const drawLegoCabin = (tx, ty, roofCol, roofDark) => {
     const cx = tx * TS, cy = ty * TS, cw = 2 * TS, ch = TS;
+    // 통나무 벽체
     ctx.fillStyle = '#b87d4b';
     ctx.fillRect(cx + 4, cy + 14, cw - 8, ch - 14);
     ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2;
     ctx.strokeRect(cx + 4, cy + 14, cw - 8, ch - 14);
+    // 통나무 가로 홈
     ctx.beginPath();
     ctx.moveTo(cx + 4, cy + 24); ctx.lineTo(cx + cw - 4, cy + 24);
     ctx.moveTo(cx + 4, cy + 34); ctx.lineTo(cx + cw - 4, cy + 34);
     ctx.stroke();
+    // 레고 지붕 브릭
     ctx.fillStyle = roofCol;
     ctx.beginPath(); ctx.moveTo(cx + 2, cy + 16); ctx.lineTo(cx + cw / 2, cy + 1); ctx.lineTo(cx + cw - 2, cy + 16); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = roofDark; ctx.stroke();
+    // 지붕 꼭대기 레고 스터드
     ctx.fillStyle = roofCol;
     ctx.fillRect(cx + cw / 2 - 6, cy - 2, 12, 4);
+    // 오두막 문 & 창문
     ctx.fillStyle = '#5c3a21';
     ctx.fillRect(cx + 16, cy + 23, 18, 25);
     ctx.strokeStyle = '#2b180a'; ctx.strokeRect(cx + 16, cy + 23, 18, 25);
@@ -4084,14 +4248,16 @@ function drawLegoForest(W, H, TS, grid) {
     ctx.strokeRect(cx + 46, cy + 24, 22, 15);
   };
 
-  drawLegoCabin(3, 1, '#e03131', '#8a1919');
-  drawLegoCabin(9, 1, '#f59f00', '#9c6200');
-  drawLegoCabin(3, 5, '#1c7ed6', '#104a80');
+  drawLegoCabin(3, 1, '#e03131', '#8a1919'); // 1번 오두막 (왼쪽 위)
+  drawLegoCabin(9, 1, '#f59f00', '#9c6200'); // 2번 오두막 (오른쪽 위)
+  drawLegoCabin(3, 5, '#1c7ed6', '#104a80'); // 3번 오두막 (왼쪽 아래)
 }
 
 function drawLegoCave(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 동굴 암석 브릭으로 채우기
   drawLegoStuds(0, 0, W, H, '#7a6c63', '#63564e');
 
+  // 2. 길(모래·자갈 레고 브릭) & 입체 동굴 암석 레고 블록 렌더링
   for (let y = 0; y < 10; y++) {
     for (let x = 0; x < 15; x++) {
       const ch = grid[y][x];
@@ -4099,30 +4265,38 @@ function drawLegoCave(W, H, TS, grid) {
       if (ch === '=' || ch === 'B') {
         drawLegoStuds(px, py, TS, TS, '#c2b09e', '#a89684');
       } else if (ch === 'T') {
+        // 입체적인 동굴 암석 레고 브릭 모형
         ctx.fillStyle = '#3b332e';
         ctx.beginPath(); ctx.roundRect(px + 2, py + 6, TS - 4, TS - 6, 6); ctx.fill();
         ctx.fillStyle = (x + y) % 2 === 0 ? '#574c45' : '#4d433c';
         ctx.beginPath(); ctx.roundRect(px + 3, py + 2, TS - 6, TS - 10, 6); ctx.fill();
         ctx.strokeStyle = '#29231f'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 상단 암석 레고 스터드 2개
         ctx.fillStyle = '#6e6057';
         ctx.beginPath(); ctx.arc(px + 16, py + 12, 4, 0, Math.PI * 2); ctx.arc(px + 32, py + 12, 4, 0, Math.PI * 2); ctx.fill();
+        // 종유석/바위 하이라이트
         ctx.fillStyle = '#85766c';
         ctx.fillRect(px + 8, py + 22, 10, 6);
       }
     }
   }
 
+  // 3. 3개의 입체 동굴 아치와 내부 오브젝트(보물상자, 작은 연못, 나무토막 더미)
   const drawCaveArch = (tx, ty, rimCol) => {
     const cx = tx * TS, cy = ty * TS, cw = 2 * TS, ch = TS;
+    // 외곽 동굴 바위 돔
     ctx.fillStyle = '#493f39';
     ctx.beginPath(); ctx.roundRect(cx + 2, cy + 2, cw - 4, ch - 2, [26, 26, 4, 4]); ctx.fill();
     ctx.strokeStyle = '#241e1b'; ctx.lineWidth = 2; ctx.stroke();
+    // 입구 테두리 레고 브릭
     ctx.fillStyle = rimCol;
     ctx.beginPath(); ctx.roundRect(cx + 8, cy + 8, cw - 16, ch - 8, [22, 22, 2, 2]); ctx.fill();
+    // 어두운 동굴 내부 공간
     ctx.fillStyle = '#231e24';
     ctx.beginPath(); ctx.roundRect(cx + 14, cy + 14, cw - 28, ch - 14, [18, 18, 0, 0]); ctx.fill();
   };
 
+  // 동굴 1 (왼쪽 위, x:3~4, y:1): 보물상자
   drawCaveArch(3, 1, '#6e5d52');
   const bx = 3 * TS + 26, by = 1 * TS + 22;
   ctx.fillStyle = '#a65e26'; ctx.fillRect(bx, by + 6, 44, 18);
@@ -4130,12 +4304,14 @@ function drawLegoCave(W, H, TS, grid) {
   ctx.fillStyle = '#c97736'; ctx.beginPath(); ctx.roundRect(bx - 1, by, 46, 9, [4, 4, 0, 0]); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#fcc419'; ctx.fillRect(bx + 18, by + 5, 8, 8);
 
+  // 동굴 2 (오른쪽 위, x:10~11, y:1): 작은 연못
   drawCaveArch(10, 1, '#5c6670');
   const px2 = 10 * TS + 48, py2 = 1 * TS + 34;
   ctx.fillStyle = '#868e96'; ctx.beginPath(); ctx.ellipse(px2, py2, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#339af0'; ctx.beginPath(); ctx.ellipse(px2, py2, 23, 9, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#a5d8ff'; ctx.beginPath(); ctx.ellipse(px2 - 6, py2 - 2, 8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
 
+  // 동굴 3 (왼쪽 아래, x:3~4, y:5): 쌓여 있는 나무토막들
   drawCaveArch(3, 5, '#6e5d52');
   const lx = 3 * TS + 24, ly = 5 * TS + 22;
   const drawLog = (x, y) => {
@@ -4149,8 +4325,10 @@ function drawLegoCave(W, H, TS, grid) {
 }
 
 function drawLegoRuins(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 건물이 무너진 회빛 도시 아스팔트 브릭으로 채우기
   drawLegoStuds(0, 0, W, H, '#878394', '#716d7d');
 
+  // 2. 보도블록 길 & 입체 폐허 잔해 레고 브릭 모형 렌더링
   for (let y = 0; y < 10; y++) {
     for (let x = 0; x < 15; x++) {
       const ch = grid[y][x];
@@ -4158,11 +4336,13 @@ function drawLegoRuins(W, H, TS, grid) {
       if (ch === '=' || ch === 'B') {
         drawLegoStuds(px, py, TS, TS, '#bfb9cc', '#a69fb5');
       } else if (ch === 'T') {
+        // 입체적인 무너진 도시 잔해·기둥 레고 블록
         ctx.fillStyle = '#3f3c4a';
         ctx.beginPath(); ctx.roundRect(px + 2, py + 8, TS - 4, TS - 8, 5); ctx.fill();
         ctx.fillStyle = (x + y) % 2 === 0 ? '#5b5769' : '#4e4a5c';
         ctx.beginPath(); ctx.roundRect(px + 3, py + 3, TS - 6, TS - 12, 5); ctx.fill();
         ctx.strokeStyle = '#292630'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 깨진 콘크리트 상단 요철 & 스터드
         ctx.fillStyle = '#757085';
         ctx.beginPath(); ctx.arc(px + 15, py + 11, 3.8, 0, Math.PI * 2); ctx.arc(px + 33, py + 14, 3.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#9e99ad';
@@ -4172,15 +4352,19 @@ function drawLegoRuins(W, H, TS, grid) {
     }
   }
 
+  // 3-1. 무너진 집 (왼쪽 위, x:3~4, y:1)
   const hx = 3 * TS, hy = 1 * TS;
   ctx.fillStyle = '#d4a373'; ctx.fillRect(hx + 6, hy + 18, 2 * TS - 12, TS - 18);
   ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.strokeRect(hx + 6, hy + 18, 2 * TS - 12, TS - 18);
+  // 절반 무너진 붉은 지붕 브릭
   ctx.fillStyle = '#c92a2a';
   ctx.beginPath(); ctx.moveTo(hx + 4, hy + 19); ctx.lineTo(hx + 34, hy + 4); ctx.lineTo(hx + 52, hy + 12); ctx.lineTo(hx + 46, hy + 19); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 깨진 창문과 벽돌 잔해
   ctx.fillStyle = '#2b2d42'; ctx.fillRect(hx + 16, hy + 25, 18, 15);
   ctx.fillStyle = '#e03131'; ctx.fillRect(hx + 58, hy + 36, 14, 8);
   ctx.fillStyle = '#d4a373'; ctx.fillRect(hx + 72, hy + 38, 12, 7);
 
+  // 3-2. 무너진 고층빌딩 (오른쪽 위, x:10~11, y:1)
   const sx = 10 * TS, sy = 1 * TS;
   ctx.fillStyle = '#4dabf7';
   ctx.beginPath();
@@ -4194,16 +4378,21 @@ function drawLegoRuins(W, H, TS, grid) {
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 2; ctx.stroke();
+  // 빌딩 유리창 격자 (일부 깨짐)
   [[16, 12, '#e7f5ff'], [32, 12, '#1e1e28'], [56, 18, '#e7f5ff'], [72, 22, '#1e1e28'],
    [16, 26, '#e7f5ff'], [32, 26, '#e7f5ff'], [56, 30, '#1e1e28'], [72, 34, '#e7f5ff']].forEach(([wx, wy, col]) => {
     ctx.fillStyle = col; ctx.fillRect(sx + wx, sy + wy, 10, 9);
   });
 
+  // 3-3. 무너진 다리 (왼쪽 아래, x:3~4, y:5)
   const bx = 3 * TS, by = 5 * TS;
+  // 다리 아래 물웅덩이
   ctx.fillStyle = '#339af0'; ctx.fillRect(bx + 6, by + 32, 2 * TS - 12, 14);
+  // 양쪽 다리 교각과 끊어진 상판
   ctx.fillStyle = '#868e96'; ctx.strokeStyle = '#343a40'; ctx.lineWidth = 1.8;
   ctx.fillRect(bx + 6, by + 16, 14, 30); ctx.strokeRect(bx + 6, by + 16, 14, 30);
   ctx.fillRect(bx + 2 * TS - 20, by + 16, 14, 30); ctx.strokeRect(bx + 2 * TS - 20, by + 16, 14, 30);
+  // 왼쪽 끊어진 상판 & 오른쪽 기울어진 상판
   ctx.fillStyle = '#adb5bd';
   ctx.fillRect(bx + 4, by + 12, 36, 9); ctx.strokeRect(bx + 4, by + 12, 36, 9);
   ctx.save(); ctx.translate(bx + 2 * TS - 6, by + 15); ctx.rotate(-0.35);
@@ -4212,19 +4401,24 @@ function drawLegoRuins(W, H, TS, grid) {
 }
 
 function drawLegoTower(W, H, TS, grid) {
+  // 1. 바닥 전체를 레고 스터드(돌기)가 있는 고산/설산 지형 브릭으로 채우기
   drawLegoStuds(0, 0, W, H, '#73a9d9', '#5a91c2');
 
+  // 2. 거대한 3개의 산 봉우리 베이스판 (왼쪽 위 산, 오른쪽 위 산, 왼쪽 아래 산)
   const drawMountainPlateau = (mx, my, mw, mh) => {
+    // 암벽 그림자층
     ctx.fillStyle = '#3b526b';
     ctx.beginPath(); ctx.roundRect(mx - 4, my + 4, mw + 8, mh + 6, 16); ctx.fill();
+    // 설산 고원 스터드 브릭
     drawLegoStuds(mx, my, mw, mh, '#e7f5ff', '#c5e2f7');
     ctx.strokeStyle = '#339af0'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 14); ctx.stroke();
   };
-  drawMountainPlateau(1.8 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);
-  drawMountainPlateau(9.6 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);
-  drawMountainPlateau(1.8 * TS, 4.8 * TS, 3.6 * TS, 2.4 * TS);
+  drawMountainPlateau(1.8 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);  // 1번 산 (왼쪽 위: 나무 오두막집)
+  drawMountainPlateau(9.6 * TS, 0.8 * TS, 3.6 * TS, 2.5 * TS);  // 2번 산 (오른쪽 위: 헬기 착륙장)
+  drawMountainPlateau(1.8 * TS, 4.8 * TS, 3.6 * TS, 2.4 * TS);  // 3번 산 (왼쪽 아래: 케이블카)
 
+  // 3. 중앙 길 & 3개의 산으로 이어지는 레고 다리 + 입체 설산 암벽 레고 블록 렌더링
   for (let y = 0; y < 10; y++) {
     for (let x = 0; x < 15; x++) {
       const ch = grid[y][x];
@@ -4232,9 +4426,11 @@ function drawLegoTower(W, H, TS, grid) {
       if (ch === '=' || ch === 'B') {
         const isBridge = ((y === 3 && (x >= 5 && x <= 9 && x !== 7)) || (y === 6 && x >= 5 && x <= 6));
         if (isBridge) {
+          // 산과 산을 연결하는 입체 레고 나무 다리
           drawLegoStuds(px, py + 4, TS, TS - 8, '#d9822b', '#b5651d');
           ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2;
           ctx.strokeRect(px, py + 4, TS, TS - 8);
+          // 다리 난간 기둥
           ctx.fillStyle = '#8c5327';
           ctx.fillRect(px + 2, py + 2, TS - 4, 4);
           ctx.fillRect(px + 2, py + TS - 6, TS - 4, 4);
@@ -4242,11 +4438,13 @@ function drawLegoTower(W, H, TS, grid) {
           drawLegoStuds(px, py, TS, TS, '#edf2f7', '#cbd5e0');
         }
       } else if (ch === 'T') {
+        // 입체적인 설산 암벽 레고 블록 모형
         ctx.fillStyle = '#364fc7';
         ctx.beginPath(); ctx.roundRect(px + 2, py + 8, TS - 4, TS - 8, 6); ctx.fill();
         ctx.fillStyle = (x + y) % 2 === 0 ? '#4dabf7' : '#339af0';
         ctx.beginPath(); ctx.roundRect(px + 3, py + 3, TS - 6, TS - 12, 6); ctx.fill();
         ctx.strokeStyle = '#1864ab'; ctx.lineWidth = 1.6; ctx.stroke();
+        // 만년설 눈 덮인 상단 & 스터드 2개
         ctx.fillStyle = '#fff';
         ctx.beginPath(); ctx.roundRect(px + 4, py + 3, TS - 8, 12, [5, 5, 2, 2]); ctx.fill();
         ctx.fillStyle = '#d0ebff';
@@ -4255,6 +4453,7 @@ function drawLegoTower(W, H, TS, grid) {
     }
   }
 
+  // 4-1. 1번 산 위: 나무 오두막집 (x:3~4, y:1)
   const cx = 3 * TS, cy = 1 * TS, cw = 2 * TS, ch = TS;
   ctx.fillStyle = '#b87d4b'; ctx.fillRect(cx + 4, cy + 14, cw - 8, ch - 14);
   ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 2; ctx.strokeRect(cx + 4, cy + 14, cw - 8, ch - 14);
@@ -4268,18 +4467,23 @@ function drawLegoTower(W, H, TS, grid) {
   ctx.fillStyle = '#5c3a21'; ctx.fillRect(cx + 16, cy + 23, 18, 25); ctx.strokeRect(cx + 16, cy + 23, 18, 25);
   ctx.fillStyle = '#fff3bf'; ctx.fillRect(cx + 46, cy + 24, 22, 15); ctx.strokeRect(cx + 46, cy + 24, 22, 15);
 
+  // 4-2. 2번 산 위: 헬기 착륙장 (x:10~11, y:1)
   const hx = 10 * TS, hy = 1 * TS, hw = 2 * TS, hh = TS;
   ctx.fillStyle = '#495057';
   ctx.beginPath(); ctx.roundRect(hx + 6, hy + 4, hw - 12, hh - 6, 10); ctx.fill();
   ctx.strokeStyle = '#fcc419'; ctx.lineWidth = 2.5; ctx.stroke();
+  // 착륙장 중앙 'H' 마크
   ctx.fillStyle = '#fcc419';
   ctx.fillRect(hx + 34, hy + 12, 6, 26);
   ctx.fillRect(hx + 56, hy + 12, 6, 26);
   ctx.fillRect(hx + 34, hy + 22, 28, 6);
 
+  // 4-3. 3번 산 위: 케이블카 (x:3~4, y:5)
   const kx = 3 * TS, ky = 5 * TS, kw = 2 * TS;
+  // 케이블 와이어선
   ctx.strokeStyle = '#212529'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(kx + 2, ky + 6); ctx.lineTo(kx + kw - 2, ky + 6); ctx.stroke();
+  // 케이블카 행거 및 캐빈
   ctx.fillStyle = '#495057'; ctx.fillRect(kx + kw / 2 - 3, ky + 6, 6, 8);
   ctx.fillStyle = '#f59f00';
   ctx.beginPath(); ctx.roundRect(kx + 14, ky + 14, kw - 28, 30, 6); ctx.fill();
